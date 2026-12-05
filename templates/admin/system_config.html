@@ -237,6 +237,15 @@
                                value="{{ configs.get('activation_request_notify_emails', '') }}"
                                placeholder="多个邮箱用英文逗号分隔；留空则发给所有管理员账号邮箱">
                     </div>
+                    <div class="config-field config-field-full">
+                        <label class="admin-switch">
+                            <input type="checkbox" name="auto_approve_activation_request"
+                                   {{ 'checked' if configs.get('auto_approve_activation_request', 'false') == 'true' else '' }}>
+                            <span class="admin-switch-track" aria-hidden="true"></span>
+                            <span class="admin-switch-text">自动通过激活申请（发放 3 个月激活码）</span>
+                        </label>
+                        <span class="config-hint">开启后，用户提交激活申请即自动发放 3 个月激活码并激活账号，无需管理员手动审批。</span>
+                    </div>
                 </div>
             </section>
 

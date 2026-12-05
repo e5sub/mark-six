@@ -1,17 +1,20 @@
 from datetime import datetime, timedelta
 from functools import wraps
 
-from flask import Blueprint, jsonify, request, session, url_for
+from flask import Blueprint, has_request_context, jsonify, request, session, url_for
 from markupsafe import escape
 from sqlalchemy import desc
 
-from models import ActivationCode, ActivationCodeRequest, User, db
+from models import ActivationCode, ActivationCodeRequest, SystemConfig, User, db
 from notification_service import notify_user
 from auth import _external_url
 
 
 activation_code_bp = Blueprint('activation_code', __name__, url_prefix='/admin/activation_codes')
 VALIDITY_TYPES = {'permanent', 'day', 'month', 'quarter', 'year'}
+AUTO_APPROVE_CONFIG_KEY = 'auto_approve_activation_request'
+AUTO_APPROVE_VALIDITY = 'quarter'
+AUTO_APPROVE_NOTE = '自动审批通过'
 
 
 def admin_required(f):
@@ -38,6 +41,86 @@ def _validity_label(value):
         'year': '1年',
     }
     return labels.get(value, value or '未知')
+
+
+def _auto_approve_enabled():
+    raw = str(SystemConfig.get_config(AUTO_APPROVE_CONFIG_KEY, 'false')).strip().lower()
+    return raw in {'true', '1', 'yes', 'on'}
+
+
+def _issue_code_for_request(request_record, validity_type, admin_note=''):
+    """为申请单发放并使用激活码；返回 (ok, message, code, user)，不提交事务。"""
+    if request_record.status not in {'pending', 'rejected'}:
+        return False, '该申请当前不能再次发放', None, None
+    if validity_type not in VALIDITY_TYPES:
+        return False, '无效的发放类型', None, None
+
+    user = User.query.get(request_record.user_id)
+    if not user:
+        return False, '申请用户不存在', None, None
+
+    code = ActivationCode()
+    code.code = ActivationCode.generate_code()
+    code.set_validity(validity_type)
+    db.session.add(code)
+    # 先落库拿到 id：use_code() 的原子占位 UPDATE 依赖 code.id 匹配，
+    # 未 flush 的新对象 id 为 None，会被误判为“激活码已被使用”。
+    db.session.flush()
+
+    request_record.status = 'issued'
+    request_record.admin_note = admin_note
+    request_record.issued_code = code.code
+    request_record.issued_validity_type = validity_type
+    request_record.processed_at = datetime.now()
+
+    success, message = code.use_code(user)
+    if not success:
+        return False, message, None, user
+    request_record.status = 'used'
+    return True, '', code, user
+
+
+def auto_approve_activation_request(request_record):
+    """按系统开关自动审批激活申请，发放 3 个月激活码。"""
+    if not _auto_approve_enabled() or request_record.status != 'pending':
+        return False, None
+    user = User.query.get(request_record.user_id)
+    if not user or user.is_active:
+        return False, None
+
+    ok, message, code, user = _issue_code_for_request(
+        request_record, AUTO_APPROVE_VALIDITY, AUTO_APPROVE_NOTE
+    )
+    if not ok:
+        db.session.rollback()
+        print(f'自动审批激活申请 {request_record.id} 失败: {message}')
+        return False, None
+    try:
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f'自动审批激活申请 {request_record.id} 提交失败: {e}')
+        return False, None
+
+    try:
+        _send_activation_request_result_notification(
+            user,
+            request_record,
+            'approved',
+            validity_type=AUTO_APPROVE_VALIDITY,
+            code=code.code,
+            admin_note=AUTO_APPROVE_NOTE,
+        )
+    except Exception as e:
+        print(f'自动审批激活申请 {request_record.id} 通知失败: {e}')
+
+    if (
+        has_request_context()
+        and 'user_id' in session
+        and session['user_id'] == request_record.user_id
+    ):
+        session['is_active'] = True
+    return True, code.code
 
 
 def _send_activation_request_result_notification(user, request_record, decision, validity_type=None, code=None, admin_note=''):
@@ -220,38 +303,15 @@ def issue_activation_code_request(request_id):
     try:
         payload = request.get_json(silent=True) or {}
         validity_type = str(payload.get('validity_type', 'month') or 'month').strip()
-        if validity_type not in VALIDITY_TYPES:
-            return jsonify({'success': False, 'message': '无效的发放类型'})
         admin_note = str(payload.get('admin_note', '') or '').strip()
 
         request_record = ActivationCodeRequest.query.get_or_404(request_id)
-        if request_record.status not in {'pending', 'rejected'}:
-            return jsonify({'success': False, 'message': '该申请当前不能再次发放'})
-
-        user = User.query.get(request_record.user_id)
-        if not user:
-            return jsonify({'success': False, 'message': '申请用户不存在'})
-
-        code = ActivationCode()
-        code.code = ActivationCode.generate_code()
-        code.set_validity(validity_type)
-        db.session.add(code)
-        # 先落库拿到 id：use_code() 的原子占位 UPDATE 依赖 code.id 匹配，
-        # 未 flush 的新对象 id 为 None，会被误判为“激活码已被使用”。
-        db.session.flush()
-
-        request_record.status = 'issued'
-        request_record.admin_note = admin_note
-        request_record.issued_code = code.code
-        request_record.issued_validity_type = validity_type
-        request_record.processed_at = datetime.now()
-
-        success, message = code.use_code(user)
-        if not success:
+        ok, message, code, user = _issue_code_for_request(
+            request_record, validity_type, admin_note
+        )
+        if not ok:
             db.session.rollback()
             return jsonify({'success': False, 'message': message})
-
-        request_record.status = 'used'
 
         db.session.commit()
         _send_activation_request_result_notification(

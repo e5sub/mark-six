@@ -18,11 +18,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from flask import Flask  # noqa: E402
+from flask import Flask, session  # noqa: E402
 
 from activation_code_routes import activation_code_bp  # noqa: E402
 import activation_code_routes as activation_routes  # noqa: E402
-from models import ActivationCode, ActivationCodeRequest, User, db  # noqa: E402
+from models import ActivationCode, ActivationCodeRequest, SystemConfig, User, db  # noqa: E402
 
 
 def main():
@@ -83,5 +83,83 @@ def main():
     return 1 if failed else 0
 
 
+def test_auto_approve():
+    """回归测试：开关开启后自动发放 3 个月激活码；关闭时保持待处理。"""
+    app = Flask(__name__)
+    app.config.update(
+        SQLALCHEMY_DATABASE_URI="sqlite:///:memory:",
+        SECRET_KEY="test-secret",
+        TESTING=True,
+    )
+    db.init_app(app)
+    app.register_blueprint(activation_code_bp)
+
+    with app.test_request_context():
+        db.create_all()
+        user = User(username="auto_test", email="auto_test@example.com")
+        user.set_password("UserPass123")
+        db.session.add(user)
+        db.session.commit()
+        session["user_id"] = user.id
+        session["is_active"] = False
+
+        SystemConfig.set_config(activation_routes.AUTO_APPROVE_CONFIG_KEY, "false")
+        req_off = ActivationCodeRequest(
+            user_id=user.id,
+            username=user.username,
+            email=user.email,
+            status="pending",
+        )
+        db.session.add(req_off)
+        db.session.commit()
+        ok_off, _ = activation_routes.auto_approve_activation_request(req_off)
+        off_row = db.session.get(ActivationCodeRequest, req_off.id)
+
+        SystemConfig.set_config(activation_routes.AUTO_APPROVE_CONFIG_KEY, "true")
+        req_on = ActivationCodeRequest(
+            user_id=user.id,
+            username=user.username,
+            email=user.email,
+            status="pending",
+        )
+        db.session.add(req_on)
+        db.session.commit()
+        ok_on, issued_code = activation_routes.auto_approve_activation_request(req_on)
+        on_row = db.session.get(ActivationCodeRequest, req_on.id)
+        code_rows = ActivationCode.query.all()
+        activated = db.session.get(User, user.id)
+
+        checks = [
+            ("开关关闭时不自动审批", ok_off is False and off_row.status == "pending", off_row.status),
+            ("开关开启时自动审批成功", ok_on is True and bool(issued_code), str(issued_code)),
+            (
+                "自动发放 3 个月激活码",
+                len(code_rows) == 1 and code_rows[0].validity_type == "quarter",
+                code_rows[0].validity_type if code_rows else "no code",
+            ),
+            ("申请状态变为 used", on_row.status == "used", on_row.status),
+            (
+                "申请记录自动审批备注与类型",
+                on_row.admin_note == activation_routes.AUTO_APPROVE_NOTE
+                and on_row.issued_validity_type == "quarter",
+                f"{on_row.admin_note}/{on_row.issued_validity_type}",
+            ),
+            (
+                "用户已激活",
+                activated.is_active is True and activated.activation_expires_at is not None,
+                str(activated.activation_expires_at),
+            ),
+            ("会话激活状态同步", session.get("is_active") is True, str(session.get("is_active"))),
+        ]
+
+    failed = 0
+    for name, ok, *extra in checks:
+        print(("PASS  " if ok else "FAIL  ") + name + (f"  [{extra[0]}]" if extra and not ok else ""))
+        failed += 0 if ok else 1
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    failed = main()
+    failed += test_auto_approve()
+    sys.exit(1 if failed else 0)

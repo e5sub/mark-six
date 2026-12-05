@@ -1602,6 +1602,7 @@ SYSTEM_CONFIG_DEFAULTS = {
     'smtp_use_tls': 'true',
     'smtp_use_ssl': '',
     'activation_request_notify_emails': '',
+    'auto_approve_activation_request': 'false',
     'notify_email_enabled': 'true',
     'site_name': 'AI数据分析预测系统',
     'site_description': '',
@@ -1636,6 +1637,7 @@ SYSTEM_CONFIG_DEFAULTS = {
 # 表单里以复选框呈现的开关：未勾选时浏览器根本不会提交该字段，
 # 必须按“存在即 true”处理，否则回退到默认值会让开关永远关不掉。
 BOOLEAN_CONFIG_KEYS = frozenset({
+    'auto_approve_activation_request',
     'notify_email_enabled',
     'allow_registration',
     'require_email_verification',

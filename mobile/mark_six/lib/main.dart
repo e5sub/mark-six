@@ -412,6 +412,7 @@ Future<void> showActivationDialog(
   final noteController = TextEditingController();
   List<Map<String, dynamic>> requestItems = [];
   bool requestSubmitting = false;
+  bool autoApproved = false;
 
   try {
     final res = await ApiClient.instance.activationRequests();
@@ -470,6 +471,22 @@ Future<void> showActivationDialog(
                                   .requestActivationCode(
                                 note: noteController.text.trim(),
                               );
+                              if (res['auto_approved'] == true) {
+                                autoApproved = true;
+                                await appState.loadMe();
+                                appState.notifyListeners();
+                                if (dialogContext.mounted) {
+                                  Navigator.of(dialogContext).pop();
+                                }
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('申请已自动通过，账号已激活 3 个月'),
+                                    ),
+                                  );
+                                }
+                                return;
+                              }
                               final rows = ((res['requests'] as List?) ?? const [])
                                   .whereType<Map>()
                                   .map((item) => Map<String, dynamic>.from(item))
@@ -599,6 +616,7 @@ Future<void> showActivationDialog(
     noteController.dispose();
   }
 
+  if (autoApproved) return;
   if (result == null || result.isEmpty) return;
   final error = await appState.activate(result);
   if (!context.mounted) return;

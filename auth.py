@@ -1058,6 +1058,17 @@ def request_activation_code():
     db.session.add(request_record)
     db.session.commit()
 
+    auto_approved = False
+    try:
+        from activation_code_routes import auto_approve_activation_request
+        auto_approved, _ = auto_approve_activation_request(request_record)
+    except Exception as e:
+        print(f"Failed to auto approve activation request: {e}")
+    if auto_approved:
+        session['is_active'] = True
+        flash('申请已自动通过，账号已激活 3 个月。', 'success')
+        return redirect(url_for('user.dashboard'))
+
     try:
         send_activation_request_notification(request_record)
     except Exception as e:

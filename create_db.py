@@ -447,6 +447,7 @@ configs = [
     ("smtp_use_tls", "true", "SMTP 启用 TLS（STARTTLS）"),
     ("smtp_use_ssl", "", "SMTP 启用 SSL（空为自动：跟随TLS取反）"),
     ("activation_request_notify_emails", "", "激活申请通知邮箱"),
+    ("auto_approve_activation_request", "false", "自动通过激活申请（发放3个月激活码）"),
     ("notify_email_enabled", "true", "启用邮件通道（用户需在用户中心自行开启接收）"),
     ("site_name", "AI数据分析预测系统", "站点名称"),
     ("site_description", "", "站点描述"),

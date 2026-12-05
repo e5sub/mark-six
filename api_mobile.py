@@ -847,6 +847,22 @@ def api_request_activation_code():
     db.session.add(request_record)
     db.session.commit()
 
+    auto_approved = False
+    try:
+        from activation_code_routes import auto_approve_activation_request
+        auto_approved, _ = auto_approve_activation_request(request_record)
+    except Exception as e:
+        print(f"Failed to auto approve activation request: {e}")
+    if auto_approved:
+        session["is_active"] = True
+        return jsonify({
+            "success": True,
+            "message": "activation request auto-approved: 3 months activation granted",
+            "auto_approved": True,
+            "is_active": True,
+            "request": request_record.to_dict(),
+        })
+
     try:
         send_activation_request_notification(request_record)
     except Exception as e:
