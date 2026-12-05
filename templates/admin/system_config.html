@@ -21,13 +21,15 @@
     }
 
     .config-save {
-        border-radius: 8px;
-        padding: 0.65rem 1.1rem;
+        min-height: 44px;
+        border-radius: 10px;
+        padding: 0.7rem 1.3rem;
     }
 
+    /* 分区统一纵向排列，避免两列分区高度参差不齐；内部再用等宽栅格 */
     .config-layout {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
     }
 
@@ -35,17 +37,15 @@
         background: rgba(15, 23, 42, 0.46);
         border: 1px solid rgba(148, 163, 184, 0.16);
         border-left: 4px solid var(--section-accent, #667eea);
-        border-radius: 8px;
-        padding: 1rem;
+        border-radius: 10px;
+        padding: 1.1rem 1.25rem 1.25rem;
         min-width: 0;
     }
 
-    .config-section-wide {
-        grid-column: 1 / -1;
-    }
-
     .config-section-title {
-        margin: 0 0 0.8rem 0;
+        margin: 0 0 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
         color: var(--section-accent, #e2e8f0);
         font-size: 1rem;
         font-weight: 800;
@@ -54,14 +54,13 @@
     .config-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem;
-    }
-
-    .config-grid-three {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+        align-items: start;
     }
 
     .config-field {
+        display: flex;
+        flex-direction: column;
         min-width: 0;
     }
 
@@ -71,65 +70,74 @@
 
     .config-field label:not(.admin-switch) {
         display: block;
-        margin-bottom: 0.35rem;
+        margin-bottom: 0.45rem;
         color: #e5e7eb;
-        font-size: 0.84rem;
+        font-size: 0.86rem;
         font-weight: 700;
+        line-height: 1.35;
     }
 
     .config-field .form-control {
-        min-height: 40px;
-        padding: 0.58rem 0.75rem;
-        border-radius: 8px;
+        width: 100%;
+        height: 44px;
+        min-height: 44px;
+        padding: 0 0.9rem;
+        border-radius: 10px;
     }
 
     .config-field textarea.form-control {
-        min-height: 74px;
+        height: auto;
+        min-height: 78px;
+        padding: 0.7rem 0.9rem;
         resize: vertical;
     }
 
     .config-hint {
         display: block;
-        margin-top: 0.35rem;
+        margin-top: 0.5rem;
         color: #94a3b8;
         font-size: 0.78rem;
-        line-height: 1.45;
+        line-height: 1.5;
     }
 
+    /* 所有开关统一卡片尺寸，避免裸开关与卡片开关混排 */
     .config-switch-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 0.7rem;
+        gap: 0.85rem;
     }
 
     .config-switch-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 72px;
+        padding: 0.85rem 1rem;
         border: 1px solid rgba(148, 163, 184, 0.14);
-        border-radius: 8px;
-        padding: 0.75rem;
+        border-radius: 10px;
         background: rgba(30, 41, 59, 0.32);
         min-width: 0;
     }
 
     .config-switch-item .admin-switch {
         font-size: 0.9rem;
-    }
-
-    .mail-switch-row {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.7rem;
+        line-height: 1.35;
     }
 
     @media (max-width: 1100px) {
-        .config-layout,
+        .config-switch-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 760px) {
         .config-grid,
-        .config-grid-three,
-        .config-switch-grid,
-        .mail-switch-row {
+        .config-switch-grid {
             grid-template-columns: 1fr;
         }
 
-        .config-section-wide {
+        .config-field-full {
             grid-column: auto;
         }
     }
@@ -160,7 +168,7 @@
                                value="{{ configs.get('ai_api_url', 'https://api.deepseek.com/v1/chat/completions') }}"
                                placeholder="AI API 地址">
                     </div>
-                    <div class="config-field">
+                    <div class="config-field config-field-full">
                         <label>AI 模型</label>
                         <input type="text" name="ai_model" class="form-control"
                                value="{{ configs.get('ai_model', 'deepseek-chat') }}"
@@ -172,7 +180,7 @@
             <section class="config-section" style="--section-accent: #28a745;">
                 <h3 class="config-section-title">📧 邮件配置</h3>
                 <div class="config-grid">
-                    <div class="config-field config-field-full mail-switch-row">
+                    <div class="config-switch-grid config-field-full">
                         <div class="config-switch-item">
                             <label class="admin-switch">
                                 <input type="checkbox" name="notify_email_enabled"
@@ -189,6 +197,17 @@
                                 <span class="admin-switch-text">需要邮箱验证</span>
                             </label>
                         </div>
+                        <div class="config-switch-item">
+                            <label class="admin-switch">
+                                <input type="checkbox" name="auto_approve_activation_request"
+                                       {{ 'checked' if configs.get('auto_approve_activation_request', 'false') == 'true' else '' }}>
+                                <span class="admin-switch-track" aria-hidden="true"></span>
+                                <span class="admin-switch-text">自动通过激活申请</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="config-field config-field-full">
+                        <span class="config-hint">自动通过激活申请：开启后用户提交申请即发放 3 个月激活码并激活账号，无需管理员手动审批。</span>
                     </div>
                     <div class="config-field">
                         <label>SMTP 服务器</label>
@@ -214,21 +233,23 @@
                                value="{{ configs.get('smtp_password', '') }}"
                                placeholder="应用专用密码">
                     </div>
+                    <div class="config-switch-item">
+                        <label class="admin-switch">
+                            <input type="checkbox" name="smtp_use_tls"
+                                   {{ 'checked' if configs.get('smtp_use_tls', 'true') == 'true' else '' }}>
+                            <span class="admin-switch-track" aria-hidden="true"></span>
+                            <span class="admin-switch-text">启用 TLS</span>
+                        </label>
+                    </div>
                     <div class="config-field">
-                        <label>连接加密方式</label>
-                        <div class="config-switch-item" style="display: flex; gap: 1rem; align-items: center;">
-                            <label class="admin-switch" style="flex: 1;">
-                                <input type="checkbox" name="smtp_use_tls"
-                                       {{ 'checked' if configs.get('smtp_use_tls', 'true') == 'true' else '' }}>
-                                <span class="admin-switch-track" aria-hidden="true"></span>
-                                <span class="admin-switch-text">启用 TLS</span>
-                            </label>
-                            <select name="smtp_use_ssl" class="form-control" style="flex: 1;">
-                                <option value="" {{ 'selected' if (configs.get('smtp_use_ssl') or '') == '' else '' }}>SSL 自动</option>
-                                <option value="true" {{ 'selected' if configs.get('smtp_use_ssl') == 'true' else '' }}>启用 SSL</option>
-                                <option value="false" {{ 'selected' if configs.get('smtp_use_ssl') == 'false' else '' }}>关闭 SSL</option>
-                            </select>
-                        </div>
+                        <label>SSL 模式</label>
+                        <select name="smtp_use_ssl" class="form-control">
+                            <option value="" {{ 'selected' if (configs.get('smtp_use_ssl') or '') == '' else '' }}>SSL 自动</option>
+                            <option value="true" {{ 'selected' if configs.get('smtp_use_ssl') == 'true' else '' }}>启用 SSL</option>
+                            <option value="false" {{ 'selected' if configs.get('smtp_use_ssl') == 'false' else '' }}>关闭 SSL</option>
+                        </select>
+                    </div>
+                    <div class="config-field config-field-full">
                         <span class="config-hint">TLS 走 STARTTLS（常用端口 587）；SSL 为直连加密（常用端口 465）。选「SSL 自动」时跟随 TLS 取反：启用 TLS 默认关闭 SSL，未启用 TLS 默认启用 SSL。</span>
                     </div>
                     <div class="config-field config-field-full">
@@ -236,15 +257,6 @@
                         <input type="text" name="activation_request_notify_emails" class="form-control"
                                value="{{ configs.get('activation_request_notify_emails', '') }}"
                                placeholder="多个邮箱用英文逗号分隔；留空则发给所有管理员账号邮箱">
-                    </div>
-                    <div class="config-field config-field-full">
-                        <label class="admin-switch">
-                            <input type="checkbox" name="auto_approve_activation_request"
-                                   {{ 'checked' if configs.get('auto_approve_activation_request', 'false') == 'true' else '' }}>
-                            <span class="admin-switch-track" aria-hidden="true"></span>
-                            <span class="admin-switch-text">自动通过激活申请（发放 3 个月激活码）</span>
-                        </label>
-                        <span class="config-hint">开启后，用户提交激活申请即自动发放 3 个月激活码并激活账号，无需管理员手动审批。</span>
                     </div>
                 </div>
             </section>
@@ -318,7 +330,7 @@
                                value="{{ configs.get('seo_title') or '彩研所 - 香港澳门彩票数据分析与智能预测' }}"
                                placeholder="用于浏览器标题和搜索结果标题">
                     </div>
-                    <div class="config-field">
+                    <div class="config-field config-field-full">
                         <label>SEO 描述</label>
                         <textarea name="seo_description" class="form-control" rows="2"
                                   placeholder="用于页面 meta description，建议 80-160 字">{{ configs.get('seo_description') or '彩研所提供香港、澳门彩票开奖记录、生肖号码、波色单双、历史走势和智能预测分析，帮助用户快速查看开奖数据并辅助选号研究，仅供数据分析参考。' }}</textarea>
@@ -329,7 +341,7 @@
             <section class="config-section" style="--section-accent: #22c55e;">
                 <h3 class="config-section-title">🛡️ 人机验证配置</h3>
                 <div class="config-grid">
-                    <div class="config-field config-field-full">
+                    <div class="config-switch-item config-field-full">
                         <label class="admin-switch">
                             <input type="checkbox" name="enable_turnstile"
                                    {{ 'checked' if configs.get('enable_turnstile', 'false') == 'true' else '' }}>
@@ -355,7 +367,7 @@
             <section class="config-section" style="--section-accent: #64748b;">
                 <h3 class="config-section-title">🐙 GitHub 登录配置</h3>
                 <div class="config-grid">
-                    <div class="config-field config-field-full">
+                    <div class="config-switch-item config-field-full">
                         <label class="admin-switch">
                             <input type="checkbox" name="enable_github_login"
                                    {{ 'checked' if configs.get('enable_github_login', 'false') == 'true' else '' }}>
@@ -381,13 +393,15 @@
             <section class="config-section" style="--section-accent: #f59e0b;">
                 <h3 class="config-section-title">💰 广告配置（Google AdSense）</h3>
                 <div class="config-grid">
-                    <div class="config-field config-field-full">
+                    <div class="config-switch-item config-field-full">
                         <label class="admin-switch">
                             <input type="checkbox" name="adsense_enabled"
                                    {{ 'checked' if configs.get('adsense_enabled', 'false') == 'true' else '' }}>
                             <span class="admin-switch-track" aria-hidden="true"></span>
                             <span class="admin-switch-text">启用 Google AdSense 广告</span>
                         </label>
+                    </div>
+                    <div class="config-field config-field-full">
                         <span class="config-hint">开启后在前台页面（分析主页、AI 聊天室、登录/注册）加载 AdSense 自动广告脚本，广告位置由 Google 自动决定；需在 AdSense 后台「广告 → 自动广告」中开启对应格式。管理后台和用户中心不投放。</span>
                     </div>
                     <div class="config-field config-field-full">
@@ -406,9 +420,9 @@
                 </div>
             </section>
 
-            <section class="config-section config-section-wide" style="--section-accent: #0ea5e9;">
+            <section class="config-section" style="--section-accent: #0ea5e9;">
                 <h3 class="config-section-title">🧩 功能开关与优化</h3>
-                <div class="config-grid config-grid-three">
+                <div class="config-grid">
                     <div class="config-switch-grid config-field-full">
                         <div class="config-switch-item">
                             <label class="admin-switch">
@@ -469,6 +483,7 @@ document.getElementById('configForm').addEventListener('submit', function(e) {
     const configs = {};
 
     const checkboxKeys = [
+        'auto_approve_activation_request',
         'allow_registration',
         'require_email_verification',
         'enable_turnstile',
