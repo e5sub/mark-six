@@ -1591,28 +1591,8 @@ def dashboard():
 @user_bp.route('/data-statistics')
 @login_required
 def data_statistics():
-    """开奖数据统计：可按农历年查看特码属性分布。"""
-    user = _get_session_user()
-    if not user:
-        flash('请先登录', 'error')
-        return redirect(url_for('auth.login'))
-
-    available_lunar_years = _available_lunar_stat_years()
-    requested_lunar_year = request.args.get('lunar_year', type=int)
-    current_lunar_year = ZodiacSetting.get_zodiac_year_for_date(datetime.now())
-    lunar_year = (
-        requested_lunar_year
-        if requested_lunar_year in available_lunar_years
-        else current_lunar_year
-    )
-    lunar_year, special_year_stats = _lunar_year_special_stats(lunar_year)
-    return render_template(
-        'user/data_statistics.html',
-        lunar_year=lunar_year,
-        available_lunar_years=available_lunar_years,
-        special_year_stats=special_year_stats,
-        get_number_color=get_number_color,
-    )
+    """旧链接兼容：数据统计已迁至首页框架，重定向到新的首页路由。"""
+    return redirect(url_for('data_statistics_page'))
 
 
 @user_bp.route('/notifications')

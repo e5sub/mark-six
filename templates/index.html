@@ -908,6 +908,12 @@
             border-left-color: #667eea;
         }
 
+        .sidebar-nav a.active {
+            background: rgba(102, 126, 234, 0.16);
+            border-left-color: #667eea;
+            color: #fff;
+        }
+
         .sidebar-nav .nav-text {
             transition: opacity 0.2s ease, width 0.2s ease;
             white-space: nowrap;
@@ -1392,8 +1398,8 @@
             </button>
         </div>
         <nav class="sidebar-nav">
-            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i><span class="nav-text">开奖记录</span></a>
-            <a href="{{ url_for('user.data_statistics') }}"><i class="fas fa-chart-bar"></i><span class="nav-text">数据统计</span></a>
+            <a href="{{ url_for('index') }}" class="{% if not stats_view %}active{% endif %}"><i class="fas fa-home"></i><span class="nav-text">开奖记录</span></a>
+            <a href="{{ url_for('data_statistics_page') }}" class="{% if stats_view %}active{% endif %}"><i class="fas fa-chart-bar"></i><span class="nav-text">数据统计</span></a>
             <a href="{{ url_for('user.dashboard') }}"><i class="fas fa-tachometer-alt"></i><span class="nav-text">用户中心</span></a>
             <a href="{{ url_for('chat_page') }}"><i class="fas fa-robot"></i><span class="nav-text">AI 聊天室</span></a>
             {% if session.get('is_admin') %}
@@ -1452,8 +1458,8 @@
 
     {% block home_content %}
     <div class="main-container">
-        <!-- 控制面板 -->
-        <div class="glass-card">
+        <!-- 控制面板（数据统计视图下保留 DOM 仅隐藏，避免首页脚本依赖报错） -->
+        <div class="glass-card" {% if stats_view %}style="display:none;"{% endif %}>
             <section class="info-ribbon embedded" id="homeInfoRibbon">
                 <div class="info-panel">
                     <div class="info-panel-header">
@@ -1487,7 +1493,19 @@
 
             {% include 'control_panel.html' %}
         </div>
-        
+
+        {% if stats_view %}
+        <div class="glass-card">
+            <h2 style="margin:1.1rem 1rem 0;color:#f8fafc;font-size:1.35rem;font-weight:800;letter-spacing:.02em;">
+                <i class="fas fa-chart-bar" style="color:#a5b4fc;margin-right:.4rem;"></i>历年开奖数据统计
+                <span style="color:#94a3b8;font-size:.9rem;font-weight:600;margin-left:.5rem;">统计 {{ lunar_year }} 农历年已开奖的特码出现期数</span>
+            </h2>
+            {% with stats_link_endpoint = 'data_statistics_page' %}
+            {% include '_data_statistics_panel.html' with context %}
+            {% endwith %}
+        </div>
+        {% endif %}
+
         <!-- 开奖详情模态框 -->
         <div id="drawDetailsModal" class="modal">
             <div class="modal-content">

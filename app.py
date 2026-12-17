@@ -12459,30 +12459,68 @@ def _iter_ai_stream(ai_config, prompt, temperature=0.8):
         raise RuntimeError(f"AI API 流式响应读取失败: {e}")
 
 # --- Flask 路由 ---
-@app.route('/')
-def index():
+def _render_home(stats_view=False):
+    """渲染首页框架：开奖记录与数据统计共用同一套登录校验与布局。"""
     # 检查用户登录状态，如果未登录则重定向到登录页面
     if 'user_id' not in session:
         return redirect(url_for('auth.login'))
-    
+
     # 检查用户是否激活，如果未激活则显示提示
     user = User.query.get(session['user_id'])
     if not user:
         session.clear()
         flash('登录状态已失效，请重新登录。', 'warning')
         return redirect(url_for('auth.login'))
-    
+
     # 检查激活状态是否过期
     if user and user.is_activation_expired():
         user.is_active = False
         db.session.commit()
         session['is_active'] = False
         flash('您的账号激活已过期，请使用新的激活码重新激活。', 'warning')
-    
+
     if not user.is_active:
         flash('您的账号尚未激活，部分功能受限。请先激活账号。', 'warning')
-    
-    return render_template('index.html', user=user, show_normal_numbers=bool(user.show_normal_numbers))
+
+    context = {
+        "user": user,
+        "show_normal_numbers": bool(user.show_normal_numbers),
+        "stats_view": stats_view,
+    }
+
+    if stats_view:
+        # 历年开奖数据统计（与个人中心原统计口径一致）
+        from user import _available_lunar_stat_years, _lunar_year_special_stats, get_number_color
+
+        requested_lunar_year = request.args.get('lunar_year', type=int)
+        available_lunar_years = _available_lunar_stat_years()
+        from models import ZodiacSetting as _ZodiacSetting
+        current_lunar_year = _ZodiacSetting.get_zodiac_year_for_date(datetime.now())
+        lunar_year = (
+            requested_lunar_year
+            if requested_lunar_year in available_lunar_years
+            else current_lunar_year
+        )
+        lunar_year, special_year_stats = _lunar_year_special_stats(lunar_year)
+        context.update({
+            "lunar_year": lunar_year,
+            "available_lunar_years": available_lunar_years,
+            "special_year_stats": special_year_stats,
+            "get_number_color": get_number_color,
+        })
+
+    return render_template('index.html', **context)
+
+
+@app.route('/')
+def index():
+    return _render_home(stats_view=False)
+
+
+@app.route('/data-statistics')
+def data_statistics_page():
+    """首页风格的数据统计页（与个人中心解耦）。"""
+    return _render_home(stats_view=True)
 
 
 _LUNAR_HEAVENLY_STEMS = ('甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸')

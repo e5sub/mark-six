@@ -1,9 +1,11 @@
-{% extends "user/base.html" %}
-
-{% block page_title %}历年开奖数据统计（统计 {{ lunar_year }} 农历年已开奖的特码出现期数）{% endblock %}
-
-{% block content %}
-<div class="data-statistics-container">
+{# 开奖数据统计面板（共用局部模板）
+   使用方需提供：lunar_year、available_lunar_years、special_year_stats、get_number_color
+   可选：stats_link_endpoint（农历年份切换链接的端点，默认首页数据统计页） #}
+{% set stats_link_endpoint = stats_link_endpoint | default('data_statistics_page') %}
+<div class="data-statistics-container" data-stats-panel>
+<div class="data-statistics-title-row">
+    <h2 class="data-statistics-page-title">📊 历年开奖数据统计 <span>统计 {{ lunar_year }} 农历年已开奖的特码出现期数</span></h2>
+</div>
 <section class="card-compact special-analysis-card">
     {% for region in special_year_stats %}
     <div class="special-analysis-panel {% if not loop.first %}is-hidden{% endif %}" data-special-panel="{{ region.key }}">
@@ -29,7 +31,7 @@
                     </button>
                     <div class="lunar-year-options" role="listbox" aria-label="选择农历年份">
                         {% for year in available_lunar_years %}
-                        <a href="{{ url_for('user.data_statistics', lunar_year=year) }}" role="option" {% if year == lunar_year %}aria-selected="true"{% endif %}>
+                        <a href="{{ url_for(stats_link_endpoint, lunar_year=year) }}" role="option" {% if year == lunar_year %}aria-selected="true"{% endif %}>
                             {{ year }} 农历年{% if year == lunar_year %}<i class="fas fa-check" aria-hidden="true"></i>{% endif %}
                         </a>
                         {% endfor %}
@@ -175,32 +177,37 @@
 @media (max-width:760px) { .data-statistics-title-row{align-items:flex-start;flex-direction:column}.data-statistics-page-title{font-size:1.55rem}.data-statistics-page-title span{display:block;margin-top:.35rem;font-size:.82rem}.special-analysis-controls{width:100%;justify-content:flex-end;margin-left:0}.special-analysis-group-title{align-items:flex-start;flex-direction:column}.top-three-summary{flex-wrap:wrap;white-space:normal;gap:.35rem .55rem}.special-analysis-grid{grid-template-columns:1fr}.zodiac-group{grid-column:auto}.special-number-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zodiac-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 </style>
 <script>
-document.querySelectorAll('[data-special-region]').forEach(function(tab) {
-    tab.addEventListener('click', function() {
-        const region = tab.dataset.specialRegion;
-        document.querySelectorAll('[data-special-region]').forEach(function(item) { item.classList.toggle('active', item.dataset.specialRegion === region); });
-        document.querySelectorAll('[data-special-panel]').forEach(function(panel) { panel.classList.toggle('is-hidden', panel.dataset.specialPanel !== region); });
+(function () {
+    var panel = document.querySelector('[data-stats-panel]');
+    if (!panel) { return; }
+
+    panel.querySelectorAll('[data-special-region]').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            var region = tab.dataset.specialRegion;
+            panel.querySelectorAll('[data-special-region]').forEach(function(item) { item.classList.toggle('active', item.dataset.specialRegion === region); });
+            panel.querySelectorAll('[data-special-panel]').forEach(function(panelEl) { panelEl.classList.toggle('is-hidden', panelEl.dataset.specialPanel !== region); });
+        });
     });
-});
-document.querySelectorAll('[data-lunar-year-menu]').forEach(function(menu) {
-    const trigger = menu.querySelector('.lunar-year-trigger');
-    trigger.addEventListener('click', function() {
-        const isOpen = menu.classList.toggle('is-open');
-        trigger.setAttribute('aria-expanded', String(isOpen));
+    panel.querySelectorAll('[data-lunar-year-menu]').forEach(function(menu) {
+        var trigger = menu.querySelector('.lunar-year-trigger');
+        if (!trigger) { return; }
+        trigger.addEventListener('click', function() {
+            var isOpen = menu.classList.toggle('is-open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('click', function(event) {
+            if (!menu.contains(event.target)) {
+                menu.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                menu.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.focus();
+            }
+        });
     });
-    document.addEventListener('click', function(event) {
-        if (!menu.contains(event.target)) {
-            menu.classList.remove('is-open');
-            trigger.setAttribute('aria-expanded', 'false');
-        }
-    });
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape') {
-            menu.classList.remove('is-open');
-            trigger.setAttribute('aria-expanded', 'false');
-            trigger.focus();
-        }
-    });
-});
+})();
 </script>
-{% endblock %}
