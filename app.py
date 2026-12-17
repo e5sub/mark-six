@@ -2483,7 +2483,7 @@ def get_ai_config():
     return {
         'api_key': SystemConfig.get_config('ai_api_key', '你的_AI_API_KEY'),
         'api_url': SystemConfig.get_config('ai_api_url', 'https://api.deepseek.com/v1/chat/completions'),
-        'model': SystemConfig.get_config('ai_model', 'gemini-2.0-flash')
+        'model': SystemConfig.get_config('ai_model', 'deepseek-chat')
     }
 # 澳门数据API
 # 原始API可能不可访问，使用备用API
@@ -15383,6 +15383,47 @@ def chat_page():
                            macau_results=macau_latest_10,
                            ball_colors=json.dumps(ball_colors))
 
+def _call_chat_completion_with_retries(ai_config, system_prompt, user_message, temperature=0.7, max_attempts=2):
+    """聊天室专用 AI 调用：带重试与受控超时，使用聊天 system prompt。
+
+    复用项目统一的 AI HTTP 超时配置，避免单次网络抖动或上游偶发 5xx/429
+    直接把请求打成 500；重试时略微抬高 temperature，降低卡在空回复的概率。
+    """
+    payload = {
+        "model": ai_config['model'],
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_message},
+        ],
+        "temperature": temperature,
+    }
+    headers = {"Authorization": f"Bearer {ai_config['api_key']}", "Content-Type": "application/json"}
+    last_error = None
+    for attempt in range(max(1, int(max_attempts))):
+        try:
+            response = requests.post(
+                ai_config['api_url'],
+                json=payload,
+                headers=headers,
+                timeout=_ai_http_timeout(),
+            )
+            response.raise_for_status()
+            if not response.encoding or response.encoding.lower() in ("iso-8859-1", "latin-1"):
+                response.encoding = "utf-8"
+            content = response.json()['choices'][0]['message']['content']
+            if str(content or "").strip():
+                return content
+            last_error = ValueError("empty AI reply")
+        except Exception as exc:
+            last_error = exc
+        if attempt + 1 < max_attempts:
+            temperature = round(_clamp(float(temperature or 0.7) + 0.05, 0.2, 0.95), 2)
+            time.sleep(0.4 * (attempt + 1))
+    if last_error:
+        raise last_error
+    return ""
+
+
 @app.route('/api/chat', methods=['POST'])
 def handle_chat():
     _, auth_error = _require_active_session_json()
@@ -15396,18 +15437,28 @@ def handle_chat():
     if not user_message:
         return jsonify({"reply": "错误：未能获取到您发送的消息。"}), 400
     system_prompt = "你是一个精通香港和澳门六合彩数据分析的AI助手，知识渊博，回答友好。请根据用户的提问，提供相关的历史知识、数据规律或普遍性建议。不要提供具体的投资建议。"
-    payload = {"model": ai_config['model'], "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_message}], "temperature": 0.7}
-    headers = {"Authorization": f"Bearer {ai_config['api_key']}", "Content-Type": "application/json"}
     try:
-        response = requests.post(ai_config['api_url'], json=payload, headers=headers, timeout=60)
-        response.raise_for_status()
-        if not response.encoding or response.encoding.lower() in ("iso-8859-1", "latin-1"):
-            response.encoding = "utf-8"
-        ai_reply = response.json()['choices'][0]['message']['content']
+        ai_reply = _call_chat_completion_with_retries(ai_config, system_prompt, user_message)
+        if not str(ai_reply or "").strip():
+            return jsonify({"reply": "AI 返回了空内容，请换个问法再试一次。"}), 502
         return jsonify({"reply": ai_reply})
+    except requests.exceptions.HTTPError as e:
+        status = getattr(getattr(e, 'response', None), 'status_code', None)
+        print(f"Error calling AI chat API (HTTP {status}): {e}")
+        if status == 429:
+            return jsonify({"reply": "AI 服务请求过于频繁，请稍后再试。"}), 429
+        if status and 500 <= status < 600:
+            return jsonify({"reply": "AI 服务暂时不可用，请稍后再试。"}), 502
+        return jsonify({"reply": "AI 接口返回错误，请检查后台 API 地址与模型配置。"}), 502
+    except requests.exceptions.Timeout:
+        print("Error calling AI chat API: timeout")
+        return jsonify({"reply": "AI 服务响应超时，请稍后再试。"}), 504
+    except requests.exceptions.ConnectionError:
+        print("Error calling AI chat API: connection error")
+        return jsonify({"reply": "无法连接 AI 服务，请检查后台 API 地址配置。"}), 502
     except Exception as e:
         print(f"Error calling AI chat API: {e}")
-        return jsonify({"reply": f"抱歉，调用AI时遇到错误，请稍后再试。"}), 500
+        return jsonify({"reply": "抱歉，调用AI时遇到错误，请稍后再试。"}), 500
 
 def send_winning_notification_email(user, prediction, region):
     """发送预测命中通知邮件"""
