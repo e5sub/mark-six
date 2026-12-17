@@ -385,9 +385,6 @@
             margin-top: 0;
             max-width: 92%;
             padding: 7px 11px 8px;
-            /* 覆盖 .ai-message 的 pre-wrap：欢迎语是静态 HTML，缩进空白会被 pre-wrap
-               渲染成大量空行，导致气泡虚高。这里恢复正常空白折叠。 */
-            white-space: normal;
         }
 
         .welcome-message .message-content {
@@ -567,6 +564,14 @@
             border-bottom-left-radius: 5px; 
             white-space: pre-wrap;
             border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        /* 欢迎语是静态 HTML：pre-wrap 会把标签间的换行/缩进渲染成可见空行，
+           导致欢迎气泡与快速提问区虚高。双类选择器优先级高于 .ai-message，
+           且 white-space 会继承给快速提问区，一并消除空白。 */
+        .ai-message.welcome-message,
+        .welcome-message .quick-questions {
+            white-space: normal;
         }
         
         .ai-message::before {
