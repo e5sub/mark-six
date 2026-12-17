@@ -1511,6 +1511,11 @@
             }
         });
         </script>
+
+        {# 开奖记录下方的历年开奖数据统计（与个人中心共用同一面板） #}
+        {% with stats_link_endpoint = 'index' %}
+        {% include '_data_statistics_panel.html' with context %}
+        {% endwith %}
     </div>
 
     <footer class="app-footer">
