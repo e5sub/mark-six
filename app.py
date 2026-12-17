@@ -43,13 +43,7 @@ from content_security import (
 )
 from auth import auth_bp
 from admin import admin_bp
-from user import (
-    user_bp,
-    _get_macau_collection_actual_map,
-    _lunar_year_special_stats,
-    _available_lunar_stat_years,
-    get_number_color,
-)
+from user import user_bp, _get_macau_collection_actual_map
 from activation_code_routes import activation_code_bp
 from invite_routes import invite_bp
 from api_mobile import mobile_api_bp
@@ -12487,28 +12481,8 @@ def index():
     
     if not user.is_active:
         flash('您的账号尚未激活，部分功能受限。请先激活账号。', 'warning')
-
-    # 首页开奖记录下方展示历年开奖数据统计（与个人中心共用同一套统计口径）
-    requested_lunar_year = request.args.get('lunar_year', type=int)
-    available_lunar_years = _available_lunar_stat_years()
-    from models import ZodiacSetting as _ZodiacSetting
-    current_lunar_year = _ZodiacSetting.get_zodiac_year_for_date(datetime.now())
-    lunar_year = (
-        requested_lunar_year
-        if requested_lunar_year in available_lunar_years
-        else current_lunar_year
-    )
-    lunar_year, special_year_stats = _lunar_year_special_stats(lunar_year)
-
-    return render_template(
-        'index.html',
-        user=user,
-        show_normal_numbers=bool(user.show_normal_numbers),
-        lunar_year=lunar_year,
-        available_lunar_years=available_lunar_years,
-        special_year_stats=special_year_stats,
-        get_number_color=get_number_color,
-    )
+    
+    return render_template('index.html', user=user, show_normal_numbers=bool(user.show_normal_numbers))
 
 
 _LUNAR_HEAVENLY_STEMS = ('甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸')
