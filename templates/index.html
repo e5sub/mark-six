@@ -1496,10 +1496,6 @@
 
         {% if stats_view %}
         <div class="glass-card">
-            <h2 style="margin:1.1rem 1rem 0;color:#f8fafc;font-size:1.35rem;font-weight:800;letter-spacing:.02em;">
-                <i class="fas fa-chart-bar" style="color:#a5b4fc;margin-right:.4rem;"></i>历年开奖数据统计
-                <span style="color:#94a3b8;font-size:.9rem;font-weight:600;margin-left:.5rem;">统计 {{ lunar_year }} 农历年已开奖的特码出现期数</span>
-            </h2>
             {% with stats_link_endpoint = 'data_statistics_page' %}
             {% include '_data_statistics_panel.html' with context %}
             {% endwith %}
