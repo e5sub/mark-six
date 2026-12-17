@@ -10,6 +10,7 @@
     <script src="https://fastly.jsdelivr.net/npm/chart.js"></script>
     <script src="{{ url_for('static', filename='js/lottery-display.js') }}"></script>
     <script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/qrcode.min.js') }}"></script>
     <script>
         window.userPredictionSettings = {
             showNormalNumbers: {{ 'true' if show_normal_numbers else 'false' }}
@@ -1266,6 +1267,106 @@
                 gap: 2px;
             }
         }
+
+        /* 安卓APP下载二维码浮窗（左下角） */
+        .app-download-qr {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 1500;
+            width: 148px;
+            padding: 14px 14px 12px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            text-align: center;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .app-download-qr-title {
+            color: #f8fafc;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .app-download-qr-title i {
+            color: #4ade80;
+            font-size: 1rem;
+        }
+
+        .app-download-qr-code {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            padding: 8px;
+            background: #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-download-qr-code img,
+        .app-download-qr-code canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            image-rendering: pixelated;
+        }
+
+        .app-download-qr-hint {
+            margin-top: 9px;
+            color: #cbd5e1;
+            font-size: 0.74rem;
+            line-height: 1.4;
+        }
+
+        .app-download-qr-close {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .app-download-qr-close:hover {
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        @media (max-width: 768px) {
+            .app-download-qr {
+                left: 12px;
+                bottom: 12px;
+                width: 122px;
+                padding: 11px 11px 9px;
+            }
+
+            .app-download-qr-code {
+                width: 98px;
+                height: 98px;
+                padding: 6px;
+            }
+        }
     </style>
     {% include 'adsense.html' %}
 </head>
@@ -1418,6 +1519,49 @@
         <span>本项目源码仅限非商业用途使用。</span>
         <a href="https://github.com/e5sub/mark-six/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">许可协议</a>
     </footer>
+
+    <!-- 安卓APP下载二维码（二维码在本地浏览器端生成，地址为系统配置值） -->
+    <div class="app-download-qr" id="appDownloadQr" data-download-url="{{ android_app_download_url }}">
+        <button type="button" class="app-download-qr-close" id="appDownloadQrClose" aria-label="关闭二维码">&times;</button>
+        <div class="app-download-qr-title"><i class="fab fa-android"></i> 安卓APP下载</div>
+        <a href="{{ android_app_download_url }}" target="_blank" rel="noopener noreferrer" id="appDownloadQrLink" aria-label="打开安卓APP下载地址">
+            <div class="app-download-qr-code" id="appDownloadQrCode"></div>
+        </a>
+        <div class="app-download-qr-hint">扫码下载安装包</div>
+    </div>
+    <script>
+        (function () {
+            var container = document.getElementById('appDownloadQrCode');
+            var wrapper = document.getElementById('appDownloadQr');
+            var closeBtn = document.getElementById('appDownloadQrClose');
+            if (!container || !wrapper) {
+                return;
+            }
+            var url = wrapper.getAttribute('data-download-url') || 'https://github.com/e5sub/mark-six/releases';
+            try {
+                if (typeof QRCode === 'function') {
+                    container.innerHTML = '';
+                    new QRCode(container, {
+                        text: url,
+                        width: 104,
+                        height: 104,
+                        colorDark: '#0f172a',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            } catch (e) {
+                container.textContent = '二维码生成失败';
+                container.style.color = '#f8fafc';
+                container.style.fontSize = '0.75rem';
+            }
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function () {
+                    wrapper.style.display = 'none';
+                });
+            }
+        })();
+    </script>
     {% endblock %}
 
     <script>

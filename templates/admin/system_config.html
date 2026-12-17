@@ -3,6 +3,7 @@
 {% block page_title %}系统配置{% endblock %}
 
 {% block content %}
+<script src="{{ url_for('static', filename='js/qrcode.min.js') }}"></script>
 <style>
     .config-card {
         padding: 1.25rem;
@@ -140,6 +141,54 @@
         .config-field-full {
             grid-column: auto;
         }
+    }
+
+    .app-qr-preview {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1rem;
+        border: 1px dashed rgba(148, 163, 184, 0.28);
+        border-radius: 10px;
+        background: rgba(30, 41, 59, 0.3);
+    }
+
+    .app-qr-preview-box {
+        flex: 0 0 auto;
+        width: 108px;
+        height: 108px;
+        padding: 7px;
+        border-radius: 8px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .app-qr-preview-box img,
+    .app-qr-preview-box canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        image-rendering: pixelated;
+    }
+
+    .app-qr-preview-note {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        min-width: 0;
+    }
+
+    .app-qr-preview-note strong {
+        color: #e5e7eb;
+        font-size: 0.9rem;
+    }
+
+    .app-qr-preview-note span {
+        color: #94a3b8;
+        font-size: 0.8rem;
+        line-height: 1.5;
     }
 </style>
 
@@ -324,6 +373,22 @@
                                value="{{ configs.get('site_base_url', '') }}"
                                placeholder="https://example.com（邮件/回调链接基于此生成，留空则用当前访问域名）">
                     </div>
+                    <div class="config-field config-field-full">
+                        <label>安卓APP下载地址</label>
+                        <input type="url" name="android_app_download_url" class="form-control"
+                               value="{{ configs.get('android_app_download_url', '') }}"
+                               placeholder="留空则自动获取最新版本安装包">
+                        <span class="config-hint">首页左下角的安卓APP下载二维码会指向该地址。留空时自动读取 GitHub Releases 最新版本的 apk 直链（当前生效：{{ android_app_download_url }}）；填写后以自定义地址为准，保存即自动生成新二维码。</span>
+                    </div>
+                    <div class="config-field config-field-full">
+                        <div class="app-qr-preview">
+                            <div class="app-qr-preview-box" id="androidQrPreview"></div>
+                            <div class="app-qr-preview-note">
+                                <strong>二维码实时预览</strong>
+                                <span>修改上方地址后自动更新，扫码即可打开下载地址。</span>
+                            </div>
+                        </div>
+                    </div>
                     <div class="config-field">
                         <label>SEO 标题</label>
                         <input type="text" name="seo_title" class="form-control"
@@ -476,6 +541,38 @@
 function saveAllConfigs() {
     document.getElementById('configForm').dispatchEvent(new Event('submit'));
 }
+
+var DEFAULT_ANDROID_QR_URL = {{ android_app_download_url | tojson }};
+
+function renderAndroidQrPreview() {
+    var input = document.querySelector('input[name="android_app_download_url"]');
+    var box = document.getElementById('androidQrPreview');
+    if (!input || !box || typeof QRCode !== 'function') {
+        return;
+    }
+    var url = (input.value || '').trim() || DEFAULT_ANDROID_QR_URL;
+    try {
+        box.innerHTML = '';
+        new QRCode(box, {
+            text: url,
+            width: 94,
+            height: 94,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    } catch (e) {
+        box.textContent = '预览失败';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.querySelector('input[name="android_app_download_url"]');
+    if (input) {
+        input.addEventListener('input', renderAndroidQrPreview);
+    }
+    renderAndroidQrPreview();
+});
 
 document.getElementById('configForm').addEventListener('submit', function(e) {
     e.preventDefault();

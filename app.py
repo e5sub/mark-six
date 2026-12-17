@@ -903,6 +903,73 @@ def _safe_system_config(key, default=""):
         return default
 
 
+# --- 安卓APP下载地址：默认自动取 GitHub 最新版本安装包 ---
+# 配置项 android_app_download_url 留空时自动获取；填写自定义地址则直接覆盖。
+DEFAULT_ANDROID_APP_URL = "https://github.com/e5sub/mark-six/releases"
+_ANDROID_RELEASE_API = "https://api.github.com/repos/e5sub/mark-six/releases/latest"
+_ANDROID_URL_CACHE_TTL = 3600   # 成功缓存 1 小时（GitHub API 有速率限制）
+_ANDROID_URL_FAILURE_TTL = 300  # 失败短暂缓存 5 分钟，避免反复请求拖慢页面
+_android_url_cache = {"url": "", "expires_at": 0.0}
+_android_url_lock = threading.Lock()
+
+
+def _fetch_latest_android_apk_url():
+    """从 GitHub Releases API 读取最新版本 .apk 的下载地址。"""
+    resp = requests.get(
+        _ANDROID_RELEASE_API,
+        timeout=(3, 5),
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "mark-six-app-download-qr",
+        },
+    )
+    resp.raise_for_status()
+    payload = resp.json()
+    if not isinstance(payload, dict):
+        return ""
+    for asset in (payload.get("assets") or []):
+        if not isinstance(asset, dict):
+            continue
+        name = str(asset.get("name") or "").lower()
+        url = str(asset.get("browser_download_url") or "").strip()
+        if name.endswith(".apk") and url.startswith("https://"):
+            return url
+    # 没有 apk 资产时退回该 release 页面（仍是有效的下载地址入口）
+    html_url = str(payload.get("html_url") or "").strip()
+    return html_url if html_url.startswith("https://") else ""
+
+
+def get_android_app_download_url():
+    """首页二维码指向的地址：自定义配置优先，否则自动取最新版本（带缓存）。"""
+    configured = str(_safe_system_config("android_app_download_url", "") or "").strip()
+    if configured:
+        # 仅放行 http/https，避免管理员误填 javascript: 等危险协议被拼进页面 href。
+        if configured.lower().startswith(("http://", "https://")):
+            return configured
+        return DEFAULT_ANDROID_APP_URL
+
+    now = time.time()
+    if _android_url_cache["url"] and now < _android_url_cache["expires_at"]:
+        return _android_url_cache["url"]
+
+    with _android_url_lock:
+        now = time.time()
+        if _android_url_cache["url"] and now < _android_url_cache["expires_at"]:
+            return _android_url_cache["url"]
+        ttl = _ANDROID_URL_CACHE_TTL
+        resolved = ""
+        try:
+            resolved = _fetch_latest_android_apk_url()
+        except Exception as e:
+            print(f"[android-app-url] 获取最新版本失败: {e}")
+        if not resolved:
+            resolved = DEFAULT_ANDROID_APP_URL
+            ttl = _ANDROID_URL_FAILURE_TTL
+        _android_url_cache["url"] = resolved
+        _android_url_cache["expires_at"] = now + ttl
+        return resolved
+
+
 # Google AdSense 发布商 ID 形如 ca-pub-1234567890123456。
 # 只放行合法格式，避免配置值被拼进脚本 URL 时夹带其他内容。
 _ADSENSE_CLIENT_RE = re.compile(r"^ca-pub-\d{4,}$")
@@ -961,6 +1028,7 @@ def inject_system_settings():
         "system_description": system_description,
         "seo_title": seo_title,
         "seo_description": seo_description,
+        "android_app_download_url": get_android_app_download_url(),
         "adsense_enabled": _adsense_enabled(),
         "adsense_client_id": _adsense_client_id(),
     }

@@ -1625,6 +1625,7 @@ SYSTEM_CONFIG_DEFAULTS = {
     'github_client_id': '',
     'github_client_secret': '',
     'site_base_url': '',
+    'android_app_download_url': '',
     'enable_personalized_predictions': 'false',
     'auto_optimize_enabled': 'false',
     'auto_optimize_level': 'balanced',
