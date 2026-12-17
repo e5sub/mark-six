@@ -58,7 +58,7 @@
                     {% for item in region.numbers %}
                     <div class="special-number-item color-{{ item.color }} {% if item.count %}has-count{% endif %}">
                         <span class="lottery-ball {{ item.color }}">{{ item.number }}</span>
-                        <b>{{ item.count }}期</b><em>{{ '%.1f'|format(item.percentage) }}%</em>
+                        <span class="number-stats"><b>{{ item.count }}期</b><em>{{ '%.1f'|format(item.percentage) }}%</em></span>
                     </div>
                     {% endfor %}
                 </div>
@@ -156,10 +156,11 @@
 .top-three-summary { display:flex; align-items:center; gap:.65rem; color:#94a3b8; font-size:.72rem; font-weight:600; white-space:nowrap; }
 .top-three-summary span { display:inline-flex; align-items:center; gap:.18rem; }
 .top-three-summary i { font-size:.82rem; font-style:normal; }
-.special-number-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:.5rem; }
+.special-number-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); gap:.5rem; }
 .special-number-item,.attribute-item { display:flex; align-items:center; justify-content:space-between; gap:.25rem; border:1px solid rgba(148,163,184,.12); background:rgba(30,41,59,.72); color:#94a3b8; border-radius:6px; font-size:.72rem; }
-.special-number-item { min-height:46px; padding:.3rem .45rem; white-space:nowrap; }
-.special-number-item .lottery-ball { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; margin:0; flex:0 0 34px; border-radius:50%; color:#fff; font-size:.78rem; font-weight:800; line-height:1; box-shadow:0 3px 9px rgba(0,0,0,.22); }
+.special-number-item { flex-direction:column; justify-content:center; min-height:86px; padding:.5rem .2rem; white-space:nowrap; }
+.number-stats { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.12rem; line-height:1.1; }
+.special-number-item .lottery-ball { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; margin:0; flex:0 0 32px; border-radius:50%; color:#fff; font-size:.78rem; font-weight:800; line-height:1; box-shadow:0 3px 9px rgba(0,0,0,.22); }
 .special-number-item .lottery-ball.red { background:linear-gradient(135deg,#ff6b6b 0%,#ee5a52 100%); }
 .special-number-item .lottery-ball.blue { background:linear-gradient(135deg,#3498db 0%,#2980b9 100%); }
 .special-number-item .lottery-ball.green { background:linear-gradient(135deg,#2ecc71 0%,#27ae60 100%); }
@@ -173,8 +174,8 @@
 .wave-red { border-left:3px solid #fb7185; }.wave-blue { border-left:3px solid #60a5fa; }.wave-green { border-left:3px solid #4ade80; }
 .size-note { margin-top:.5rem; color:#64748b; font-size:.66rem; line-height:1.35; }
 .special-analysis-empty { padding:1.5rem 1rem; color:#94a3b8; text-align:center; }
-@media (max-width:1100px) { .special-analysis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zodiac-group{grid-column:span 3}.special-number-grid{grid-template-columns:repeat(8,minmax(0,1fr))} }
-@media (max-width:760px) { .data-statistics-title-row{align-items:flex-start;flex-direction:column}.data-statistics-page-title{font-size:1.55rem}.data-statistics-page-title span{display:block;margin-top:.35rem;font-size:.82rem}.special-analysis-controls{width:100%;justify-content:flex-end;margin-left:0}.special-analysis-group-title{align-items:flex-start;flex-direction:column}.top-three-summary{flex-wrap:wrap;white-space:normal;gap:.35rem .55rem}.special-analysis-grid{grid-template-columns:1fr}.zodiac-group{grid-column:auto}.special-number-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zodiac-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:1100px) { .special-analysis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.zodiac-group{grid-column:span 3}.special-number-grid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))} }
+@media (max-width:760px) { .data-statistics-title-row{align-items:flex-start;flex-direction:column}.data-statistics-page-title{font-size:1.55rem}.data-statistics-page-title span{display:block;margin-top:.35rem;font-size:.82rem}.special-analysis-controls{width:100%;justify-content:flex-end;margin-left:0}.special-analysis-group-title{align-items:flex-start;flex-direction:column}.top-three-summary{flex-wrap:wrap;white-space:normal;gap:.35rem .55rem}.special-analysis-grid{grid-template-columns:1fr}.zodiac-group{grid-column:auto}.special-number-grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}.zodiac-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
 </style>
 <script>
 (function () {
