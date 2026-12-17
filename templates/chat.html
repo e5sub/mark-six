@@ -237,8 +237,20 @@
         
         .ball-wrapper { 
             display: inline-flex; 
+            flex-direction: column;
             align-items: center; 
-            margin: 5px; 
+            justify-content: center;
+            margin: 5px 7px; 
+        }
+
+        /* 号码球下方的生肖小字（与开奖结果页一致） */
+        .ball-zodiac {
+            margin-top: 3px;
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
         }
         
         .ball { 
@@ -694,13 +706,28 @@
             transform: translateY(-1px);
         }
 
+        /* 品牌 logo 始终靠左，不被折叠布局居中 */
+        .navbar .navbar-brand {
+            margin-left: 0;
+        }
+
         /* 响应式设计 */
         @media (max-width: 992px) {
+            .navbar .container,
             .navbar .container-fluid {
-                flex-direction: column;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                align-items: center;
                 padding: 10px 0;
             }
-            
+
+            /* logo 靠左，汉堡按钮靠右 */
+            .navbar .navbar-brand {
+                margin-right: auto;
+                margin-left: 0;
+            }
+
             .navbar .nav-link {
                 margin: 5px 0;
             }
@@ -924,11 +951,14 @@
                     </div>
                     <div class="ball-container">
                         {% for num in result.no %}
-                        <div class="ball-wrapper"><div class="ball">{{ num }}</div></div>
+                        <div class="ball-wrapper">
+                            <div class="ball">{{ num }}</div>
+                            <span class="ball-zodiac">{{ result.no_zodiacs[loop.index0] if result.no_zodiacs|length > loop.index0 else '' }}</span>
+                        </div>
                         {% endfor %}
                         <div class="ball-wrapper">
                             <div class="ball special">{{ result.sno }}</div>
-                            <span class="zodiac-label">({{ result.sno_zodiac }})</span>
+                            <span class="ball-zodiac">{{ result.sno_zodiac }}</span>
                         </div>
                     </div>
                 </li>
@@ -991,11 +1021,14 @@
                     </div>
                      <div class="ball-container">
                         {% for num in result.no %}
-                        <div class="ball-wrapper"><div class="ball">{{ num }}</div></div>
+                        <div class="ball-wrapper">
+                            <div class="ball">{{ num }}</div>
+                            <span class="ball-zodiac">{{ result.no_zodiacs[loop.index0] if result.no_zodiacs|length > loop.index0 else '' }}</span>
+                        </div>
                         {% endfor %}
                         <div class="ball-wrapper">
                             <div class="ball special">{{ result.sno }}</div>
-                            <span class="zodiac-label">({{ result.sno_zodiac }})</span>
+                            <span class="ball-zodiac">{{ result.sno_zodiac }}</span>
                         </div>
                     </div>
                 </li>

@@ -15362,15 +15362,34 @@ def chat_page():
                     if num:
                         number_to_zodiac[num] = zodiacs[i]
     
+    def _attach_number_zodiacs(records):
+        """为每个号码球附带生肖，供开奖结果列表在号码下方显示。
+
+        优先使用记录自带的 raw_zodiac（与 no 顺序一一对应），缺失时用
+        number_to_zodiac 映射补齐；特码生肖沿用 sno_zodiac。
+        """
+        for record in records:
+            no = record.get('no') or []
+            raw_zodiac = record.get('raw_zodiac') or ''
+            raw_list = [z.strip() for z in str(raw_zodiac).split(',') if z.strip()]
+            zodiacs = []
+            for idx, num in enumerate(no):
+                # 优先用简体映射（与特码生肖一致），raw_zodiac 仅作兜底
+                z = number_to_zodiac.get(num, '')
+                if not z and idx < len(raw_list):
+                    z = raw_list[idx]
+                zodiacs.append(z)
+            record['no_zodiacs'] = zodiacs
+            sno = record.get('sno')
+            record['sno_zodiac'] = number_to_zodiac.get(sno, '')
+
     hk_all_yearly_data = get_yearly_data('hk', current_year)
     hk_data_sorted = sorted(hk_all_yearly_data, key=lambda x: x.get('date', ''), reverse=True)
     hk_latest_10 = hk_data_sorted[:10]
-    for record in hk_latest_10:
-        # 使用澳门的生肖对应关系
-        sno = record.get('sno')
-        record['sno_zodiac'] = number_to_zodiac.get(sno, '')
+    _attach_number_zodiacs(hk_latest_10)
 
     macau_latest_10 = get_yearly_data('macau', current_year)[:10]
+    _attach_number_zodiacs(macau_latest_10)
 
     ball_colors = {
         'red': RED_BALLS,
