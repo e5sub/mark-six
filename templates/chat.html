@@ -706,28 +706,32 @@
             transform: translateY(-1px);
         }
 
-        /* 品牌 logo 始终靠左，不被折叠布局居中 */
+        /* 品牌 logo 固定在导航栏最左侧：用绝对定位脱离 flex 排布，
+           避免 Bootstrap 的 justify-content / 导航菜单 mx-auto 把它挤到中间 */
+        .navbar .container,
+        .navbar .container-fluid {
+            position: relative;
+        }
         .navbar .navbar-brand {
-            margin-left: 0;
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0 !important;
+            z-index: 2;
+        }
+        /* 汉堡按钮靠右；宽屏展开的菜单给左侧 logo 留出空间 */
+        .navbar .navbar-toggler {
+            margin-left: auto;
+        }
+        @media (min-width: 992px) {
+            .navbar .navbar-collapse {
+                margin-left: auto;
+            }
         }
 
         /* 响应式设计 */
         @media (max-width: 992px) {
-            .navbar .container,
-            .navbar .container-fluid {
-                flex-direction: row;
-                flex-wrap: nowrap;
-                justify-content: flex-start;
-                align-items: center;
-                padding: 10px 0;
-            }
-
-            /* logo 靠左，汉堡按钮靠右 */
-            .navbar .navbar-brand {
-                margin-right: auto;
-                margin-left: 0;
-            }
-
             .navbar .nav-link {
                 margin: 5px 0;
             }
