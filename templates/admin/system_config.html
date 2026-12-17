@@ -27,6 +27,53 @@
         padding: 0.7rem 1.3rem;
     }
 
+    /* 分区导航栏：横向可滚动，点击切换，避免长页面反复滚动 */
+    .config-nav {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1.1rem;
+        padding: 0.4rem;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.46);
+        overflow-x: auto;
+        scrollbar-width: thin;
+    }
+
+    .config-nav-tab {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 40px;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: transparent;
+        color: #94a3b8;
+        font-size: 0.86rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    .config-nav-tab:hover {
+        color: #e2e8f0;
+        background: rgba(51, 65, 85, 0.45);
+    }
+
+    .config-nav-tab.active {
+        color: #f8fafc;
+        background: var(--tab-accent, #667eea);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .config-section[hidden] {
+        display: none;
+    }
+
     /* 分区统一纵向排列，避免两列分区高度参差不齐；内部再用等宽栅格 */
     .config-layout {
         display: grid;
@@ -200,9 +247,20 @@
         </div>
     </div>
 
+    <nav class="config-nav" id="configNav" aria-label="配置分区导航">
+        <button type="button" class="config-nav-tab active" data-target="cfg-ai" style="--tab-accent: #667eea;">🤖 AI 配置</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-email" style="--tab-accent: #28a745;">📧 邮件配置</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-system" style="--tab-accent: #ffc107;">🎟️ 系统配置</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-website" style="--tab-accent: #dc3545;">🔧 网站配置</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-turnstile" style="--tab-accent: #22c55e;">🛡️ 人机验证</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-github" style="--tab-accent: #64748b;">🐙 GitHub 登录</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-adsense" style="--tab-accent: #f59e0b;">💰 广告配置</button>
+        <button type="button" class="config-nav-tab" data-target="cfg-features" style="--tab-accent: #0ea5e9;">🧩 功能开关</button>
+    </nav>
+
     <form id="configForm">
         <div class="config-layout">
-            <section class="config-section" style="--section-accent: #667eea;">
+            <section class="config-section" id="cfg-ai" style="--section-accent: #667eea;">
                 <h3 class="config-section-title">🤖 AI 配置</h3>
                 <div class="config-grid">
                     <div class="config-field config-field-full">
@@ -226,7 +284,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #28a745;">
+            <section class="config-section" id="cfg-email" style="--section-accent: #28a745;">
                 <h3 class="config-section-title">📧 邮件配置</h3>
                 <div class="config-grid">
                     <div class="config-switch-grid config-field-full">
@@ -310,7 +368,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #ffc107;">
+            <section class="config-section" id="cfg-system" style="--section-accent: #ffc107;">
                 <h3 class="config-section-title">🎟️ 系统配置</h3>
                 <div class="config-grid">
                     <div class="config-field">
@@ -352,7 +410,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #dc3545;">
+            <section class="config-section" id="cfg-website" style="--section-accent: #dc3545;">
                 <h3 class="config-section-title">🔧 网站配置</h3>
                 <div class="config-grid">
                     <div class="config-field">
@@ -403,7 +461,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #22c55e;">
+            <section class="config-section" id="cfg-turnstile" style="--section-accent: #22c55e;">
                 <h3 class="config-section-title">🛡️ 人机验证配置</h3>
                 <div class="config-grid">
                     <div class="config-switch-item config-field-full">
@@ -429,7 +487,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #64748b;">
+            <section class="config-section" id="cfg-github" style="--section-accent: #64748b;">
                 <h3 class="config-section-title">🐙 GitHub 登录配置</h3>
                 <div class="config-grid">
                     <div class="config-switch-item config-field-full">
@@ -455,7 +513,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #f59e0b;">
+            <section class="config-section" id="cfg-adsense" style="--section-accent: #f59e0b;">
                 <h3 class="config-section-title">💰 广告配置（Google AdSense）</h3>
                 <div class="config-grid">
                     <div class="config-switch-item config-field-full">
@@ -485,7 +543,7 @@
                 </div>
             </section>
 
-            <section class="config-section" style="--section-accent: #0ea5e9;">
+            <section class="config-section" id="cfg-features" style="--section-accent: #0ea5e9;">
                 <h3 class="config-section-title">🧩 功能开关与优化</h3>
                 <div class="config-grid">
                     <div class="config-switch-grid config-field-full">
@@ -541,6 +599,51 @@
 function saveAllConfigs() {
     document.getElementById('configForm').dispatchEvent(new Event('submit'));
 }
+
+// 分区导航切换：只显示目标 section，所有 section 仍在同一个 form 内，
+// hidden 字段不会进入渲染布局，但仍会被 FormData 收集，保存时不会丢配置。
+function switchConfigTab(targetId) {
+    var tabs = document.querySelectorAll('#configNav .config-nav-tab');
+    var sections = document.querySelectorAll('#configForm .config-section');
+    tabs.forEach(function (tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-target') === targetId);
+    });
+    sections.forEach(function (section) {
+        section.hidden = section.id !== targetId;
+    });
+    if (window.location.hash !== '#' + targetId) {
+        history.replaceState(null, '', '#' + targetId);
+    }
+    // 切到网站配置时重绘二维码（隐藏时容器尺寸可能为 0）
+    if (targetId === 'cfg-website' && typeof renderAndroidQrPreview === 'function') {
+        renderAndroidQrPreview();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    var nav = document.getElementById('configNav');
+    if (!nav) {
+        return;
+    }
+    nav.addEventListener('click', function (e) {
+        var tab = e.target.closest('.config-nav-tab');
+        if (tab) {
+            switchConfigTab(tab.getAttribute('data-target'));
+        }
+    });
+    // 支持通过 #cfg-xxx 直达某个分区；否则默认激活第一个分区。
+    // 若这段脚本未能运行，所有 section 保持可见，用户仍可访问全部配置。
+    var hash = (window.location.hash || '').replace('#', '');
+    var initial = hash ? document.getElementById(hash) : null;
+    if (initial && initial.classList.contains('config-section')) {
+        switchConfigTab(hash);
+    } else {
+        var firstTab = nav.querySelector('.config-nav-tab');
+        if (firstTab) {
+            switchConfigTab(firstTab.getAttribute('data-target'));
+        }
+    }
+});
 
 var DEFAULT_ANDROID_QR_URL = {{ android_app_download_url | tojson }};
 
