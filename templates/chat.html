@@ -385,6 +385,9 @@
             margin-top: 0;
             max-width: 92%;
             padding: 7px 11px 8px;
+            /* 覆盖 .ai-message 的 pre-wrap：欢迎语是静态 HTML，缩进空白会被 pre-wrap
+               渲染成大量空行，导致气泡虚高。这里恢复正常空白折叠。 */
+            white-space: normal;
         }
 
         .welcome-message .message-content {
@@ -580,6 +583,18 @@
         .ai-message.error { 
             background: var(--danger-gradient);
             color: white;
+            white-space: normal;
+        }
+
+        /* 错误态小三角跟随红色气泡，避免深灰尾巴与红框格格不入 */
+        .ai-message.error::before {
+            background: linear-gradient(225deg, #dc3545 0%, #dc3545 50%, transparent 50%, transparent 100%);
+        }
+
+        /* 错误提示是纯文案，折叠空白并去掉底部多余间距 */
+        .ai-message.error .message-content {
+            white-space: normal;
+            margin-bottom: 0;
         }
         
         .typing-indicator { 
@@ -1368,7 +1383,10 @@ document.addEventListener('DOMContentLoaded', () => {
             messageContainer.style.transform = 'translateY(0)';
         }, 10);
         
-        return messageDiv;
+        // 返回最外层容器（含头像）：调用方 remove 打字指示器时，必须连头像
+        // 一起移除，否则会残留一个"孤儿头像"，造成同一个 AI 消息两个机器人头像。
+        // 流式处理里 aiMessageDiv.querySelector('.message-content') 仍可向下找到。
+        return messageContainer;
     }
     
     // 显示提示消息
