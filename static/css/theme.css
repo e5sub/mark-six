@@ -312,10 +312,22 @@ html[data-theme="light"] tbody tr:hover {
 /* 按钮与交互态 */
 html[data-theme="light"] .btn-primary,
 html[data-theme="light"] .modern-btn,
-html[data-theme="light"] .btn,
 html[data-theme="light"] .action-btn,
 html[data-theme="light"] .config-nav-tab.active {
     color: #ffffff !important;
+}
+
+html[data-theme="light"] .btn-outline-primary,
+html[data-theme="light"] .btn.btn-outline-primary {
+    color: #007bff !important;
+    background: rgba(0, 123, 255, 0.08) !important;
+    border-color: rgba(0, 123, 255, 0.35) !important;
+}
+
+html[data-theme="light"] .btn-outline-primary:hover,
+html[data-theme="light"] .btn.btn-outline-primary:hover {
+    color: #ffffff !important;
+    background: #007bff !important;
 }
 
 html[data-theme="light"] .config-nav-tab.active:hover {
@@ -1053,5 +1065,322 @@ html[data-theme="light"] .info-panel-label,
 html[data-theme="light"] .app-footer,
 html[data-theme="light"] .site-footer {
     color: var(--theme-text-muted);
+}
+
+/* ==========================================================================
+   全站规则级亮色兜底（动态渲染内容、深色胶囊、内联浅色文字）
+   ========================================================================== */
+
+/* 开奖记录：生肖小标签、农历倒计时、安卓下载浮窗 */
+html[data-theme="light"] .zodiac-label {
+    background: #eef2f7;
+    color: #334155;
+    border-color: #cbd5e1;
+    box-shadow: none;
+}
+
+html[data-theme="light"] .lunar-countdown {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .app-download-qr {
+    background: var(--theme-surface);
+    border-color: var(--theme-border-strong);
+    box-shadow: var(--theme-shadow);
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .app-download-qr-title {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .app-download-qr-hint {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .app-download-qr-close {
+    background: #e2e8f0;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .app-download-qr-close:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+}
+
+/* 历年开奖数据统计面板 */
+html[data-theme="light"] .data-statistics-page-title span,
+html[data-theme="light"] .special-analysis-summary,
+html[data-theme="light"] .top-three-summary,
+html[data-theme="light"] .size-note,
+html[data-theme="light"] .special-analysis-empty,
+html[data-theme="light"] .special-number-item b,
+html[data-theme="light"] .attribute-item b,
+html[data-theme="light"] .attribute-item em {
+    color: #475569;
+}
+
+html[data-theme="light"] .special-analysis-summary strong,
+html[data-theme="light"] .latest-zodiac,
+html[data-theme="light"] .lunar-year-selector-label,
+html[data-theme="light"] .lunar-year-trigger,
+html[data-theme="light"] .lunar-year-trigger i,
+html[data-theme="light"] .lunar-year-options i {
+    color: #4338ca;
+}
+
+html[data-theme="light"] .lunar-year-selector {
+    background: #eef2ff;
+    color: #312e81;
+    border-color: #c7d2fe;
+    box-shadow: none;
+}
+
+html[data-theme="light"] .lunar-year-trigger:hover,
+html[data-theme="light"] .lunar-year-selector.is-open .lunar-year-trigger {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+html[data-theme="light"] .lunar-year-options {
+    background: #ffffff;
+    border-color: #c7d2fe;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .lunar-year-options a {
+    color: #334155;
+}
+
+html[data-theme="light"] .lunar-year-options a:hover,
+html[data-theme="light"] .lunar-year-options a[aria-selected="true"] {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+html[data-theme="light"] .card-compact,
+html[data-theme="light"] .special-analysis-group,
+html[data-theme="light"] .special-number-item,
+html[data-theme="light"] .attribute-item {
+    background: #ffffff;
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .special-analysis-tabs {
+    background: #f1f5f9;
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .special-analysis-tab {
+    color: #475569;
+}
+
+html[data-theme="light"] .special-analysis-tab.active {
+    color: #ffffff;
+}
+
+html[data-theme="light"] .latest-draw-summary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+html[data-theme="light"] .special-analysis-group-title {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .special-number-item.has-count,
+html[data-theme="light"] .attribute-item.has-count {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .special-number-item.has-count b,
+html[data-theme="light"] .attribute-item.has-count b {
+    color: #4338ca;
+}
+
+html[data-theme="light"] .special-number-item.has-count em,
+html[data-theme="light"] .attribute-item.has-count em {
+    color: #3730a3;
+}
+
+/* 数据分析页 */
+html[data-theme="light"] .hero-card,
+html[data-theme="light"] .stat-card-compact,
+html[data-theme="light"] .learning-card,
+html[data-theme="light"] .strategy-item,
+html[data-theme="light"] .region-item,
+html[data-theme="light"] .trend-item,
+html[data-theme="light"] .suggestion-item {
+    background: #ffffff;
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .stat-label,
+html[data-theme="light"] .learning-meta,
+html[data-theme="light"] .table-sub,
+html[data-theme="light"] .empty-text,
+html[data-theme="light"] .region-details,
+html[data-theme="light"] .trend-count,
+html[data-theme="light"] .trend-accuracy,
+html[data-theme="light"] .suggestion-content p,
+html[data-theme="light"] .comparison-meta,
+html[data-theme="light"] .comparison-meta.backtest-rank-meta,
+html[data-theme="light"] .comparison-delta.delta-flat,
+html[data-theme="light"] .comparison-badge.comparison-neutral {
+    color: #64748b;
+}
+
+html[data-theme="light"] .stat-value,
+html[data-theme="light"] .strategy-icon,
+html[data-theme="light"] .strategy-name,
+html[data-theme="light"] .learning-title,
+html[data-theme="light"] .comparison-title,
+html[data-theme="light"] .learning-name,
+html[data-theme="light"] .trend-period,
+html[data-theme="light"] .region-name,
+html[data-theme="light"] .suggestion-icon,
+html[data-theme="light"] .analytics-empty h4,
+html[data-theme="light"] .analytics-empty p {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .stat-value.accuracy,
+html[data-theme="light"] .region-accuracy {
+    color: #047857;
+}
+
+html[data-theme="light"] .comparison-delta.delta-down,
+html[data-theme="light"] .comparison-badge.comparison-down {
+    color: #b91c1c;
+}
+
+html[data-theme="light"] .comparison-delta.delta-up,
+html[data-theme="light"] .comparison-badge.comparison-up {
+    color: #15803d;
+}
+
+/* 澳门号码采集 / 机器学习记录：卡片、胶囊、徽章与状态 */
+html[data-theme="light"] .collect-panel,
+html[data-theme="light"] .region-stat-card,
+html[data-theme="light"] .collection-record-card,
+html[data-theme="light"] .ml-record-card,
+html[data-theme="light"] .region-stat-item,
+html[data-theme="light"] .collection-panel,
+html[data-theme="light"] .ml-panel,
+html[data-theme="light"] .source-item {
+    background: #ffffff;
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .collect-title,
+html[data-theme="light"] .region-stat-title,
+html[data-theme="light"] .collection-record-title,
+html[data-theme="light"] .ml-record-title,
+html[data-theme="light"] .stat-number,
+html[data-theme="light"] .panel-title,
+html[data-theme="light"] .source-item span,
+html[data-theme="light"] .empty-state h3 {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .collect-subtitle,
+html[data-theme="light"] .collection-record-time,
+html[data-theme="light"] .region-stat-total,
+html[data-theme="light"] .region-stat-label,
+html[data-theme="light"] .ml-record-time,
+html[data-theme="light"] .draw-date,
+html[data-theme="light"] .page-info,
+html[data-theme="light"] .empty-state,
+html[data-theme="light"] .empty-state p,
+html[data-theme="light"] .ml-loading-state,
+html[data-theme="light"] .ml-loading-text {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .source-item a {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .zodiac-chip,
+html[data-theme="light"] .special-zodiac,
+html[data-theme="light"] .ball-zodiac {
+    background: #e2e8f0;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .zodiac-hit {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+html[data-theme="light"] .result-pill,
+html[data-theme="light"] .result-success,
+html[data-theme="light"] .result-partial,
+html[data-theme="light"] .result-failed,
+html[data-theme="light"] .result-pending {
+    color: #1e293b;
+}
+
+html[data-theme="light"] .result-success { background: #dcfce7; color: #166534; }
+html[data-theme="light"] .result-partial { background: #dbeafe; color: #1d4ed8; }
+html[data-theme="light"] .result-failed { background: #fee2e2; color: #b91c1c; }
+html[data-theme="light"] .result-pending { background: #fef3c7; color: #92400e; }
+html[data-theme="light"] .pending-state { color: #92400e; }
+
+html[data-theme="light"] .btn-reset {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+html[data-theme="light"] .btn-reset:hover {
+    background: #cbd5e1;
+    color: #0f172a;
+}
+
+/* 内联浅色文字与深色卡片（策略参数等页面） */
+html[data-theme="light"] [style*="color:#aebbd3"],
+html[data-theme="light"] [style*="color: #aebbd3"],
+html[data-theme="light"] [style*="color:#d5e0f2"],
+html[data-theme="light"] [style*="color: #d5e0f2"],
+html[data-theme="light"] [style*="color:#d7e2f2"],
+html[data-theme="light"] [style*="color: #d7e2f2"],
+html[data-theme="light"] [style*="color:#dbe7ff"],
+html[data-theme="light"] [style*="color: #dbe7ff"] {
+    color: #475569 !important;
+}
+
+/* 通知、表单与细节 */
+html[data-theme="light"] .setting-text,
+html[data-theme="light"] .user-switch-text,
+html[data-theme="light"] .notification-count,
+html[data-theme="light"] .notification-empty,
+html[data-theme="light"] .record-label,
+html[data-theme="light"] .record-status,
+html[data-theme="light"] .loader-text,
+html[data-theme="light"] small.form-text,
+html[data-theme="light"] .input-group-text {
+    color: var(--theme-text-muted) !important;
+}
+
+html[data-theme="light"] .notify-status {
+    color: #0369a1 !important;
+}
+
+html[data-theme="light"] .record-item {
+    background: #f8fafc;
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .record-label,
+html[data-theme="light"] .record-status {
+    color: var(--theme-text-strong) !important;
 }
 
