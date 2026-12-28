@@ -691,12 +691,25 @@ html[data-theme="light"] .message-content td {
     border-color: var(--theme-border);
 }
 
+html[data-theme="light"] .user-message .message-time,
+html[data-theme="light"] .user-message .ai-name {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
 html[data-theme="light"] .ai-message.error {
-    color: #ffffff;
+    background: #fef2f2 !important;
+    color: #991b1b !important;
 }
 
 html[data-theme="light"] .ai-message.error::before {
-    background: linear-gradient(225deg, #dc3545 0%, #dc3545 50%, transparent 50%, transparent 100%);
+    background: linear-gradient(225deg, #fef2f2 0%, #fef2f2 50%, transparent 50%, transparent 100%);
+}
+
+html[data-theme="light"] .ai-message.error .ai-name,
+html[data-theme="light"] .ai-message.error .message-time,
+html[data-theme="light"] .ai-message.error .message-content,
+html[data-theme="light"] .ai-message.error .message-content * {
+    color: #b91c1c !important;
 }
 
 /* 用户中心与仪表板子模板 */
@@ -1422,5 +1435,123 @@ html[data-theme="light"] .record-item {
 html[data-theme="light"] .record-label,
 html[data-theme="light"] .record-status {
     color: var(--theme-text-strong) !important;
+}
+
+/* ==========================================================================
+   后台预测记录管理：统计胶囊与平码胶囊
+   ========================================================================== */
+html[data-theme="light"] .group-stat-chip,
+html[data-theme="light"] .inline-chip {
+    background: #f1f5f9;
+    color: #334155;
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .inline-chip.emphasis {
+    background: #dbeafe;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+}
+
+/* ==========================================================================
+   用户中心预测记录（templates/user/predictions.html）
+   ========================================================================== */
+html[data-theme="light"] .prediction-period-compare {
+    background: #ffffff;
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .period-compare-header {
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .period-compare-title,
+html[data-theme="light"] .prediction-title-compact,
+html[data-theme="light"] .strategy-special-zodiac {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .period-compare-subtitle,
+html[data-theme="light"] .strategy-time-mini,
+html[data-theme="light"] .strategy-special-label,
+html[data-theme="light"] .zodiac-info-compact,
+html[data-theme="light"] .pagination-summary,
+html[data-theme="light"] .pagination-ellipsis {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .period-draw-summary,
+html[data-theme="light"] .draw-result-container-centered {
+    background: #fffbeb;
+    border-color: #fde68a;
+    box-shadow: none;
+}
+
+html[data-theme="light"] .period-draw-label,
+html[data-theme="light"] .period-draw-time-value,
+html[data-theme="light"] .draw-summary-zodiac,
+html[data-theme="light"] .period-draw-pending,
+html[data-theme="light"] .draw-result-label-large,
+html[data-theme="light"] .special-zodiac-info {
+    color: #b45309;
+}
+
+html[data-theme="light"] .coverage-summary > div:first-child {
+    color: #334155 !important;
+}
+
+html[data-theme="light"] .coverage-summary span[style] {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+}
+
+html[data-theme="light"] .coverage-summary span[style*="#94a3b8"] {
+    color: #64748b !important;
+}
+
+html[data-theme="light"] .strategy-compare-card {
+    background: var(--theme-surface-soft);
+    border-color: var(--theme-border);
+    box-shadow: none;
+}
+
+html[data-theme="light"] .zodiac-indicator {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid var(--theme-border);
+}
+
+html[data-theme="light"] .zodiac-indicator-large {
+    background: #ffffff;
+    color: #c2410c;
+    border: 1px solid var(--theme-border);
+}
+
+html[data-theme="light"] .special-zodiac {
+    background: #fef9c3;
+    border-color: #fde047;
+    color: #854d0e;
+}
+
+
+html[data-theme="light"] .pagination-links a {
+    background: #ffffff;
+    color: var(--theme-accent);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .pagination-disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+html[data-theme="light"] .help-card {
+    background: var(--theme-surface-soft);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .help-card ul {
+    color: var(--theme-text);
 }
 
