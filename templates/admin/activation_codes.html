@@ -36,7 +36,7 @@
 <div class="card" style="margin-top: 1.5rem;">
     <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
         <h2 class="card-title">📨 激活码申请</h2>
-        <div style="color:#94a3b8; font-size:0.9rem;">默认只展示“申请中”的记录，历史区仅保留最近 30 天</div>
+        <div style="color:var(--theme-text-muted); font-size:0.9rem;">默认只展示“申请中”的记录，历史区仅保留最近 30 天</div>
     </div>
 
     <div class="table-responsive">
@@ -61,8 +61,8 @@
     </div>
 
     <div style="padding: 0 1.25rem 1.25rem;">
-        <details id="activationRequestHistory" style="border-top:1px solid rgba(148,163,184,0.14); padding-top:1rem;">
-            <summary style="cursor:pointer; color:#cbd5e1; font-weight:700; outline:none;">查看最近 30 天处理历史</summary>
+        <details id="activationRequestHistory" style="border-top:1px solid var(--theme-border); padding-top:1rem;">
+            <summary style="cursor:pointer; color:var(--theme-text-strong); font-weight:700; outline:none;">查看最近 30 天处理历史</summary>
             <div class="table-responsive" style="margin-top:1rem;">
                 <table class="table">
                     <thead>
@@ -89,7 +89,7 @@
 
 <!-- 生成激活码模态框 -->
 <div id="generateModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
-    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 20px; width: 90%; max-width: 500px;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--theme-surface-solid); padding: 2rem; border-radius: 20px; width: 90%; max-width: 500px;">
         <h3 style="margin-bottom: 1.5rem;">生成激活码</h3>
         <form id="generateForm">
             <div class="form-group">
@@ -116,13 +116,13 @@
 
 <!-- 发放申请模态框 -->
 <div id="issueRequestModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
-    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 20px; width: 90%; max-width: 520px;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--theme-surface-solid); padding: 2rem; border-radius: 20px; width: 90%; max-width: 520px;">
         <h3 style="margin-bottom: 1.5rem;">发放激活码</h3>
         <form id="issueRequestForm">
             <input type="hidden" id="issueRequestId" name="request_id">
-            <div style="margin-bottom: 1rem; padding: 0.9rem 1rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
-                <div style="font-weight: 700; color: #0f172a;">发放对象：<span id="issueRequestUserLabel">-</span></div>
-                <div style="margin-top: 0.35rem; color: #475569; font-size: 0.92rem;">
+            <div style="margin-bottom: 1rem; padding: 0.9rem 1rem; background: var(--theme-surface-soft); border: 1px solid var(--theme-border); border-radius: 12px;">
+                <div style="font-weight: 700; color: var(--theme-text-strong);">发放对象：<span id="issueRequestUserLabel">-</span></div>
+                <div style="margin-top: 0.35rem; color: var(--theme-text-muted); font-size: 0.92rem;">
                     确认后将为该用户发放激活码。关闭弹窗或点击取消都不会执行发放。
                 </div>
             </div>
@@ -150,7 +150,7 @@
 
 <!-- 驳回申请模态框 -->
 <div id="rejectRequestModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999;">
-    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 2rem; border-radius: 20px; width: 90%; max-width: 520px;">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--theme-surface-solid); padding: 2rem; border-radius: 20px; width: 90%; max-width: 520px;">
         <h3 style="margin-bottom: 1.5rem;">驳回申请</h3>
         <form id="rejectRequestForm">
             <input type="hidden" id="rejectRequestId" name="request_id">
@@ -319,13 +319,13 @@ function renderActivationRequests(rows, targetId = 'activationRequestsList', emp
                     <button type="button" class="btn btn-danger btn-sm" onclick="openRejectRequestModal(event, ${item.id})">驳回</button>
                 </div>
             `
-            : '<span style="color:#94a3b8;">已处理</span>';
+            : '<span style="color:var(--theme-text-muted);">已处理</span>';
 
         if (groupByDate && groupDate !== currentGroupDate) {
             currentGroupDate = groupDate;
             html += `
             <tr>
-                <td colspan="7" style="background:rgba(59,130,246,0.08); color:#cbd5e1; font-weight:700; border-top:1px solid rgba(148,163,184,0.14);">
+                <td colspan="7" style="background:var(--theme-accent-soft); color:var(--theme-text-strong); font-weight:700; border-top:1px solid var(--theme-border);">
                     ${groupDate}
                 </td>
             </tr>
@@ -336,16 +336,16 @@ function renderActivationRequests(rows, targetId = 'activationRequestsList', emp
         <tr>
             <td>
                 <div style="font-weight:700;">${escapeHtml(item.username)}</div>
-                <div style="font-size:0.82rem; color:#94a3b8;">${escapeHtml(item.email)}</div>
+                <div style="font-size:0.82rem; color:var(--theme-text-muted);">${escapeHtml(item.email)}</div>
             </td>
             <td>
                 <div>${escapeHtml(item.request_note) || '-'}</div>
-                ${item.admin_note ? `<div style="font-size:0.82rem; color:#94a3b8; margin-top:0.3rem;">备注：${escapeHtml(item.admin_note)}</div>` : ''}
+                ${item.admin_note ? `<div style="font-size:0.82rem; color:var(--theme-text-muted); margin-top:0.3rem;">备注：${escapeHtml(item.admin_note)}</div>` : ''}
             </td>
             <td><span class="invite-status ${statusClass}">${escapeHtml(item.status_label || item.status)}</span></td>
             <td>
                 ${item.issued_code ? `<div class="invite-code">${escapeHtml(item.issued_code)}</div>` : '-'}
-                ${item.issued_validity_label ? `<div style="font-size:0.82rem; color:#94a3b8; margin-top:0.3rem;">${escapeHtml(item.issued_validity_label)}</div>` : ''}
+                ${item.issued_validity_label ? `<div style="font-size:0.82rem; color:var(--theme-text-muted); margin-top:0.3rem;">${escapeHtml(item.issued_validity_label)}</div>` : ''}
             </td>
             <td>${escapeHtml(item.created_at) || '-'}</td>
             <td>${escapeHtml(item.processed_at) || '-'}</td>
@@ -651,19 +651,20 @@ document.head.insertAdjacentHTML('beforeend', `
 }
 .page-btn {
     padding: 0.5rem 1rem;
-    border: 1px solid #ddd;
-    background: white;
+    border: 1px solid var(--theme-border-strong);
+    background: var(--theme-surface-solid);
+    color: var(--theme-text);
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.2s;
 }
 .page-btn:hover:not(.disabled):not(.active) {
-    background: #f8f9fa;
+    background: var(--theme-surface-soft);
 }
 .page-btn.active {
-    background: #007bff;
-    color: white;
-    border-color: #007bff;
+    background: var(--theme-accent);
+    color: #ffffff;
+    border-color: var(--theme-accent);
 }
 .page-btn.disabled {
     opacity: 0.5;
