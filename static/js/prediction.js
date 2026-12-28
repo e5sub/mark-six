@@ -675,7 +675,7 @@ function displayFinalResult(data, strategy) {
                     margin-top: 1em;
                     margin-bottom: 0.5em;
                     font-weight: 600;
-                    color: #f8fafc;
+                    color: var(--theme-text-strong, #f8fafc);
                 }
                 .markdown-content h1 { font-size: 1.8em; }
                 .markdown-content h2 { font-size: 1.6em; }
@@ -683,7 +683,7 @@ function displayFinalResult(data, strategy) {
                 .markdown-content h4 { font-size: 1.2em; }
                 .markdown-content h5 { font-size: 1.1em; }
                 .markdown-content h6 { font-size: 1em; }
-                .markdown-content p { margin-bottom: 1em; color: #dbe4f0; }
+                .markdown-content p { margin-bottom: 1em; color: var(--theme-text, #dbe4f0); }
                 .markdown-content strong { font-weight: 700; }
                 .markdown-content em { font-style: italic; }
                 .markdown-content ul, .markdown-content ol {
@@ -692,13 +692,13 @@ function displayFinalResult(data, strategy) {
                 }
                 .markdown-content li { margin-bottom: 0.5em; }
                 .markdown-content code {
-                    background-color: rgba(30,41,59,0.9);
+                    background-color: var(--theme-surface-soft, rgba(30,41,59,0.9));
                     padding: 0.2em 0.4em;
                     border-radius: 3px;
                     font-family: monospace;
                 }
                 .markdown-content pre {
-                    background-color: rgba(15,23,42,0.9);
+                    background-color: var(--theme-surface, rgba(15,23,42,0.9));
                     padding: 1em;
                     border-radius: 5px;
                     overflow-x: auto;
@@ -712,7 +712,7 @@ function displayFinalResult(data, strategy) {
                     border-left: 4px solid rgba(148,163,184,0.3);
                     padding-left: 1em;
                     margin-left: 0;
-                    color: #dbe4f0;
+                    color: var(--theme-text, #dbe4f0);
                 }
                 .markdown-content table {
                     border-collapse: collapse;
@@ -725,7 +725,7 @@ function displayFinalResult(data, strategy) {
                     text-align: left;
                 }
                 .markdown-content table th {
-                    background-color: rgba(30,41,59,0.9);
+                    background-color: var(--theme-surface-soft, rgba(30,41,59,0.9));
                 }
             `;
             document.head.appendChild(style);
@@ -843,7 +843,7 @@ function displayPrediction(data, strategy) {
                     margin-top: 1em;
                     margin-bottom: 0.5em;
                     font-weight: 600;
-                    color: #f8fafc;
+                    color: var(--theme-text-strong, #f8fafc);
                 }
                 .markdown-content h1 { font-size: 1.8em; }
                 .markdown-content h2 { font-size: 1.6em; }
@@ -851,7 +851,7 @@ function displayPrediction(data, strategy) {
                 .markdown-content h4 { font-size: 1.2em; }
                 .markdown-content h5 { font-size: 1.1em; }
                 .markdown-content h6 { font-size: 1em; }
-                .markdown-content p { margin-bottom: 1em; color: #dbe4f0; }
+                .markdown-content p { margin-bottom: 1em; color: var(--theme-text, #dbe4f0); }
                 .markdown-content strong { font-weight: 700; }
                 .markdown-content em { font-style: italic; }
                 .markdown-content ul, .markdown-content ol { 
@@ -860,13 +860,13 @@ function displayPrediction(data, strategy) {
                 }
                 .markdown-content li { margin-bottom: 0.5em; }
                 .markdown-content code {
-                    background-color: rgba(30,41,59,0.9);
+                    background-color: var(--theme-surface-soft, rgba(30,41,59,0.9));
                     padding: 0.2em 0.4em;
                     border-radius: 3px;
                     font-family: monospace;
                 }
                 .markdown-content pre {
-                    background-color: rgba(15,23,42,0.9);
+                    background-color: var(--theme-surface, rgba(15,23,42,0.9));
                     padding: 1em;
                     border-radius: 5px;
                     overflow-x: auto;
@@ -880,7 +880,7 @@ function displayPrediction(data, strategy) {
                     border-left: 4px solid rgba(148,163,184,0.3);
                     padding-left: 1em;
                     margin-left: 0;
-                    color: #dbe4f0;
+                    color: var(--theme-text, #dbe4f0);
                 }
                 .markdown-content table {
                     border-collapse: collapse;
@@ -893,7 +893,7 @@ function displayPrediction(data, strategy) {
                     text-align: left;
                 }
                 .markdown-content table th {
-                    background-color: rgba(30,41,59,0.9);
+                    background-color: var(--theme-surface-soft, rgba(30,41,59,0.9));
                 }
             `;
             document.head.appendChild(style);

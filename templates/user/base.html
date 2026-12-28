@@ -1,11 +1,12 @@
 ﻿<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}用户中心{% endblock %} - {{ seo_title or site_name or system_name or 'AI数据分析预测系统' }}</title>
     <meta name="description" content="{{ seo_description or site_description or system_description or (site_name or system_name or 'AI数据分析预测系统') }}">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dark-scrollbar.css') }}">
     <style>
         * {
@@ -540,164 +541,164 @@
         }
 
         /* Force dark styling for child templates that still ship light cards or inline colors. */
-        .main-content .card,
-        .main-content .card-compact,
-        .main-content .stat-card,
-        .main-content .stat-card-compact,
-        .main-content .prediction-card-compact,
-        .main-content .prediction-period-compare,
-        .main-content .strategy-compare-card,
-        .main-content .help-card,
-        .main-content .help-item,
-        .main-content .accuracy-item,
-        .main-content .learning-card,
-        .main-content .strategy-item,
-        .main-content .region-item,
-        .main-content .trend-item,
-        .main-content .suggestion-item,
-        .main-content .hero-card,
-        .main-content .invite-code-item,
-        .main-content .table-wrap,
-        .main-content .modal-content,
-        .main-content [style*="background: white"],
-        .main-content [style*="background:white"],
-        .main-content [style*="linear-gradient(135deg, #fff"],
-        .main-content [style*="linear-gradient(180deg, #fff"],
-        .main-content [style*="rgba(255,255,255"],
-        .main-content [style*="rgba(255, 255, 255"],
-        .main-content [style*="background-color: #fff"],
-        .main-content [style*="background-color:#fff"],
-        .main-content [style*="background: #fff"],
-        .main-content [style*="background:#fff"],
-        .main-content [style*="#f8f9ff"],
-        .main-content [style*="#fbfcfe"],
-        .main-content [style*="#f8f9fa"],
-        .main-content [style*="#ffffff"] {
+        html:not([data-theme="light"]) .main-content .card,
+        html:not([data-theme="light"]) .main-content .card-compact,
+        html:not([data-theme="light"]) .main-content .stat-card,
+        html:not([data-theme="light"]) .main-content .stat-card-compact,
+        html:not([data-theme="light"]) .main-content .prediction-card-compact,
+        html:not([data-theme="light"]) .main-content .prediction-period-compare,
+        html:not([data-theme="light"]) .main-content .strategy-compare-card,
+        html:not([data-theme="light"]) .main-content .help-card,
+        html:not([data-theme="light"]) .main-content .help-item,
+        html:not([data-theme="light"]) .main-content .accuracy-item,
+        html:not([data-theme="light"]) .main-content .learning-card,
+        html:not([data-theme="light"]) .main-content .strategy-item,
+        html:not([data-theme="light"]) .main-content .region-item,
+        html:not([data-theme="light"]) .main-content .trend-item,
+        html:not([data-theme="light"]) .main-content .suggestion-item,
+        html:not([data-theme="light"]) .main-content .hero-card,
+        html:not([data-theme="light"]) .main-content .invite-code-item,
+        html:not([data-theme="light"]) .main-content .table-wrap,
+        html:not([data-theme="light"]) .main-content .modal-content,
+        html:not([data-theme="light"]) .main-content [style*="background: white"],
+        html:not([data-theme="light"]) .main-content [style*="background:white"],
+        html:not([data-theme="light"]) .main-content [style*="linear-gradient(135deg, #fff"],
+        html:not([data-theme="light"]) .main-content [style*="linear-gradient(180deg, #fff"],
+        html:not([data-theme="light"]) .main-content [style*="rgba(255,255,255"],
+        html:not([data-theme="light"]) .main-content [style*="rgba(255, 255, 255"],
+        html:not([data-theme="light"]) .main-content [style*="background-color: #fff"],
+        html:not([data-theme="light"]) .main-content [style*="background-color:#fff"],
+        html:not([data-theme="light"]) .main-content [style*="background: #fff"],
+        html:not([data-theme="light"]) .main-content [style*="background:#fff"],
+        html:not([data-theme="light"]) .main-content [style*="#f8f9ff"],
+        html:not([data-theme="light"]) .main-content [style*="#fbfcfe"],
+        html:not([data-theme="light"]) .main-content [style*="#f8f9fa"],
+        html:not([data-theme="light"]) .main-content [style*="#ffffff"] {
             background: rgba(15, 23, 42, 0.88) !important;
             color: #e5e7eb !important;
             border-color: rgba(148, 163, 184, 0.14) !important;
             box-shadow: 0 14px 32px rgba(2, 6, 23, 0.28) !important;
         }
 
-        .main-content .card-header,
-        .main-content .card-header-compact,
-        .main-content .period-compare-header,
-        .main-content [style*="border-bottom: 1px solid #f0f0f0"],
-        .main-content [style*="border-bottom:1px solid #f0f0f0"],
-        .main-content [style*="border-top:1px solid #eef2f6"],
-        .main-content [style*="border-top: 1px solid #eef2f6"],
-        .main-content [style*="border:1px solid #edf0f4"],
-        .main-content [style*="border: 1px solid #edf0f4"],
-        .main-content [style*="border:1px solid #e8edf5"],
-        .main-content [style*="border: 1px solid #e8edf5"] {
+        html:not([data-theme="light"]) .main-content .card-header,
+        html:not([data-theme="light"]) .main-content .card-header-compact,
+        html:not([data-theme="light"]) .main-content .period-compare-header,
+        html:not([data-theme="light"]) .main-content [style*="border-bottom: 1px solid #f0f0f0"],
+        html:not([data-theme="light"]) .main-content [style*="border-bottom:1px solid #f0f0f0"],
+        html:not([data-theme="light"]) .main-content [style*="border-top:1px solid #eef2f6"],
+        html:not([data-theme="light"]) .main-content [style*="border-top: 1px solid #eef2f6"],
+        html:not([data-theme="light"]) .main-content [style*="border:1px solid #edf0f4"],
+        html:not([data-theme="light"]) .main-content [style*="border: 1px solid #edf0f4"],
+        html:not([data-theme="light"]) .main-content [style*="border:1px solid #e8edf5"],
+        html:not([data-theme="light"]) .main-content [style*="border: 1px solid #e8edf5"] {
             border-color: rgba(148, 163, 184, 0.14) !important;
         }
 
-        .main-content h1,
-        .main-content h2,
-        .main-content h3,
-        .main-content h4,
-        .main-content .card-title,
-        .main-content .card-title-compact,
-        .main-content .prediction-title-compact,
-        .main-content .period-compare-title,
-        .main-content .strategy-special-zodiac,
-        .main-content .learning-title,
-        .main-content .comparison-title,
-        .main-content .strategy-name,
-        .main-content .region-name,
-        .main-content .empty-state h3,
-        .main-content .modal-body h3,
-        .main-content [style*="color: #333"],
-        .main-content [style*="color:#333"],
-        .main-content [style*="color: #24324a"],
-        .main-content [style*="color:#24324a"],
-        .main-content [style*="color: #1f3a56"],
-        .main-content [style*="color:#1f3a56"] {
+        html:not([data-theme="light"]) .main-content h1,
+        html:not([data-theme="light"]) .main-content h2,
+        html:not([data-theme="light"]) .main-content h3,
+        html:not([data-theme="light"]) .main-content h4,
+        html:not([data-theme="light"]) .main-content .card-title,
+        html:not([data-theme="light"]) .main-content .card-title-compact,
+        html:not([data-theme="light"]) .main-content .prediction-title-compact,
+        html:not([data-theme="light"]) .main-content .period-compare-title,
+        html:not([data-theme="light"]) .main-content .strategy-special-zodiac,
+        html:not([data-theme="light"]) .main-content .learning-title,
+        html:not([data-theme="light"]) .main-content .comparison-title,
+        html:not([data-theme="light"]) .main-content .strategy-name,
+        html:not([data-theme="light"]) .main-content .region-name,
+        html:not([data-theme="light"]) .main-content .empty-state h3,
+        html:not([data-theme="light"]) .main-content .modal-body h3,
+        html:not([data-theme="light"]) .main-content [style*="color: #333"],
+        html:not([data-theme="light"]) .main-content [style*="color:#333"],
+        html:not([data-theme="light"]) .main-content [style*="color: #24324a"],
+        html:not([data-theme="light"]) .main-content [style*="color:#24324a"],
+        html:not([data-theme="light"]) .main-content [style*="color: #1f3a56"],
+        html:not([data-theme="light"]) .main-content [style*="color:#1f3a56"] {
             color: #f8fafc !important;
         }
 
-        .main-content p,
-        .main-content li,
-        .main-content small,
-        .main-content label,
-        .main-content .stat-label,
-        .main-content .invite-detail-label,
-        .main-content .strategy-time-mini,
-        .main-content .strategy-special-label,
-        .main-content .comparison-meta,
-        .main-content .table-sub,
-        .main-content .empty-text,
-        .main-content .region-details,
-        .main-content .trend-count,
-        .main-content .trend-accuracy,
-        .main-content .help-text,
-        .main-content .zodiac-info-compact,
-        .main-content [style*="color: #666"],
-        .main-content [style*="color:#666"],
-        .main-content [style*="color: #667"],
-        .main-content [style*="color:#667"],
-        .main-content [style*="color: #778"],
-        .main-content [style*="color:#778"],
-        .main-content [style*="color: #888"],
-        .main-content [style*="color:#888"] {
+        html:not([data-theme="light"]) .main-content p,
+        html:not([data-theme="light"]) .main-content li,
+        html:not([data-theme="light"]) .main-content small,
+        html:not([data-theme="light"]) .main-content label,
+        html:not([data-theme="light"]) .main-content .stat-label,
+        html:not([data-theme="light"]) .main-content .invite-detail-label,
+        html:not([data-theme="light"]) .main-content .strategy-time-mini,
+        html:not([data-theme="light"]) .main-content .strategy-special-label,
+        html:not([data-theme="light"]) .main-content .comparison-meta,
+        html:not([data-theme="light"]) .main-content .table-sub,
+        html:not([data-theme="light"]) .main-content .empty-text,
+        html:not([data-theme="light"]) .main-content .region-details,
+        html:not([data-theme="light"]) .main-content .trend-count,
+        html:not([data-theme="light"]) .main-content .trend-accuracy,
+        html:not([data-theme="light"]) .main-content .help-text,
+        html:not([data-theme="light"]) .main-content .zodiac-info-compact,
+        html:not([data-theme="light"]) .main-content [style*="color: #666"],
+        html:not([data-theme="light"]) .main-content [style*="color:#666"],
+        html:not([data-theme="light"]) .main-content [style*="color: #667"],
+        html:not([data-theme="light"]) .main-content [style*="color:#667"],
+        html:not([data-theme="light"]) .main-content [style*="color: #778"],
+        html:not([data-theme="light"]) .main-content [style*="color:#778"],
+        html:not([data-theme="light"]) .main-content [style*="color: #888"],
+        html:not([data-theme="light"]) .main-content [style*="color:#888"] {
             color: #dbe4f0 !important;
         }
 
-        .main-content .stat-number,
-        .main-content .accuracy-value,
-        .main-content .region-accuracy,
-        .main-content .table-main,
-        .main-content .invite-detail-value {
+        html:not([data-theme="light"]) .main-content .stat-number,
+        html:not([data-theme="light"]) .main-content .accuracy-value,
+        html:not([data-theme="light"]) .main-content .region-accuracy,
+        html:not([data-theme="light"]) .main-content .table-main,
+        html:not([data-theme="light"]) .main-content .invite-detail-value {
             color: #a5b4fc !important;
         }
 
-        .main-content table,
-        .main-content .analytics-table,
-        .main-content .modern-table {
+        html:not([data-theme="light"]) .main-content table,
+        html:not([data-theme="light"]) .main-content .analytics-table,
+        html:not([data-theme="light"]) .main-content .modern-table {
             background: transparent !important;
             color: #e5e7eb !important;
         }
 
-        .main-content th,
-        .main-content thead th,
-        .main-content .modern-table th {
+        html:not([data-theme="light"]) .main-content th,
+        html:not([data-theme="light"]) .main-content thead th,
+        html:not([data-theme="light"]) .main-content .modern-table th {
             background: rgba(30, 41, 59, 0.92) !important;
             color: #e2e8f0 !important;
             border-color: rgba(148, 163, 184, 0.14) !important;
         }
 
-        .main-content td,
-        .main-content .modern-table td {
+        html:not([data-theme="light"]) .main-content td,
+        html:not([data-theme="light"]) .main-content .modern-table td {
             color: #cbd5e1 !important;
             border-color: rgba(148, 163, 184, 0.12) !important;
         }
 
-        .main-content input,
-        .main-content select,
-        .main-content textarea,
-        .main-content .form-control,
-        .main-content .compact-select {
+        html:not([data-theme="light"]) .main-content input,
+        html:not([data-theme="light"]) .main-content select,
+        html:not([data-theme="light"]) .main-content textarea,
+        html:not([data-theme="light"]) .main-content .form-control,
+        html:not([data-theme="light"]) .main-content .compact-select {
             background: rgba(15, 23, 42, 0.88) !important;
             color: #e5e7eb !important;
             border-color: rgba(148, 163, 184, 0.18) !important;
         }
 
-        .main-content input::placeholder,
-        .main-content textarea::placeholder {
+        html:not([data-theme="light"]) .main-content input::placeholder,
+        html:not([data-theme="light"]) .main-content textarea::placeholder {
             color: #dbe4f0 !important;
         }
 
-        .main-content input:-webkit-autofill,
-        .main-content input:-webkit-autofill:hover,
-        .main-content input:-webkit-autofill:focus,
-        .main-content input:-webkit-autofill:active,
-        .main-content textarea:-webkit-autofill,
-        .main-content textarea:-webkit-autofill:hover,
-        .main-content textarea:-webkit-autofill:focus,
-        .main-content select:-webkit-autofill,
-        .main-content select:-webkit-autofill:hover,
-        .main-content select:-webkit-autofill:focus {
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill,
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill:hover,
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill:focus,
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill:active,
+        html:not([data-theme="light"]) .main-content textarea:-webkit-autofill,
+        html:not([data-theme="light"]) .main-content textarea:-webkit-autofill:hover,
+        html:not([data-theme="light"]) .main-content textarea:-webkit-autofill:focus,
+        html:not([data-theme="light"]) .main-content select:-webkit-autofill,
+        html:not([data-theme="light"]) .main-content select:-webkit-autofill:hover,
+        html:not([data-theme="light"]) .main-content select:-webkit-autofill:focus {
             -webkit-text-fill-color: #e5e7eb !important;
             caret-color: #e5e7eb !important;
             box-shadow: 0 0 0 1000px #0f172a inset !important;
@@ -706,12 +707,12 @@
             transition: background-color 9999s ease-out, color 9999s ease-out !important;
         }
 
-        .main-content .alert-card {
+        html:not([data-theme="light"]) .main-content .alert-card {
             background: rgba(120, 53, 15, 0.3) !important;
             border-left-color: #fbbf24 !important;
         }
 
-        .main-content .alert-text {
+        html:not([data-theme="light"]) .main-content .alert-text {
             color: #fde68a !important;
         }
         
@@ -755,6 +756,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
     <div class="github-watermark" aria-hidden="true"></div>

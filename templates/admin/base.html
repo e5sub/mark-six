@@ -1,11 +1,12 @@
 ﻿<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}管理后台{% endblock %} - {{ system_name or site_name or 'AI数据分析预测系统' }}</title>
     <meta name="description" content="{{ system_description or site_description or (system_name or site_name or 'AI数据分析预测系统') }}">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dark-scrollbar.css') }}">
     <style>
         * {
@@ -497,83 +498,83 @@
         }
 
         /* Force dark styling for admin child templates that still embed light cards or inline colors. */
-        .main-content .card,
-        .main-content .stat-card,
-        .main-content .table,
-        .main-content .modal-content,
-        .main-content [style*="background: white"],
-        .main-content [style*="background:white"],
-        .main-content [style*="linear-gradient(135deg, #fff"],
-        .main-content [style*="linear-gradient(180deg, #fff"],
-        .main-content [style*="rgba(255,255,255"],
-        .main-content [style*="rgba(255, 255, 255"],
-        .main-content [style*="background: #fff"],
-        .main-content [style*="background:#fff"],
-        .main-content [style*="background-color: #f8f9fa"],
-        .main-content [style*="background-color:#f8f9fa"],
-        .main-content [style*="#f8f9fa"],
-        .main-content [style*="#f8f9ff"],
-        .main-content [style*="#ffffff"] {
+        html:not([data-theme="light"]) .main-content .card,
+        html:not([data-theme="light"]) .main-content .stat-card,
+        html:not([data-theme="light"]) .main-content .table,
+        html:not([data-theme="light"]) .main-content .modal-content,
+        html:not([data-theme="light"]) .main-content [style*="background: white"],
+        html:not([data-theme="light"]) .main-content [style*="background:white"],
+        html:not([data-theme="light"]) .main-content [style*="linear-gradient(135deg, #fff"],
+        html:not([data-theme="light"]) .main-content [style*="linear-gradient(180deg, #fff"],
+        html:not([data-theme="light"]) .main-content [style*="rgba(255,255,255"],
+        html:not([data-theme="light"]) .main-content [style*="rgba(255, 255, 255"],
+        html:not([data-theme="light"]) .main-content [style*="background: #fff"],
+        html:not([data-theme="light"]) .main-content [style*="background:#fff"],
+        html:not([data-theme="light"]) .main-content [style*="background-color: #f8f9fa"],
+        html:not([data-theme="light"]) .main-content [style*="background-color:#f8f9fa"],
+        html:not([data-theme="light"]) .main-content [style*="#f8f9fa"],
+        html:not([data-theme="light"]) .main-content [style*="#f8f9ff"],
+        html:not([data-theme="light"]) .main-content [style*="#ffffff"] {
             background: rgba(15, 23, 42, 0.88) !important;
             color: #e5e7eb !important;
             border-color: rgba(148, 163, 184, 0.14) !important;
             box-shadow: 0 14px 32px rgba(2, 6, 23, 0.28) !important;
         }
 
-        .main-content h1,
-        .main-content h2,
-        .main-content h3,
-        .main-content h4,
-        .main-content .card-title,
-        .main-content [style*="color: #333"],
-        .main-content [style*="color:#333"] {
+        html:not([data-theme="light"]) .main-content h1,
+        html:not([data-theme="light"]) .main-content h2,
+        html:not([data-theme="light"]) .main-content h3,
+        html:not([data-theme="light"]) .main-content h4,
+        html:not([data-theme="light"]) .main-content .card-title,
+        html:not([data-theme="light"]) .main-content [style*="color: #333"],
+        html:not([data-theme="light"]) .main-content [style*="color:#333"] {
             color: #f8fafc !important;
         }
 
-        .main-content p,
-        .main-content li,
-        .main-content small,
-        .main-content label,
-        .main-content td,
-        .main-content [style*="color: #666"],
-        .main-content [style*="color:#666"] {
+        html:not([data-theme="light"]) .main-content p,
+        html:not([data-theme="light"]) .main-content li,
+        html:not([data-theme="light"]) .main-content small,
+        html:not([data-theme="light"]) .main-content label,
+        html:not([data-theme="light"]) .main-content td,
+        html:not([data-theme="light"]) .main-content [style*="color: #666"],
+        html:not([data-theme="light"]) .main-content [style*="color:#666"] {
             color: #dbe4f0 !important;
         }
 
-        .main-content th,
-        .main-content thead th {
+        html:not([data-theme="light"]) .main-content th,
+        html:not([data-theme="light"]) .main-content thead th {
             background: rgba(30, 41, 59, 0.92) !important;
             color: #e2e8f0 !important;
             border-color: rgba(148, 163, 184, 0.14) !important;
         }
 
-        .main-content td,
-        .main-content tr,
-        .main-content [style*="border-top:1px solid #"],
-        .main-content [style*="border: 1px solid #"],
-        .main-content [style*="border:1px solid #"] {
+        html:not([data-theme="light"]) .main-content td,
+        html:not([data-theme="light"]) .main-content tr,
+        html:not([data-theme="light"]) .main-content [style*="border-top:1px solid #"],
+        html:not([data-theme="light"]) .main-content [style*="border: 1px solid #"],
+        html:not([data-theme="light"]) .main-content [style*="border:1px solid #"] {
             border-color: rgba(148, 163, 184, 0.12) !important;
         }
 
-        .main-content input,
-        .main-content select,
-        .main-content textarea,
-        .main-content .form-control {
+        html:not([data-theme="light"]) .main-content input,
+        html:not([data-theme="light"]) .main-content select,
+        html:not([data-theme="light"]) .main-content textarea,
+        html:not([data-theme="light"]) .main-content .form-control {
             background: rgba(15, 23, 42, 0.88) !important;
             color: #e5e7eb !important;
             border-color: rgba(148, 163, 184, 0.18) !important;
         }
 
-        .main-content input:-webkit-autofill,
-        .main-content input:-webkit-autofill:hover,
-        .main-content input:-webkit-autofill:focus,
-        .main-content input:-webkit-autofill:active,
-        .main-content textarea:-webkit-autofill,
-        .main-content textarea:-webkit-autofill:hover,
-        .main-content textarea:-webkit-autofill:focus,
-        .main-content select:-webkit-autofill,
-        .main-content select:-webkit-autofill:hover,
-        .main-content select:-webkit-autofill:focus {
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill,
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill:hover,
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill:focus,
+        html:not([data-theme="light"]) .main-content input:-webkit-autofill:active,
+        html:not([data-theme="light"]) .main-content textarea:-webkit-autofill,
+        html:not([data-theme="light"]) .main-content textarea:-webkit-autofill:hover,
+        html:not([data-theme="light"]) .main-content textarea:-webkit-autofill:focus,
+        html:not([data-theme="light"]) .main-content select:-webkit-autofill,
+        html:not([data-theme="light"]) .main-content select:-webkit-autofill:hover,
+        html:not([data-theme="light"]) .main-content select:-webkit-autofill:focus {
             -webkit-text-fill-color: #e5e7eb !important;
             caret-color: #e5e7eb !important;
             box-shadow: 0 0 0 1000px #0f172a inset !important;
@@ -671,6 +672,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
     <div class="github-watermark" aria-hidden="true"></div>

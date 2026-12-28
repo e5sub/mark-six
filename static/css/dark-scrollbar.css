@@ -1,10 +1,20 @@
 :root {
-    scrollbar-color: rgba(100, 116, 139, 0.82) rgba(15, 23, 42, 0.92);
+    --theme-scrollbar-track: rgba(15, 23, 42, 0.92);
+    --theme-scrollbar-thumb: rgba(100, 116, 139, 0.82);
+    --theme-scrollbar-thumb-start: rgba(71, 85, 105, 0.95);
+    --theme-scrollbar-thumb-end: rgba(100, 116, 139, 0.95);
+    --theme-scrollbar-thumb-hover-start: rgba(96, 165, 250, 0.95);
+    --theme-scrollbar-thumb-hover-end: rgba(59, 130, 246, 0.95);
+    --theme-autofill-bg: #0f172a;
+    --theme-autofill-text: #e5e7eb;
+    --theme-autofill-border: rgba(148, 163, 184, 0.24);
+
+    scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
     scrollbar-width: thin;
 }
 
 * {
-    scrollbar-color: rgba(100, 116, 139, 0.82) rgba(15, 23, 42, 0.92);
+    scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
     scrollbar-width: thin;
 }
 
@@ -14,22 +24,22 @@
 }
 
 ::-webkit-scrollbar-track {
-    background: rgba(15, 23, 42, 0.92);
+    background: var(--theme-scrollbar-track);
     border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, rgba(71, 85, 105, 0.95), rgba(100, 116, 139, 0.95));
-    border: 2px solid rgba(15, 23, 42, 0.92);
+    background: linear-gradient(180deg, var(--theme-scrollbar-thumb-start), var(--theme-scrollbar-thumb-end));
+    border: 2px solid var(--theme-scrollbar-track);
     border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, rgba(96, 165, 250, 0.95), rgba(59, 130, 246, 0.95));
+    background: linear-gradient(180deg, var(--theme-scrollbar-thumb-hover-start), var(--theme-scrollbar-thumb-hover-end));
 }
 
 ::-webkit-scrollbar-corner {
-    background: rgba(15, 23, 42, 0.92);
+    background: var(--theme-scrollbar-track);
 }
 
 input:-webkit-autofill,
@@ -42,10 +52,10 @@ textarea:-webkit-autofill:focus,
 select:-webkit-autofill,
 select:-webkit-autofill:hover,
 select:-webkit-autofill:focus {
-    -webkit-text-fill-color: #e5e7eb !important;
-    caret-color: #e5e7eb !important;
-    box-shadow: 0 0 0 1000px #0f172a inset !important;
-    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
-    border-color: rgba(148, 163, 184, 0.24) !important;
+    -webkit-text-fill-color: var(--theme-autofill-text) !important;
+    caret-color: var(--theme-autofill-text) !important;
+    box-shadow: 0 0 0 1000px var(--theme-autofill-bg) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--theme-autofill-bg) inset !important;
+    border-color: var(--theme-autofill-border) !important;
     transition: background-color 9999s ease-out, color 9999s ease-out !important;
 }

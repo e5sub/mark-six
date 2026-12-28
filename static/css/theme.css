@@ -1,0 +1,1057 @@
+/* ==========================================================================
+   Mark Six 主题系统
+   由 theme.js 按系统外观（prefers-color-scheme）设置 html[data-theme="dark"|"light"]，
+   本文件在亮色时覆盖各页面内嵌的深色样式，需在其它样式表之后加载。
+   ========================================================================== */
+
+:root {
+    --theme-bg: linear-gradient(135deg, #020617 0%, #0f172a 45%, #111827 100%);
+    --theme-surface: rgba(15, 23, 42, 0.88);
+    --theme-surface-soft: rgba(30, 41, 59, 0.92);
+    --theme-surface-solid: #0f172a;
+    --theme-border: rgba(148, 163, 184, 0.16);
+    --theme-border-strong: rgba(148, 163, 184, 0.28);
+    --theme-text: #e5e7eb;
+    --theme-text-strong: #f8fafc;
+    --theme-text-muted: #94a3b8;
+    --theme-shadow: 0 14px 36px rgba(2, 6, 23, 0.35);
+    --theme-input-bg: rgba(15, 23, 42, 0.82);
+    --theme-accent: #667eea;
+    --theme-accent-soft: rgba(102, 126, 234, 0.12);
+    --theme-toggle-bg: rgba(15, 23, 42, 0.9);
+    --theme-toggle-hover: rgba(30, 41, 59, 0.96);
+
+    --theme-scrollbar-track: rgba(15, 23, 42, 0.92);
+    --theme-scrollbar-thumb: rgba(100, 116, 139, 0.82);
+    --theme-scrollbar-thumb-start: rgba(71, 85, 105, 0.95);
+    --theme-scrollbar-thumb-end: rgba(100, 116, 139, 0.95);
+    --theme-scrollbar-thumb-hover-start: rgba(96, 165, 250, 0.95);
+    --theme-scrollbar-thumb-hover-end: rgba(59, 130, 246, 0.95);
+    --theme-autofill-bg: #0f172a;
+    --theme-autofill-text: #e5e7eb;
+    --theme-autofill-border: rgba(148, 163, 184, 0.24);
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --theme-bg: linear-gradient(135deg, #f1f5f9 0%, #eef2ff 45%, #f8fafc 100%);
+    --theme-surface: rgba(255, 255, 255, 0.94);
+    --theme-surface-soft: #f8fafc;
+    --theme-surface-solid: #ffffff;
+    --theme-border: rgba(15, 23, 42, 0.11);
+    --theme-border-strong: rgba(15, 23, 42, 0.2);
+    --theme-text: #1e293b;
+    --theme-text-strong: #0f172a;
+    --theme-text-muted: #64748b;
+    --theme-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --theme-input-bg: #ffffff;
+    --theme-accent: #4f46e5;
+    --theme-accent-soft: rgba(79, 70, 229, 0.1);
+    --theme-toggle-bg: rgba(255, 255, 255, 0.95);
+    --theme-toggle-hover: #eef2ff;
+
+    --theme-scrollbar-track: rgba(226, 232, 240, 0.85);
+    --theme-scrollbar-thumb: rgba(148, 163, 184, 0.8);
+    --theme-scrollbar-thumb-start: rgba(148, 163, 184, 0.9);
+    --theme-scrollbar-thumb-end: rgba(100, 116, 139, 0.85);
+    --theme-scrollbar-thumb-hover-start: rgba(99, 102, 241, 0.9);
+    --theme-scrollbar-thumb-hover-end: rgba(79, 70, 229, 0.9);
+    --theme-autofill-bg: #ffffff;
+    --theme-autofill-text: #0f172a;
+    --theme-autofill-border: rgba(15, 23, 42, 0.2);
+
+    /* 各页面共用的设计 token（覆盖模板内 :root 的深色值） */
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --secondary-gradient: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+    --success-gradient: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+    --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    --danger-gradient: linear-gradient(135deg, #e11d48 0%, #dc2626 100%);
+    --glass-bg: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(15, 23, 42, 0.1);
+    --panel-bg: rgba(255, 255, 255, 0.96);
+    --panel-soft: #f8fafc;
+    --surface-elevated: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #4f46e5;
+    --accent-soft: rgba(79, 70, 229, 0.1);
+    --section-accent: #4f46e5;
+    --tab-accent: #4f46e5;
+    --shadow-light: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-medium: 0 12px 32px rgba(15, 23, 42, 0.1);
+    --shadow-heavy: 0 18px 44px rgba(15, 23, 42, 0.14);
+}
+
+/* ==========================================================================
+   亮色主题基础覆盖
+   ========================================================================== */
+
+html[data-theme="light"] body {
+    background: var(--theme-bg) !important;
+    background-attachment: fixed;
+    color: var(--theme-text) !important;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] p,
+html[data-theme="light"] li,
+html[data-theme="light"] label,
+html[data-theme="light"] td,
+html[data-theme="light"] th,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] h5,
+html[data-theme="light"] h6 {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] a {
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .github-watermark::before {
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='240' viewBox='0 0 520 240'><text x='18' y='102' font-size='28' font-family='Arial, sans-serif' fill='%230f172a' fill-opacity='1'>github.com/e5sub/mark-six</text><text x='18' y='146' font-size='22' font-family='Arial, sans-serif' fill='%230f172a' fill-opacity='1'>本项目源码仅限非商业用途使用</text></svg>");
+}
+
+html[data-theme="light"] .github-watermark {
+    opacity: 0.05;
+}
+
+/* 通用容器与卡片 */
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .top-bar,
+html[data-theme="light"] .card,
+html[data-theme="light"] .card-compact,
+html[data-theme="light"] .glass-card,
+html[data-theme="light"] .stat-card,
+html[data-theme="light"] .stat-card-compact,
+html[data-theme="light"] .chart-card,
+html[data-theme="light"] .recommendation-card,
+html[data-theme="light"] .invite-code-item,
+html[data-theme="light"] .side-panel,
+html[data-theme="light"] .chat-wrapper,
+html[data-theme="light"] .modal-content,
+html[data-theme="light"] .login-container,
+html[data-theme="light"] .register-container,
+html[data-theme="light"] .auth-container,
+html[data-theme="light"] .glass-panel,
+html[data-theme="light"] .table-wrap,
+html[data-theme="light"] .region-selector,
+html[data-theme="light"] .modern-select,
+html[data-theme="light"] .search-input,
+html[data-theme="light"] #chat-input,
+html[data-theme="light"] .form-control,
+html[data-theme="light"] .compact-select {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .sidebar {
+    box-shadow: 8px 0 30px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .sidebar-header,
+html[data-theme="light"] .card-header,
+html[data-theme="light"] .panel-header,
+html[data-theme="light"] .chat-form,
+html[data-theme="light"] .modal-footer {
+    border-color: var(--theme-border);
+    background: var(--theme-surface-soft);
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .modal-header {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .modal-header h3 {
+    color: #ffffff;
+}
+
+html[data-theme="light"] .modal-body,
+html[data-theme="light"] .modal-footer {
+    background: var(--theme-surface-solid);
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .sidebar-brand,
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .card-title,
+html[data-theme="light"] .main-title,
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .chart-title,
+html[data-theme="light"] .site-logo-nav-text,
+html[data-theme="light"] .auth-logo,
+html[data-theme="light"] .login-header h1,
+html[data-theme="light"] .modal-header h3 {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .sidebar-nav a {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .sidebar-nav a:hover,
+html[data-theme="light"] .sidebar-nav a.active {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+    border-left-color: var(--theme-accent);
+}
+
+html[data-theme="light"] .user-switch,
+html[data-theme="light"] .admin-switch {
+    color: var(--theme-text) !important;
+}
+
+html[data-theme="light"] .user-info,
+html[data-theme="light"] .app-footer,
+html[data-theme="light"] .site-footer,
+html[data-theme="light"] .control-label,
+html[data-theme="light"] .subtitle,
+html[data-theme="light"] .stat-label,
+html[data-theme="light"] .text-muted,
+html[data-theme="light"] .form-group label {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .app-footer a,
+html[data-theme="light"] .site-footer a {
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .mobile-menu-button {
+    background: var(--theme-toggle-bg);
+    color: var(--theme-text-strong);
+    border-color: var(--theme-border-strong);
+    box-shadow: var(--theme-shadow);
+}
+
+/* 表单与输入 */
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea,
+html[data-theme="light"] .form-control,
+html[data-theme="light"] .modern-select,
+html[data-theme="light"] .search-input,
+html[data-theme="light"] #chat-input,
+html[data-theme="light"] .compact-select {
+    background: var(--theme-input-bg) !important;
+    color: var(--theme-text-strong) !important;
+    border-color: var(--theme-border-strong) !important;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder,
+html[data-theme="light"] #chat-input::placeholder {
+    color: var(--theme-text-muted) !important;
+}
+
+html[data-theme="light"] .modern-select option,
+html[data-theme="light"] select option {
+    background: #ffffff;
+    color: #0f172a;
+}
+
+html[data-theme="light"] input:-webkit-autofill,
+html[data-theme="light"] input:-webkit-autofill:hover,
+html[data-theme="light"] input:-webkit-autofill:focus,
+html[data-theme="light"] input:-webkit-autofill:active,
+html[data-theme="light"] textarea:-webkit-autofill,
+html[data-theme="light"] textarea:-webkit-autofill:hover,
+html[data-theme="light"] textarea:-webkit-autofill:focus,
+html[data-theme="light"] select:-webkit-autofill,
+html[data-theme="light"] select:-webkit-autofill:hover,
+html[data-theme="light"] select:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--theme-autofill-text) !important;
+    caret-color: var(--theme-autofill-text) !important;
+    box-shadow: 0 0 0 1000px var(--theme-autofill-bg) inset !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--theme-autofill-bg) inset !important;
+    border-color: var(--theme-autofill-border) !important;
+}
+
+/* 表格 */
+html[data-theme="light"] table,
+html[data-theme="light"] .table,
+html[data-theme="light"] .modern-table,
+html[data-theme="light"] .analytics-table {
+    background: var(--theme-surface) !important;
+    color: var(--theme-text) !important;
+}
+
+html[data-theme="light"] th,
+html[data-theme="light"] thead th,
+html[data-theme="light"] .modern-table th {
+    background: #f1f5f9 !important;
+    color: var(--theme-text-strong) !important;
+    border-color: var(--theme-border) !important;
+}
+
+html[data-theme="light"] td,
+html[data-theme="light"] .modern-table td {
+    color: var(--theme-text) !important;
+    border-color: var(--theme-border) !important;
+}
+
+html[data-theme="light"] tbody tr:nth-child(even) {
+    background: rgba(15, 23, 42, 0.025);
+}
+
+html[data-theme="light"] tbody tr:hover {
+    background: var(--theme-accent-soft);
+}
+
+/* 按钮与交互态 */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .modern-btn,
+html[data-theme="light"] .btn,
+html[data-theme="light"] .action-btn,
+html[data-theme="light"] .config-nav-tab.active {
+    color: #ffffff !important;
+}
+
+html[data-theme="light"] .config-nav-tab.active:hover {
+    color: #ffffff !important;
+    background: var(--theme-accent);
+}
+
+html[data-theme="light"] .region-btn {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .region-btn:hover {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .region-btn.active {
+    background: var(--theme-accent);
+    color: #ffffff;
+}
+
+html[data-theme="light"] .region-btn.active:hover {
+    background: #4338ca;
+}
+
+html[data-theme="light"] .alert,
+html[data-theme="light"] .alert-success,
+html[data-theme="light"] .alert-danger,
+html[data-theme="light"] .alert-warning,
+html[data-theme="light"] .alert-info {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+html[data-theme="light"] .alert-danger,
+html[data-theme="light"] .alert-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+html[data-theme="light"] .alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+html[data-theme="light"] .alert-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+/* 分页 */
+html[data-theme="light"] .pagination a,
+html[data-theme="light"] .pagination span {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .pagination a:hover {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+}
+
+/* ==========================================================================
+   首页（index.html）
+   ========================================================================== */
+
+html[data-theme="light"] .main-title,
+html[data-theme="light"] .panel-header,
+html[data-theme="light"] .chat-header h1,
+html[data-theme="light"] .quick-question-title {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .zodiac-label,
+html[data-theme="light"] .ball-zodiac,
+html[data-theme="light"] .result-item-header,
+html[data-theme="light"] .legend-item,
+html[data-theme="light"] .message-time,
+html[data-theme="light"] .ai-name {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .result-item,
+html[data-theme="light"] .quick-question-btn,
+html[data-theme="light"] .typing-indicator,
+html[data-theme="light"] .message-content pre,
+html[data-theme="light"] .message-content code,
+html[data-theme="light"] .message-content blockquote,
+html[data-theme="light"] .message-content table {
+    background: #f8fafc;
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .result-item:hover,
+html[data-theme="light"] .quick-question-btn:hover {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .ai-message::before {
+    background: linear-gradient(225deg, #f8fafc 0%, #f8fafc 50%, transparent 50%, transparent 100%);
+}
+
+/* 导航栏（Bootstrap 5.3 layout.html 与 chat.html） */
+html[data-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-color: var(--theme-border) !important;
+    box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+}
+
+html[data-theme="light"] .navbar .nav-link,
+html[data-theme="light"] .navbar .navbar-brand {
+    color: var(--theme-text-strong) !important;
+}
+
+html[data-theme="light"] .navbar .nav-link:hover {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent) !important;
+}
+
+html[data-theme="light"] .navbar .navbar-toggler {
+    border-color: var(--theme-border-strong);
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .dropdown-menu {
+    background: #ffffff;
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .dropdown-item {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .dropdown-item:hover,
+html[data-theme="light"] .dropdown-item:focus {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+}
+
+/* ==========================================================================
+   JS 动态注入的深色内联样式适配（首页开奖数据与预测结果）
+   ========================================================================== */
+
+html[data-theme="light"] [style*="rgba(15,23,42"],
+html[data-theme="light"] [style*="rgba(15, 23, 42"] {
+    background: var(--theme-surface) !important;
+    color: var(--theme-text-strong) !important;
+    border-color: var(--theme-border) !important;
+    box-shadow: var(--theme-shadow) !important;
+}
+
+html[data-theme="light"] [style*="rgba(30,41,59"],
+html[data-theme="light"] [style*="rgba(30, 41, 59"] {
+    background: #f1f5f9 !important;
+    color: var(--theme-text-strong) !important;
+    border-color: var(--theme-border) !important;
+}
+
+html[data-theme="light"] [style*="color: #f8fafc"],
+html[data-theme="light"] [style*="color:#f8fafc"],
+html[data-theme="light"] [style*="color: #e2e8f0"],
+html[data-theme="light"] [style*="color:#e2e8f0"],
+html[data-theme="light"] [style*="color:#9fb1c8"] {
+    color: var(--theme-text-strong) !important;
+}
+
+html[data-theme="light"] [style*="color: #94a3b8"],
+html[data-theme="light"] [style*="color:#94a3b8"],
+html[data-theme="light"] [style*="color: #cbd5e1"],
+html[data-theme="light"] [style*="color:#cbd5e1"],
+html[data-theme="light"] [style*="color: #dbe4f0"],
+html[data-theme="light"] [style*="color:#dbe4f0"],
+html[data-theme="light"] [style*="color: #dbeafe"] {
+    color: var(--theme-text-muted) !important;
+}
+
+html[data-theme="light"] .navbar [style*="rgba(255,215,0"] {
+    color: #92400e !important;
+}
+
+/* 模态框内的深色内联样式 */
+html[data-theme="light"] .modal-content [style*="color: #f8fafc"],
+html[data-theme="light"] .modal-content [style*="color:#f8fafc"] {
+    color: var(--theme-text-strong) !important;
+}
+
+/* 首页侧边栏与信息条 */
+html[data-theme="light"] .sidebar-nav a {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .sidebar-nav a:hover {
+    background: var(--theme-accent-soft);
+    border-left-color: var(--theme-accent);
+}
+
+html[data-theme="light"] .sidebar-nav a.active {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+    border-left-color: var(--theme-accent);
+}
+
+html[data-theme="light"] .sidebar-toggle,
+html[data-theme="light"] .mobile-menu-button {
+    background: var(--theme-toggle-bg);
+    color: var(--theme-text-strong);
+    border-color: var(--theme-border-strong);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .sidebar-toggle:hover {
+    background: var(--theme-toggle-hover);
+}
+
+html[data-theme="light"] .info-ribbon {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .info-panel {
+    background: rgba(15, 23, 42, 0.02);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .info-panel-label,
+html[data-theme="light"] .info-panel-value,
+html[data-theme="light"] .info-panel-subtitle,
+html[data-theme="light"] .info-panel-meta {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .info-panel-value {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .info-panel-label i {
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .info-panel-badge {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+    border-color: rgba(79, 70, 229, 0.2);
+}
+
+html[data-theme="light"] .modern-table {
+    background: var(--theme-surface-solid);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .modern-table th,
+html[data-theme="light"] .modern-table thead tr:first-child th,
+html[data-theme="light"] .modern-table thead tr:last-child th {
+    background: #f1f5f9;
+    color: var(--theme-text-strong);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .modern-table thead tr:last-child th {
+    border-bottom: 2px solid var(--theme-border-strong);
+}
+
+html[data-theme="light"] .modern-table td,
+html[data-theme="light"] .modern-table tbody tr:nth-child(even) {
+    background: transparent;
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .modern-table tbody tr:nth-child(even) {
+    background: rgba(15, 23, 42, 0.025);
+}
+
+html[data-theme="light"] .modern-table tbody tr:hover {
+    background: var(--theme-accent-soft);
+}
+
+html[data-theme="light"] .recommendation-card pre,
+html[data-theme="light"] .modal-body pre {
+    background: #f1f5f9;
+    color: var(--theme-text-strong);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .region-btn.disabled {
+    background: #e2e8f0 !important;
+    color: #94a3b8 !important;
+}
+
+html[data-theme="light"] #loadingIndicator,
+html[data-theme="light"] #predictionIndicator {
+    background: var(--theme-surface) !important;
+    border: 1px solid var(--theme-border) !important;
+}
+
+html[data-theme="light"] #loadingIndicator p,
+html[data-theme="light"] #predictionIndicator p {
+    color: var(--theme-text-strong) !important;
+}
+
+/* 聊天页代码高亮与消息细节 */
+html[data-theme="light"] .message-content a {
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .message-content th,
+html[data-theme="light"] .message-content td {
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .ai-message.error {
+    color: #ffffff;
+}
+
+html[data-theme="light"] .ai-message.error::before {
+    background: linear-gradient(225deg, #dc3545 0%, #dc3545 50%, transparent 50%, transparent 100%);
+}
+
+/* 用户中心与仪表板子模板 */
+html[data-theme="light"] .stat-number,
+html[data-theme="light"] .overview-value,
+html[data-theme="light"] .task-value,
+html[data-theme="light"] .accuracy-value {
+    color: var(--theme-text-strong) !important;
+}
+
+html[data-theme="light"] .stat-label,
+html[data-theme="light"] .accuracy-name,
+html[data-theme="light"] .overview-label,
+html[data-theme="light"] .overview-meta,
+html[data-theme="light"] .task-title,
+html[data-theme="light"] .task-hint {
+    color: var(--theme-text-muted) !important;
+}
+
+html[data-theme="light"] .accuracy-item {
+    background: var(--theme-surface-soft) !important;
+    border: 1px solid var(--theme-border);
+}
+
+html[data-theme="light"] .overview-card,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .task-card {
+    background: var(--theme-surface) !important;
+    border-color: var(--theme-border) !important;
+    box-shadow: var(--theme-shadow) !important;
+}
+
+html[data-theme="light"] .panel-header h2 {
+    color: var(--theme-text-strong) !important;
+}
+
+html[data-theme="light"] .panel-link {
+    color: var(--theme-accent) !important;
+}
+
+/* 系统配置页 */
+html[data-theme="light"] .config-nav,
+html[data-theme="light"] .config-section,
+html[data-theme="light"] .config-switch-item,
+html[data-theme="light"] .app-qr-preview {
+    background: var(--theme-surface-soft) !important;
+    border-color: var(--theme-border) !important;
+}
+
+html[data-theme="light"] .config-nav-tab {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .config-nav-tab:hover {
+    color: var(--theme-text-strong);
+    background: var(--theme-accent-soft);
+}
+
+html[data-theme="light"] .config-field label:not(.admin-switch) {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .config-hint {
+    color: var(--theme-text-muted);
+}
+
+/* 聊天页消息区域 */
+html[data-theme="light"] .chat-header,
+html[data-theme="light"] .chat-container {
+    background: var(--theme-surface-soft);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .chat-header h1 {
+    -webkit-text-fill-color: var(--theme-accent);
+}
+
+html[data-theme="light"] .chat-header a,
+html[data-theme="light"] .panel-header i,
+html[data-theme="light"] .panel-header {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .welcome-message .message-content,
+html[data-theme="light"] .quick-question-btn,
+html[data-theme="light"] .typing-indicator {
+    background: var(--theme-surface-solid);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+/* ==========================================================================
+   补全：管理后台导入/迁移/生肖/日志/预测记录
+   ========================================================================== */
+
+html[data-theme="light"] .panel-card,
+html[data-theme="light"] .summary-card,
+html[data-theme="light"] .info-box,
+html[data-theme="light"] .risk-box {
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .panel-card {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .summary-card {
+    background: var(--theme-surface-soft);
+}
+
+html[data-theme="light"] .summary-key,
+html[data-theme="light"] .field-label,
+html[data-theme="light"] .info-box,
+html[data-theme="light"] .risk-box {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .summary-value,
+html[data-theme="light"] .info-box strong,
+html[data-theme="light"] .risk-box strong {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .info-box strong {
+    color: #1d4ed8;
+}
+
+html[data-theme="light"] .info-box div {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .risk-box {
+    background: rgba(245, 158, 11, 0.12);
+}
+
+/* 生肖号码设置 */
+html[data-theme="light"] .zodiac-table-container,
+html[data-theme="light"] .zodiac-table tbody td,
+html[data-theme="light"] .zodiac-table tbody tr:hover td,
+html[data-theme="light"] .form-select,
+html[data-theme="light"] .zodiac-input {
+    background: var(--theme-surface-solid);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .zodiac-table th {
+    background: var(--theme-surface-soft);
+    color: var(--theme-text-strong);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .empty-cell {
+    color: var(--theme-text-muted);
+}
+
+/* 预测记录管理 */
+html[data-theme="light"] .filter-form,
+html[data-theme="light"] .filter-form select,
+html[data-theme="light"] .prediction-summary-panel,
+html[data-theme="light"] .summary-item,
+html[data-theme="light"] .period-group,
+html[data-theme="light"] .period-group-header,
+html[data-theme="light"] .user-pill,
+html[data-theme="light"] .prediction-table th,
+html[data-theme="light"] .prediction-table tbody tr:hover {
+    background: var(--theme-surface-soft);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .filter-form label,
+html[data-theme="light"] .summary-info .label,
+html[data-theme="light"] .period-sub-line,
+html[data-theme="light"] .time-badge,
+html[data-theme="light"] .prediction-table td,
+html[data-theme="light"] .prediction-sub,
+html[data-theme="light"] .muted-text,
+html[data-theme="light"] .empty-state {
+    color: var(--theme-text-muted);
+}
+
+/* 系统日志终端 */
+html[data-theme="light"] .terminal-shell,
+html[data-theme="light"] .terminal-topbar,
+html[data-theme="light"] .terminal-screen,
+html[data-theme="light"] .terminal-meta,
+html[data-theme="light"] .terminal-btn {
+    background: var(--theme-surface-solid);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .terminal-topbar,
+html[data-theme="light"] .terminal-meta {
+    background: var(--theme-surface-soft);
+}
+
+html[data-theme="light"] .terminal-screen {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+    background-size: 100% 28px, 28px 100%;
+}
+
+html[data-theme="light"] .terminal-line,
+html[data-theme="light"] .terminal-message,
+html[data-theme="light"] .meta-value {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .terminal-time,
+html[data-theme="light"] .meta-label,
+html[data-theme="light"] .terminal-line-muted {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .terminal-btn:hover {
+    background: var(--theme-accent-soft);
+    color: var(--theme-accent);
+}
+
+html[data-theme="light"] .terminal-btn-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* ==========================================================================
+   补全：用户中心统计、邀请、澳门采集、推送设置
+   ========================================================================== */
+
+html[data-theme="light"] .stat-card,
+html[data-theme="light"] .region-stat-card,
+html[data-theme="light"] .region-stat-item,
+html[data-theme="light"] .ml-record-card,
+html[data-theme="light"] .ml-panel,
+html[data-theme="light"] .compact-input,
+html[data-theme="light"] .ball-zodiac,
+html[data-theme="light"] .special-zodiac {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .region-stat-item,
+html[data-theme="light"] .compact-input {
+    background: var(--theme-surface-soft);
+}
+
+html[data-theme="light"] .stat-label,
+html[data-theme="light"] .region-stat-total,
+html[data-theme="light"] .region-stat-label,
+html[data-theme="light"] .ml-record-time,
+html[data-theme="light"] .page-info,
+html[data-theme="light"] .empty-state p,
+html[data-theme="light"] .ml-loading-state,
+html[data-theme="light"] .ml-loading-text {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .empty-state,
+html[data-theme="light"] .ml-loading-state {
+    color: var(--theme-text);
+}
+
+html[data-theme="light"] .reward-card,
+html[data-theme="light"] .reward-item,
+html[data-theme="light"] .reward-item:hover,
+html[data-theme="light"] .invite-code-item,
+html[data-theme="light"] .invite-code-item.used,
+html[data-theme="light"] .help-section {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .reward-item,
+html[data-theme="light"] .help-section {
+    background: var(--theme-surface-soft);
+}
+
+html[data-theme="light"] .reward-text strong {
+    color: #15803d;
+}
+
+html[data-theme="light"] .reward-text p,
+html[data-theme="light"] .info-item,
+html[data-theme="light"] .code-date,
+html[data-theme="light"] .used-info,
+html[data-theme="light"] .help-list {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .collection-record-card,
+html[data-theme="light"] .source-item,
+html[data-theme="light"] .collection-panel {
+    background: var(--theme-surface);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .source-item {
+    background: var(--theme-surface-soft);
+}
+
+html[data-theme="light"] .draw-date,
+html[data-theme="light"] .source-item span,
+html[data-theme="light"] .notify-panel {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .notify-panel {
+    background: var(--theme-surface-soft);
+    color: var(--theme-text);
+    border-color: var(--theme-border);
+}
+
+html[data-theme="light"] .notify-toggle-text {
+    color: var(--theme-text-muted);
+}
+
+html[data-theme="light"] .source-item a {
+    color: var(--theme-accent);
+}
+
+/* ==========================================================================
+   补全：亮色下仍然沿用浅色文字的标题、数值与表单
+   ========================================================================== */
+
+html[data-theme="light"] .region-stat-title,
+html[data-theme="light"] .region-stat-value,
+html[data-theme="light"] .ml-record-title,
+html[data-theme="light"] .collect-title,
+html[data-theme="light"] .collection-record-title,
+html[data-theme="light"] .summary-info .value,
+html[data-theme="light"] .period-title-line strong,
+html[data-theme="light"] .prediction-title-compact,
+html[data-theme="light"] .empty-title,
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .comparison-title,
+html[data-theme="light"] .chart-title,
+html[data-theme="light"] .panel-title,
+html[data-theme="light"] .notification-title,
+html[data-theme="light"] .notify-title,
+html[data-theme="light"] .notify-channel-name,
+html[data-theme="light"] .latest-draw-summary,
+html[data-theme="light"] .special-analysis-group-title,
+html[data-theme="light"] .strategy-special-zodiac,
+html[data-theme="light"] .zodiac-indicator,
+html[data-theme="light"] .zodiac-label,
+html[data-theme="light"] .period-compare-title,
+html[data-theme="light"] .prediction-detail,
+html[data-theme="light"] .table-main,
+html[data-theme="light"] .request-item strong,
+html[data-theme="light"] .issued-code,
+html[data-theme="light"] .group-stat-chip,
+html[data-theme="light"] .inline-chip,
+html[data-theme="light"] .user-pill,
+html[data-theme="light"] .terminal-title,
+html[data-theme="light"] .analytics-table thead th,
+html[data-theme="light"] .compact-input,
+html[data-theme="light"] .form-select,
+html[data-theme="light"] .zodiac-input,
+html[data-theme="light"] .filter-form input,
+html[data-theme="light"] .filter-form select {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .collect-subtitle,
+html[data-theme="light"] .collection-record-time,
+html[data-theme="light"] .group-title,
+html[data-theme="light"] .hint,
+html[data-theme="light"] .learning-meta,
+html[data-theme="light"] .table-sub,
+html[data-theme="light"] .empty-text,
+html[data-theme="light"] .region-details,
+html[data-theme="light"] .trend-count,
+html[data-theme="light"] .trend-accuracy,
+html[data-theme="light"] .suggestion-content p,
+html[data-theme="light"] .strategy-special-label,
+html[data-theme="light"] .strategy-time-mini,
+html[data-theme="light"] .summary-note,
+html[data-theme="light"] .top-three-summary,
+html[data-theme="light"] .bet-label,
+html[data-theme="light"] .control-label,
+html[data-theme="light"] .force-label,
+html[data-theme="light"] .help-card ul,
+html[data-theme="light"] .help-text,
+html[data-theme="light"] .record-label,
+html[data-theme="light"] .zodiac-info-compact,
+html[data-theme="light"] .invite-detail-label,
+html[data-theme="light"] .lunar-year-selector-label,
+html[data-theme="light"] .lunar-year-selector,
+html[data-theme="light"] .lunar-year-options a,
+html[data-theme="light"] .app-download-qr-hint,
+html[data-theme="light"] .period-compare-subtitle,
+html[data-theme="light"] .special-analysis-summary,
+html[data-theme="light"] .overview-label,
+html[data-theme="light"] .task-title,
+html[data-theme="light"] .info-panel-label,
+html[data-theme="light"] .app-footer,
+html[data-theme="light"] .site-footer {
+    color: var(--theme-text-muted);
+}
+
