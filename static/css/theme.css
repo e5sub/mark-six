@@ -1440,7 +1440,19 @@ html[data-theme="light"] .record-status {
 /* ==========================================================================
    后台预测记录管理：筛选按钮、统计胶囊与平码胶囊
    ========================================================================== */
-/* 筛选按钮与相邻输入框保持同高、同圆角与字号 */
+/* 筛选卡片框收紧内边距与间距，按钮与相邻输入框保持同高、同圆角与字号 */
+html[data-theme="light"] .filter-form {
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 0.85rem;
+    gap: 0.6rem;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.filter-form .form-group {
+    margin-bottom: 0;
+}
+
 .filter-form .btn {
     height: 33px;
     padding: 0.45rem 0.9rem;
