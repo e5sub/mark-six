@@ -1438,8 +1438,39 @@ html[data-theme="light"] .record-status {
 }
 
 /* ==========================================================================
-   后台预测记录管理：统计胶囊与平码胶囊
+   后台预测记录管理：筛选按钮、统计胶囊与平码胶囊
    ========================================================================== */
+/* 筛选按钮与相邻输入框保持同高、同圆角与字号 */
+.filter-form .btn {
+    height: 33px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.86rem;
+    border-radius: 8px;
+    line-height: 1.2;
+}
+
+html[data-theme="light"] .filter-form .btn {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid var(--theme-border) !important;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+html[data-theme="light"] .filter-form .btn-primary {
+    background: var(--theme-accent-soft) !important;
+    color: var(--theme-accent) !important;
+    border-color: rgba(79, 70, 229, 0.28) !important;
+}
+
+html[data-theme="light"] .filter-form .btn:hover {
+    transform: none;
+    box-shadow: none;
+    background: var(--theme-accent-soft) !important;
+    color: var(--theme-accent) !important;
+    border-color: rgba(79, 70, 229, 0.28) !important;
+}
+
 html[data-theme="light"] .group-stat-chip,
 html[data-theme="light"] .inline-chip {
     background: #f1f5f9;
