@@ -18,6 +18,11 @@
     --theme-input-bg: rgba(15, 23, 42, 0.82);
     --theme-accent: #667eea;
     --theme-accent-soft: rgba(102, 126, 234, 0.12);
+    --theme-gold-text: #fde68a;
+    --theme-blue-text: #dbeafe;
+    --theme-green-text: #86efac;
+    --theme-sky-text: #93c5fd;
+    --theme-red-text: #fca5a5;
     --theme-toggle-bg: rgba(15, 23, 42, 0.9);
     --theme-toggle-hover: rgba(30, 41, 59, 0.96);
 
@@ -48,6 +53,11 @@ html[data-theme="light"] {
     --theme-input-bg: #ffffff;
     --theme-accent: #4f46e5;
     --theme-accent-soft: rgba(79, 70, 229, 0.1);
+    --theme-gold-text: #92400e;
+    --theme-blue-text: #1e40af;
+    --theme-green-text: #15803d;
+    --theme-sky-text: #1d4ed8;
+    --theme-red-text: #b91c1c;
     --theme-toggle-bg: rgba(255, 255, 255, 0.95);
     --theme-toggle-hover: #eef2ff;
 
@@ -500,20 +510,50 @@ html[data-theme="light"] [style*="rgba(30, 41, 59"] {
 
 html[data-theme="light"] [style*="color: #f8fafc"],
 html[data-theme="light"] [style*="color:#f8fafc"],
+html[data-theme="light"] [style*="color: rgb(248, 250, 252)"],
 html[data-theme="light"] [style*="color: #e2e8f0"],
 html[data-theme="light"] [style*="color:#e2e8f0"],
-html[data-theme="light"] [style*="color:#9fb1c8"] {
+html[data-theme="light"] [style*="color: rgb(226, 232, 240)"],
+html[data-theme="light"] [style*="color:#9fb1c8"],
+html[data-theme="light"] [style*="color: rgb(159, 177, 200)"] {
     color: var(--theme-text-strong) !important;
 }
 
 html[data-theme="light"] [style*="color: #94a3b8"],
 html[data-theme="light"] [style*="color:#94a3b8"],
+html[data-theme="light"] [style*="color: rgb(148, 163, 184)"],
 html[data-theme="light"] [style*="color: #cbd5e1"],
 html[data-theme="light"] [style*="color:#cbd5e1"],
+html[data-theme="light"] [style*="color: rgb(203, 213, 225)"],
 html[data-theme="light"] [style*="color: #dbe4f0"],
 html[data-theme="light"] [style*="color:#dbe4f0"],
-html[data-theme="light"] [style*="color: #dbeafe"] {
+html[data-theme="light"] [style*="color: rgb(219, 228, 240)"],
+html[data-theme="light"] [style*="color: #dbeafe"],
+html[data-theme="light"] [style*="color: rgb(219, 234, 254)"] {
     color: var(--theme-text-muted) !important;
+}
+
+/* 动态 JS 生成的语义色徽章（cssText 会把十六进制规范化为 rgb） */
+html[data-theme="light"] [style*="color: #fde68a"],
+html[data-theme="light"] [style*="color: rgb(253, 230, 138)"],
+html[data-theme="light"] [style*="color: #fbbf24"],
+html[data-theme="light"] [style*="color: rgb(251, 191, 36)"] {
+    color: var(--theme-gold-text) !important;
+}
+
+html[data-theme="light"] [style*="color: #86efac"],
+html[data-theme="light"] [style*="color: rgb(134, 239, 172)"] {
+    color: var(--theme-green-text) !important;
+}
+
+html[data-theme="light"] [style*="color: #93c5fd"],
+html[data-theme="light"] [style*="color: rgb(147, 197, 253)"] {
+    color: var(--theme-sky-text) !important;
+}
+
+html[data-theme="light"] [style*="color: #fca5a5"],
+html[data-theme="light"] [style*="color: rgb(252, 165, 165)"] {
+    color: var(--theme-red-text) !important;
 }
 
 html[data-theme="light"] .navbar [style*="rgba(255,215,0"] {

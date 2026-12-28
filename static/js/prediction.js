@@ -183,13 +183,13 @@ function handleStreamingResponse(response, strategy) {
                 <i class="fas fa-robot"></i> AI智能预测
             </span>
         </div>
-        <div id="streamingContent" style="background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.14); min-height: 100px;">
-            <div id="streamingText" style="line-height: 1.7; white-space: pre-wrap; color: #f8fafc;">
-                <div style="display:flex; align-items:center; gap:10px; color:#93c5fd; font-weight:600; margin-bottom:10px;">
+        <div id="streamingContent" style="background: var(--theme-surface, rgba(15, 23, 42, 0.88)); color: var(--theme-text-strong, #f8fafc); padding: 15px; border-radius: 10px; border: 1px solid var(--theme-border, rgba(148, 163, 184, 0.14)); min-height: 100px;">
+            <div id="streamingText" style="line-height: 1.7; white-space: pre-wrap; color: var(--theme-text-strong, #f8fafc);">
+                <div style="display:flex; align-items:center; gap:10px; color:var(--theme-accent, #93c5fd); font-weight:600; margin-bottom:10px;">
                     <span class="streaming-spinner" style="width:14px; height:14px; border:2px solid rgba(147,197,253,0.28); border-top-color:#60a5fa; border-radius:50%; display:inline-block;"></span>
                     <span>AI 正在整理候选并生成分析，请稍候...</span>
                 </div>
-                <div id="streamingStatus" style="font-size:0.92rem; color:#dbe4f0;">
+                <div id="streamingStatus" style="font-size:0.92rem; color:var(--theme-text, #dbe4f0);">
                     正在接收模型输出...
                 </div>
             </div>
@@ -210,7 +210,7 @@ function handleStreamingResponse(response, strategy) {
         const phaseIndex = Math.min(phases.length - 1, Math.floor(chunkCount / 3));
         streamingStatus.innerHTML = `
             <div style="margin-bottom:8px;">${phases[phaseIndex]}</div>
-            <div style="font-size:0.82rem; color:#93c5fd;">已接收 ${chunkCount} 段内容，页面将只展示整理后的结果。</div>
+            <div style="font-size:0.82rem; color:var(--theme-accent, #93c5fd);">已接收 ${chunkCount} 段内容，页面将只展示整理后的结果。</div>
         `;
     }
 
@@ -248,7 +248,7 @@ function handleStreamingResponse(response, strategy) {
                     const message = data.message || '正在整理 AI 结果...';
                     streamingStatus.innerHTML = `
                         <div style="margin-bottom:8px;">${message}</div>
-                        <div style="font-size:0.82rem; color:#93c5fd;">已接收 ${chunkCount} 段内容，连接仍在进行中。</div>
+                        <div style="font-size:0.82rem; color:var(--theme-accent, #93c5fd);">已接收 ${chunkCount} 段内容，连接仍在进行中。</div>
                     `;
                 }
                 return null;
@@ -478,7 +478,7 @@ function renderPredictionInsights(data, strategy) {
                     <div>${formatMlRuntimeSearchWindow(item)}</div>
                 </div>
             `).join('')
-            : '<div style="font-size:0.82rem; color:#dbe4f0;">样本还少，先按基础方式来算。</div>';
+            : '<div style="font-size:0.82rem; color:var(--theme-text, #dbe4f0);">样本还少，先按基础方式来算。</div>';
 
         const specialVotes = meta.ensemble_special_votes || {};
         const voteEntries = Object.entries(specialVotes)
@@ -534,9 +534,9 @@ function renderPredictionInsights(data, strategy) {
             ['学习状态', getMlPromotionStrengthLabel(meta.promotion_strength)],
         ];
         const metricCards = metricItems.map(([label, value]) => `
-            <div style="min-width:0; padding:10px 12px; border-radius:8px; background:rgba(30, 41, 59, 0.62); border:1px solid rgba(148, 163, 184, 0.14);">
-                <div style="font-size:0.72rem; color:#91a4bd; font-weight:700;">${label}</div>
-                <div style="margin-top:4px; font-size:0.96rem; line-height:1.25; color:#f8fafc; font-weight:850; overflow-wrap:anywhere;">${value}</div>
+            <div style="min-width:0; padding:10px 12px; border-radius:8px; background:var(--theme-surface-soft, rgba(30, 41, 59, 0.62)); border:1px solid var(--theme-border, rgba(148, 163, 184, 0.14));">
+                <div style="font-size:0.72rem; color:var(--theme-text-muted, #91a4bd); font-weight:700;">${label}</div>
+                <div style="margin-top:4px; font-size:0.96rem; line-height:1.25; color:var(--theme-text-strong, #f8fafc); font-weight:850; overflow-wrap:anywhere;">${value}</div>
             </div>
         `).join('');
         const detailItems = [
@@ -552,30 +552,30 @@ function renderPredictionInsights(data, strategy) {
             displayCopy.weight_summary,
         ].filter(Boolean);
         const detailRows = detailItems.map(text => `
-            <div style="display:flex; align-items:flex-start; gap:8px; min-width:0; color:#cbd5e1; font-size:0.82rem; line-height:1.65;">
+            <div style="display:flex; align-items:flex-start; gap:8px; min-width:0; color:var(--theme-text, #cbd5e1); font-size:0.82rem; line-height:1.65;">
                 <span style="width:5px; height:5px; flex:0 0 auto; margin-top:0.62em; border-radius:999px; background:#38bdf8;"></span>
                 <span style="min-width:0; overflow-wrap:anywhere;">${text}</span>
             </div>
         `).join('');
         const specialVotesRow = displayCopy.special_votes
-            ? `<div style="margin-top:10px; padding:9px 11px; border-radius:8px; background:rgba(14, 165, 233, 0.10); border:1px solid rgba(56, 189, 248, 0.18); color:#dbeafe; font-size:0.82rem; line-height:1.55;">${displayCopy.special_votes}</div>`
+            ? `<div style="margin-top:10px; padding:9px 11px; border-radius:8px; background:rgba(14, 165, 233, 0.10); border:1px solid rgba(56, 189, 248, 0.18); color:var(--theme-text, #dbeafe); font-size:0.82rem; line-height:1.55;">${displayCopy.special_votes}</div>`
             : '';
 
         sections.push(`
             <div style="margin-top: 18px; display:grid; gap:12px;">
-                <div style="padding: 16px; border-radius: 12px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(45, 212, 191, 0.18); text-align:left;">
+                <div style="padding: 16px; border-radius: 12px; background: var(--theme-surface, rgba(15, 23, 42, 0.9)); border: 1px solid rgba(45, 212, 191, 0.18); text-align:left;">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;">
-                        <div style="font-size: 0.96rem; font-weight: 850; color: #f8fafc;">机器学习说明</div>
-                        <div style="font-size:0.74rem; color:#93c5fd; font-weight:750;">本期系统试算结果</div>
+                        <div style="font-size: 0.96rem; font-weight: 850; color: var(--theme-text-strong, #f8fafc);">机器学习说明</div>
+                        <div style="font-size:0.74rem; color:var(--theme-accent, #93c5fd); font-weight:750;">本期系统试算结果</div>
                     </div>
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap:8px;">${metricCards}</div>
                     ${detailRows ? `<div style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:4px 18px;">${detailRows}</div>` : ''}
-                    ${weightReasonRows ? `<div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(148, 163, 184, 0.14);"><div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; color:#f8fafc;"><strong style="font-size:0.86rem;">策略参考来源</strong>${displayCopy.weight_reason_summary ? `<span style="font-size:0.76rem; color:#9fb1c8;">${displayCopy.weight_reason_summary}</span>` : ''}</div><div style="margin-top:9px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">${weightReasonRows}</div></div>` : ''}
+                    ${weightReasonRows ? `<div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(148, 163, 184, 0.14);"><div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; color:var(--theme-text-strong, #f8fafc);"><strong style="font-size:0.86rem;">策略参考来源</strong>${displayCopy.weight_reason_summary ? `<span style="font-size:0.76rem; color:var(--theme-text-muted, #9fb1c8);">${displayCopy.weight_reason_summary}</span>` : ''}</div><div style="margin-top:9px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">${weightReasonRows}</div></div>` : ''}
                     ${specialVotesRow}
                 </div>
-                <div style="padding: 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(96, 165, 250, 0.18);">
-                    <div style="font-size: 0.92rem; font-weight: 700; color: #f8fafc; margin-bottom: 8px;">系统试算记录</div>
-                    <div style="display:grid; grid-template-columns: 1.1fr 0.8fr 0.8fr 0.8fr; gap:8px; font-size:0.78rem; color:#dbe4f0; font-weight:700; padding-bottom:6px;">
+                <div style="padding: 14px; border-radius: 12px; background: var(--theme-surface, rgba(15, 23, 42, 0.88)); border: 1px solid rgba(96, 165, 250, 0.18);">
+                    <div style="font-size: 0.92rem; font-weight: 700; color: var(--theme-text-strong, #f8fafc); margin-bottom: 8px;">系统试算记录</div>
+                    <div style="display:grid; grid-template-columns: 1.1fr 0.8fr 0.8fr 0.8fr; gap:8px; font-size:0.78rem; color:var(--theme-text, #dbe4f0); font-weight:700; padding-bottom:6px;">
                         <div>偏向</div>
                         <div>一码</div>
                         <div>六码命中</div>
@@ -624,7 +624,7 @@ function displayFinalResult(data, strategy) {
             html += `
                 <div style="display: flex; flex-direction: column; align-items: center;">
                     <div class="lottery-ball ${colorClass}" style="margin-bottom: 5px;">${num}</div>
-                    <div style="font-size: 0.9rem; font-weight: 600; color: #f8fafc;">${zodiac}</div>
+                    <div style="font-size: 0.9rem; font-weight: 600; color: var(--theme-text-strong, #f8fafc);">${zodiac}</div>
                 </div>
             `;
         });
@@ -640,11 +640,11 @@ function displayFinalResult(data, strategy) {
 
         html += `
             <div style="display: flex; align-items: center; justify-content: center; margin-top: 20px; position: relative;">
-                <div style="font-size: 1.2rem; font-weight: 700; color: #f8fafc; margin-right: 15px;">${specialNumberTitle}:</div>
+                <div style="font-size: 1.2rem; font-weight: 700; color: var(--theme-text-strong, #f8fafc); margin-right: 15px;">${specialNumberTitle}:</div>
                 <div style="position: relative; display: flex; flex-direction: column; align-items: center;">
                     <div style="position: absolute; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, rgba(255,215,0,0) 70%); z-index: 0; top: 20px; left: 50%; transform: translate(-50%, -50%);"></div>
                     <div class="lottery-ball ${colorClass} special" style="width: 50px; height: 50px; font-size: 1.4rem; border: 3px solid #ffd700; margin-bottom: 5px; position: relative; z-index: 1; box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);">${specialNum}</div>
-                    <div style="font-size: 1rem; font-weight: 600; color: #f8fafc;">${zodiac}</div>
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--theme-text-strong, #f8fafc);">${zodiac}</div>
                 </div>
             </div>
         `;
@@ -659,9 +659,9 @@ function displayFinalResult(data, strategy) {
             const parsedContent = renderSafeMarkdown(data.recommendation_text);
 
             html += `
-                <div style="margin-top: 20px; text-align: left; background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.14);">
-                    <h4 style="margin-bottom: 10px; color: #f8fafc;">${analysisTitle}:</h4>
-                    <div style="line-height: 1.6; color: #dbe4f0;" class="markdown-content">${parsedContent}</div>
+                <div style="margin-top: 20px; text-align: left; background: var(--theme-surface, rgba(15, 23, 42, 0.88)); color: var(--theme-text-strong, #f8fafc); padding: 15px; border-radius: 10px; border: 1px solid var(--theme-border, rgba(148, 163, 184, 0.14));">
+                    <h4 style="margin-bottom: 10px; color: var(--theme-text-strong, #f8fafc);">${analysisTitle}:</h4>
+                    <div style="line-height: 1.6; color: var(--theme-text, #dbe4f0);" class="markdown-content">${parsedContent}</div>
                 </div>
             `;
 
@@ -787,7 +787,7 @@ function displayPrediction(data, strategy) {
             html += `
                 <div style="display: flex; flex-direction: column; align-items: center;">
                     <div class="lottery-ball ${colorClass}" style="margin-bottom: 5px;">${num}</div>
-                    <div style="font-size: 0.9rem; font-weight: 600; color: #f8fafc;">${zodiac}</div>
+                    <div style="font-size: 0.9rem; font-weight: 600; color: var(--theme-text-strong, #f8fafc);">${zodiac}</div>
                 </div>
             `;
         });
@@ -803,11 +803,11 @@ function displayPrediction(data, strategy) {
         
         html += `
             <div style="display: flex; align-items: center; justify-content: center; margin-top: 20px; position: relative;">
-                <div style="font-size: 1.2rem; font-weight: 700; color: #f8fafc; margin-right: 15px;">${specialNumberTitle}:</div>
+                <div style="font-size: 1.2rem; font-weight: 700; color: var(--theme-text-strong, #f8fafc); margin-right: 15px;">${specialNumberTitle}:</div>
                 <div style="position: relative; display: flex; flex-direction: column; align-items: center;">
                     <div style="position: absolute; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, rgba(255,215,0,0) 70%); z-index: 0; top: 20px; left: 50%; transform: translate(-50%, -50%);"></div>
                     <div class="lottery-ball ${colorClass} special" style="width: 50px; height: 50px; font-size: 1.4rem; border: 3px solid #ffd700; margin-bottom: 5px; position: relative; z-index: 1; box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);">${specialNum}</div>
-                    <div style="font-size: 1rem; font-weight: 600; color: #f8fafc;">${zodiac}</div>
+                    <div style="font-size: 1rem; font-weight: 600; color: var(--theme-text-strong, #f8fafc);">${zodiac}</div>
                 </div>
             </div>
         `;
@@ -827,9 +827,9 @@ function displayPrediction(data, strategy) {
             const parsedContent = renderSafeMarkdown(data.recommendation_text);
             
             html += `
-                <div style="margin-top: 20px; text-align: left; background: rgba(15, 23, 42, 0.88); color: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.14);">
-                    <h4 style="margin-bottom: 10px; color: #f8fafc;">${analysisTitle}:</h4>
-                    <div style="line-height: 1.6; color: #dbe4f0;" class="markdown-content">${parsedContent}</div>
+                <div style="margin-top: 20px; text-align: left; background: var(--theme-surface, rgba(15, 23, 42, 0.88)); color: var(--theme-text-strong, #f8fafc); padding: 15px; border-radius: 10px; border: 1px solid var(--theme-border, rgba(148, 163, 184, 0.14));">
+                    <h4 style="margin-bottom: 10px; color: var(--theme-text-strong, #f8fafc);">${analysisTitle}:</h4>
+                    <div style="line-height: 1.6; color: var(--theme-text, #dbe4f0);" class="markdown-content">${parsedContent}</div>
                 </div>
             `;
             
@@ -979,18 +979,18 @@ function getMacauFiveZodiac() {
 
 // 五码五肖命中结果配色（与「澳门采集」统计页保持一致）
 const FIVE_ZODIAC_HIT_STYLES = {
-    any_hit: { color: '#86efac', background: 'rgba(22, 163, 74, 0.18)' },
-    number_hit: { color: '#86efac', background: 'rgba(22, 163, 74, 0.18)' },
-    zodiac_hit: { color: '#93c5fd', background: 'rgba(37, 99, 235, 0.18)' },
-    wrong: { color: '#fca5a5', background: 'rgba(220, 38, 38, 0.18)' },
+    any_hit: { color: 'var(--theme-green-text, #86efac)', background: 'rgba(22, 163, 74, 0.18)' },
+    number_hit: { color: 'var(--theme-green-text, #86efac)', background: 'rgba(22, 163, 74, 0.18)' },
+    zodiac_hit: { color: 'var(--theme-sky-text, #93c5fd)', background: 'rgba(37, 99, 235, 0.18)' },
+    wrong: { color: 'var(--theme-red-text, #fca5a5)', background: 'rgba(220, 38, 38, 0.18)' },
 };
 
 // 「五码五肖」与「最近一期命中」并排两栏，窄屏自动换行堆叠
 const FIVE_ZODIAC_ROW_STYLE = 'display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;';
-const FIVE_ZODIAC_COLUMN_STYLE = 'flex: 1 1 210px; min-width: 0; padding: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.18);';
-const FIVE_ZODIAC_COLUMN_TITLE_STYLE = 'text-align: center; color: #f8fafc; font-weight: 700; font-size: 0.9rem;';
+const FIVE_ZODIAC_COLUMN_STYLE = 'flex: 1 1 210px; min-width: 0; padding: 12px; border-radius: 12px; background: var(--theme-surface, rgba(15, 23, 42, 0.6)); border: 1px solid var(--theme-border-strong, rgba(148, 163, 184, 0.18));';
+const FIVE_ZODIAC_COLUMN_TITLE_STYLE = 'text-align: center; color: var(--theme-text-strong, #f8fafc); font-weight: 700; font-size: 0.9rem;';
 const FIVE_ZODIAC_COLUMN_META_STYLE = 'margin-top: 6px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;';
-const FIVE_ZODIAC_GROUP_LABEL_STYLE = 'text-align: center; margin-bottom: 6px; color: #cbd5e1; font-size: 0.8rem; font-weight: 700;';
+const FIVE_ZODIAC_GROUP_LABEL_STYLE = 'text-align: center; margin-bottom: 6px; color: var(--theme-text, #cbd5e1); font-size: 0.8rem; font-weight: 700;';
 
 // 命中的号码用金色光圈标出
 function fiveZodiacBallHtml(number, hitNumber) {
@@ -1003,8 +1003,8 @@ function fiveZodiacBallHtml(number, hitNumber) {
 function fiveZodiacChipHtml(zodiac, hitZodiac) {
     const isHit = hitZodiac && String(zodiac) === String(hitZodiac);
     const style = isHit
-        ? 'background: rgba(250, 204, 21, 0.2); color: #fde68a; border: 1px solid rgba(250, 204, 21, 0.7);'
-        : 'background: rgba(59, 130, 246, 0.15); color: #dbeafe; border: 1px solid rgba(96, 165, 250, 0.35);';
+        ? 'background: rgba(250, 204, 21, 0.2); color: var(--theme-gold-text, #fde68a); border: 1px solid rgba(250, 204, 21, 0.7);'
+        : 'background: rgba(59, 130, 246, 0.15); color: var(--theme-text, #dbeafe); border: 1px solid rgba(96, 165, 250, 0.35);';
     return `<span style="${style} border-radius: 999px; padding: 4px 9px; font-size: 0.8rem; font-weight: 700;">${zodiac}</span>`;
 }
 
@@ -1038,10 +1038,10 @@ function fiveZodiacDrawResultHtml(hit) {
     const drawDate = String(hit.draw_date || '').trim();
     return `
         <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;">
-            <span style="color: #94a3b8; font-size: 0.8rem;">开奖特码</span>
+            <span style="color: var(--theme-text-muted, #94a3b8); font-size: 0.8rem;">开奖特码</span>
             <div class="lottery-ball special ${getBallColorClass(special)}" style="width: 34px; height: 34px; font-size: 0.85rem; margin: 0;">${special || '-'}</div>
-            ${zodiac ? `<span style="color: #fde68a; font-weight: 700; font-size: 0.85rem;">${zodiac}</span>` : ''}
-            ${drawDate ? `<span style="color: #94a3b8; font-size: 0.75rem;">${drawDate}</span>` : ''}
+            ${zodiac ? `<span style="color: var(--theme-gold-text, #fde68a); font-weight: 700; font-size: 0.85rem;">${zodiac}</span>` : ''}
+            ${drawDate ? `<span style="color: var(--theme-text-muted, #94a3b8); font-size: 0.75rem;">${drawDate}</span>` : ''}
         </div>
     `;
 }
@@ -1064,10 +1064,10 @@ function displayMacauFiveZodiac(data) {
 
     let html = `
         <div style="text-align: center; margin-bottom: 14px;">
-            <span style="background: rgba(255, 193, 7, 0.14); color: #fbbf24; padding: 5px 15px; border-radius: 20px; font-weight: 600;">
+            <span style="background: rgba(255, 193, 7, 0.14); color: var(--theme-gold-text, #fbbf24); padding: 5px 15px; border-radius: 20px; font-weight: 600;">
                 <i class="fas fa-dice-five"></i> 五码五肖
             </span>
-            <div style="margin-top: 8px; color: #94a3b8; font-size: 0.9rem;">
+            <div style="margin-top: 8px; color: var(--theme-text-muted, #94a3b8); font-size: 0.9rem;">
                 澳门${period ? ` · 第${period}期` : ''}
             </div>
         </div>
@@ -1101,7 +1101,7 @@ function displayMacauFiveZodiac(data) {
             <div style="${FIVE_ZODIAC_COLUMN_STYLE}">
                 <div style="${FIVE_ZODIAC_COLUMN_TITLE_STYLE}">最近一期命中</div>
                 <div style="${FIVE_ZODIAC_COLUMN_META_STYLE}">
-                    <span style="color: #94a3b8; font-size: 0.8rem;">第${hit.period}期</span>
+                    <span style="color: var(--theme-text-muted, #94a3b8); font-size: 0.8rem;">第${hit.period}期</span>
                     ${fiveZodiacResultPillHtml(hit)}
                 </div>
                 <div style="margin-top: 10px;">
@@ -1117,14 +1117,14 @@ function displayMacauFiveZodiac(data) {
     } else {
         html += `<div style="${FIVE_ZODIAC_ROW_STYLE}">${leftColumn}</div>`;
         html += `
-            <div style="margin-top: 12px; text-align: center; color: #fde68a; font-size: 0.85rem;">
+            <div style="margin-top: 12px; text-align: center; color: var(--theme-gold-text, #fde68a); font-size: 0.85rem;">
                 最近一期采集尚未开奖，暂无命中结果。
             </div>
         `;
     }
 
     html += `
-        <div style="margin-top: 14px; text-align: center; color: #94a3b8; font-size: 0.85rem;">
+        <div style="margin-top: 14px; text-align: center; color: var(--theme-text-muted, #94a3b8); font-size: 0.85rem;">
             数据来自澳门采集源，仅供参考。
         </div>
     `;
