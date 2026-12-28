@@ -1453,6 +1453,14 @@ html[data-theme="light"] .inline-chip.emphasis {
     color: #1d4ed8;
 }
 
+html[data-theme="light"] .prediction-sub strong {
+    color: var(--theme-text-strong);
+}
+
+html[data-theme="light"] .app-qr-preview-note strong {
+    color: var(--theme-text-strong);
+}
+
 /* ==========================================================================
    用户中心预测记录（templates/user/predictions.html）
    ========================================================================== */
