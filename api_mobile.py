@@ -417,6 +417,7 @@ def _user_payload(user):
         "username": user.username,
         "email": user.email,
         "is_active": user.is_active,
+        "is_admin": bool(user.is_admin),
         "show_normal_numbers": bool(user.show_normal_numbers),
     }
 
@@ -570,6 +571,15 @@ def _require_active_user():
         return None, error
     if not user.is_active:
         return None, _json_error("activation required", status=403, code="activation_required")
+    return user, None
+
+
+def _require_admin_user():
+    user, error = _require_active_user()
+    if error:
+        return None, error
+    if not user.is_admin:
+        return None, _json_error("admin required", status=403, code="admin_required")
     return user, None
 
 
@@ -1629,6 +1639,7 @@ def api_me():
                 "username": user.username,
                 "email": user.email,
                 "is_active": user.is_active,
+                "is_admin": bool(user.is_admin),
                 "show_normal_numbers": bool(user.show_normal_numbers),
                 "activation_expires_at": user.activation_expires_at.isoformat()
                 if user.activation_expires_at
@@ -1657,6 +1668,7 @@ def api_update_prediction_display_settings():
                 "username": user.username,
                 "email": user.email,
                 "is_active": user.is_active,
+                "is_admin": bool(user.is_admin),
                 "show_normal_numbers": bool(user.show_normal_numbers),
                 "activation_expires_at": user.activation_expires_at.isoformat()
                 if user.activation_expires_at
@@ -1868,12 +1880,12 @@ def api_prediction_summaries():
 
 @mobile_api_bp.route("/update_data", methods=["POST"])
 def api_update_data():
-    user, error = _require_active_user()
+    user, error = _require_admin_user()
     if error:
         return error
 
-    # 手动更新会触发外部抓取、全站开奖写入与预测结算，按账号与 IP 双重限流，
-    # 防止普通用户持续触发高成本任务造成资源耗尽。
+    # 与 Web 端 /api/update_data 口径一致，仅管理员可触发全站开奖更新；
+    # 额外按账号与 IP 双重限流，防止误触导致高成本任务反复执行。
     if (
         _rate_limited(f"mobile_update_data:user:{user.id}", 6, 3600)
         or _rate_limited(f"mobile_update_data:{_client_ip()}", 6, 3600)

@@ -1,4 +1,4 @@
-﻿
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import 'api_client.dart';
+import 'app_theme.dart';
 import 'config.dart';
 import 'models.dart';
 
@@ -56,162 +57,30 @@ class _MarkSixAppState extends State<MarkSixApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: '彩研所',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFB91C1C),
-          secondary: const Color(0xFFF4B547),
-        ),
-        fontFamily: 'NotoSansSC',
-        textTheme: ThemeData.light().textTheme.apply(
-              fontFamily: 'NotoSansSC',
-              displayColor: const Color(0xFF1F2937),
-              bodyColor: const Color(0xFF1F2937),
-            ),
-        primaryTextTheme:
-            ThemeData.light().textTheme.apply(fontFamily: 'NotoSansSC'),
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF6F7FB),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF6F7FB),
-          foregroundColor: Color(0xFF1F2937),
-          elevation: 0,
-          centerTitle: true,
-          titleTextStyle: TextStyle(
-            fontFamily: 'NotoSansSC',
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF1F2937),
-          ),
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Colors.grey.shade200),
-          ),
-        ),
-        dividerTheme: DividerThemeData(
-          color: Colors.grey.shade200,
-          thickness: 1,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: Colors.grey.shade200),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: Colors.grey.shade200),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(
-              color: Color(0xFFB91C1C),
-              width: 1.5,
-            ),
-          ),
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFB91C1C),
-            foregroundColor: Colors.white,
-            minimumSize: const Size(0, 44),
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            textStyle: const TextStyle(
-              fontFamily: 'NotoSansSC',
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(0, 44),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            textStyle: const TextStyle(
-              fontFamily: 'NotoSansSC',
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF1F2937),
-            side: BorderSide(color: Colors.grey.shade300),
-            minimumSize: const Size(0, 40),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            textStyle: const TextStyle(
-              fontFamily: 'NotoSansSC',
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: const Color(0xFFB91C1C),
-            textStyle: const TextStyle(
-              fontFamily: 'NotoSansSC',
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFB91C1C).withOpacity(0.12),
-          elevation: 0,
-          labelTextStyle: WidgetStateProperty.resolveWith((states) {
-            final selected = states.contains(WidgetState.selected);
-            return TextStyle(
-              fontFamily: 'NotoSansSC',
-              fontSize: 11,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected
-                  ? const Color(0xFFB91C1C)
-                  : const Color(0xFF6B7280),
-            );
-          }),
-        ),
-        dialogTheme: DialogThemeData(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-        ),
-      ),
-      home: AnimatedBuilder(
-        animation: _appState,
-        builder: (context, _) {
-          if (!_appState.initialized) {
-            return const SplashScreen();
-          }
-          if (!_updateChecked) {
-            _updateChecked = true;
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              UpdateService.checkForUpdate(context);
-            });
-          }
-          if (_appState.user == null) {
-            return LoginScreen(appState: _appState);
-          }
-          return HomeScreen(appState: _appState);
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
+      home: Builder(
+        builder: (context) {
+          AppTheme.systemBrightness = MediaQuery.platformBrightnessOf(context);
+          return AnimatedBuilder(
+            animation: _appState,
+            builder: (context, _) {
+              if (!_appState.initialized) {
+                return const SplashScreen();
+              }
+              if (!_updateChecked) {
+                _updateChecked = true;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  UpdateService.checkForUpdate(context);
+                });
+              }
+              if (_appState.user == null) {
+                return LoginScreen(appState: _appState);
+              }
+              return HomeScreen(appState: _appState);
+            },
+          );
         },
       ),
     );
@@ -551,7 +420,7 @@ Future<void> showActivationDialog(
                         margin: const EdgeInsets.only(bottom: 8),
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF3F6FB),
+                          color: AppPalette.surfaceAlt,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Column(
@@ -904,7 +773,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 8),
                     Text(
                       '登录后开始你的智能预测',
-                      style: TextStyle(color: Colors.grey.shade600),
+                      style: TextStyle(color: AppPalette.textMuted),
                     ),
                     const SizedBox(height: 24),
                     TextField(
@@ -1302,7 +1171,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final screens = [
-      const RecordsScreen(),
+      RecordsScreen(appState: widget.appState),
       const ZodiacNumbersScreen(),
       ManualPickScreen(appState: widget.appState),
       PredictScreen(appState: widget.appState),
@@ -1455,7 +1324,7 @@ class _ZodiacNumbersScreenState extends State<ZodiacNumbersScreen> {
                           final color = ballColor(item.number);
                           return Container(
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: AppPalette.surface,
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
@@ -1480,7 +1349,7 @@ class _ZodiacNumbersScreenState extends State<ZodiacNumbersScreen> {
                                   style: TextStyle(
                                     fontSize: compact ? 11 : 12,
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.grey.shade700,
+                                    color: AppPalette.textMuted,
                                   ),
                                 ),
                               ],
@@ -1829,12 +1698,12 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                 ? const Color(0x16EF4444)
                 : const Color(0x1494A3B8);
     final foreground = isPending
-        ? const Color(0xFF64748B)
+        ? AppPalette.textMuted
         : isWin
             ? const Color(0xFF2563EB)
             : isLose
                 ? const Color(0xFFDC2626)
-                : const Color(0xFF64748B);
+                : AppPalette.textMuted;
     final text = isPending
         ? '-'
         : isWin
@@ -1960,7 +1829,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppPalette.surface,
         borderRadius: BorderRadius.circular(12),
         boxShadow: const [
           BoxShadow(
@@ -1988,8 +1857,8 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                     const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
                   color: status == 'settled'
-                      ? const Color(0xFFEFF6FF)
-                      : const Color(0xFFFFF3E0),
+                      ? AppPalette.blueSoft
+                      : AppPalette.orangeSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -1998,7 +1867,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                     fontSize: 12,
                     color: status == 'settled'
                         ? const Color(0xFF2563EB)
-                        : Colors.orange,
+                        : AppPalette.orangeText,
                   ),
                 ),
               ),
@@ -2519,10 +2388,10 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           },
           child: Container(
             decoration: BoxDecoration(
-              color: selected ? color.withOpacity(0.12) : Colors.white,
+              color: selected ? color.withOpacity(0.12) : AppPalette.surface,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: selected ? color : Colors.grey.shade300,
+                color: selected ? color : AppPalette.borderStrong,
                 width: selected ? 1.5 : 1,
               ),
             ),
@@ -2859,8 +2728,8 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
-        side: BorderSide(color: Colors.grey.shade300),
-        backgroundColor: Colors.grey.shade50,
+        side: BorderSide(color: AppPalette.borderStrong),
+        backgroundColor: AppPalette.surfaceSoft,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
       );
 
@@ -2886,7 +2755,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           label,
           style: TextStyle(
             fontSize: 13,
-            color: primary ? Colors.white : Colors.black87,
+            color: primary ? Colors.white : AppPalette.textStrong,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -2969,9 +2838,9 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                 }).toList(),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 '点一个分类整批加入；已全选时再点只移出该批。',
-                style: TextStyle(fontSize: 12, color: Colors.grey),
+                style: TextStyle(fontSize: 12, color: AppPalette.textMuted),
               ),
               const SizedBox(height: 12),
               Row(
@@ -3087,7 +2956,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: AppPalette.borderStrong),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Column(
@@ -3104,14 +2973,14 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
-                  color: settled ? Colors.blue.shade50 : Colors.orange.shade50,
+                  color: settled ? AppPalette.blueSoft : AppPalette.orangeSoft,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   settled ? '已结算' : '待结算',
                   style: TextStyle(
                     fontSize: 11,
-                    color: settled ? Colors.blue : Colors.orange,
+                    color: settled ? Colors.blue : AppPalette.orangeText,
                   ),
                 ),
               ),
@@ -3125,7 +2994,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           const SizedBox(height: 2),
           Text(
             '特码 ${item['special_number']?.toString() ?? '-'} · 生肖 ${item['special_zodiac']?.toString() ?? '-'} · 波色 ${item['special_color']?.toString() ?? '-'} · 单双 ${item['special_parity']?.toString() ?? '-'}',
-            style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+            style: TextStyle(fontSize: 11, color: AppPalette.textMuted),
           ),
           const SizedBox(height: 2),
           Text(
@@ -3137,7 +3006,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
               fontWeight: FontWeight.w600,
               color: settled
                   ? (profit != null && profit < 0 ? Colors.red : Colors.green)
-                  : Colors.grey,
+                  : AppPalette.textMuted,
             ),
           ),
           if (!settled && recordId != null)
@@ -3202,7 +3071,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
+                    color: AppPalette.surfaceSoft,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -3270,9 +3139,9 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                 ),
                 Expanded(
                   child: pageItems.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text('没有匹配的记录',
-                              style: TextStyle(color: Colors.grey)))
+                              style: TextStyle(color: AppPalette.textMuted)))
                       : ListView.separated(
                           itemCount: pageItems.length,
                           separatorBuilder: (_, __) => const SizedBox(height: 8),
@@ -3333,9 +3202,9 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: Colors.blue.shade50,
+              color: AppPalette.blueSoft,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.blue.shade200),
+              border: Border.all(color: AppPalette.blueBorder),
             ),
             child: Text(
               label,
@@ -3357,9 +3226,9 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       margin: const EdgeInsets.only(top: 12),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppPalette.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.blue.shade100),
+        border: Border.all(color: AppPalette.blueBorder),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
@@ -3382,7 +3251,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
               ),
               Text(
                 '已选 $_selectedCount 个 · 共 ${total.toStringAsFixed(0)} 元',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF4B5563)),
+                style: TextStyle(fontSize: 12, color: AppPalette.textMuted),
               ),
             ],
           ),
@@ -3475,8 +3344,8 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                         ' ${draw.specialZodiac.isNotEmpty ? draw.specialZodiac : '-'}'
                         ' ${ballColorName(draw.specialNumber)}'
                         ' ${(int.tryParse(draw.specialNumber) ?? 0) % 2 == 0 ? '双' : '单'}',
-                style: const TextStyle(
-                  color: Color(0xFF4B5563),
+                style: TextStyle(
+                  color: AppPalette.textMuted,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
@@ -3550,12 +3419,12 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                               padding: const EdgeInsets.all(12),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.lock, color: Colors.orange),
+                                  Icon(Icons.lock, color: AppPalette.orangeText),
                                   const SizedBox(width: 8),
-                                  const Expanded(
+                                  Expanded(
                                     child: Text(
                                       '账号未激活或已过期，请先激活后使用模拟选号功能。',
-                                      style: TextStyle(color: Colors.orange),
+                                      style: TextStyle(color: AppPalette.orangeText),
                                     ),
                                   ),
                                   TextButton(
@@ -3633,12 +3502,12 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                         if (_hasSelection()) _buildBetPanel(),
                         if (_statusMessage != null)
                           Card(
-                            color: Colors.orange.shade50,
+                            color: AppPalette.orangeSoft,
                             child: Padding(
                               padding: const EdgeInsets.all(12),
                               child: Text(
                                 _statusMessage!,
-                                style: const TextStyle(color: Colors.orange),
+                                style: TextStyle(color: AppPalette.orangeText),
                               ),
                             ),
                           ),
@@ -3656,13 +3525,16 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
 }
 
 class RecordsScreen extends StatefulWidget {
-  const RecordsScreen({super.key});
+  const RecordsScreen({super.key, required this.appState});
+
+  final AppState appState;
 
   @override
   State<RecordsScreen> createState() => _RecordsScreenState();
 }
 
 class _RecordsScreenState extends State<RecordsScreen> {
+  bool get _canUpdateDraws => widget.appState.user?.isAdmin == true;
   List<DrawRecord> _records = [];
   List<DrawRecord> _allRecords = [];
   String _region = 'macau';
@@ -3681,6 +3553,7 @@ class _RecordsScreenState extends State<RecordsScreen> {
   @override
   void initState() {
     super.initState();
+    widget.appState.addListener(_handleAppStateChanged);
     _yearController.text = DateTime.now().year.toString();
     _restoreRegionAndLoad();
     _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -3701,8 +3574,13 @@ class _RecordsScreenState extends State<RecordsScreen> {
     _fetchNextDrawTime();
   }
 
+  void _handleAppStateChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    widget.appState.removeListener(_handleAppStateChanged);
     _countdownTimer?.cancel();
     _recordsRefreshTimer?.cancel();
     _yearController.dispose();
@@ -3921,9 +3799,20 @@ class _RecordsScreenState extends State<RecordsScreen> {
   }
 
   Future<void> _updateDrawData() async {
+    if (!_canUpdateDraws) {
+      _showMessage('需要管理员权限');
+      return;
+    }
     setState(() => _updatingDraws = true);
     try {
       final res = await ApiClient.instance.updateDrawData(region: _region);
+      final errorCode = res['error']?.toString() ?? '';
+      if (errorCode == 'admin_required' || errorCode == 'auth_required') {
+        await widget.appState.loadMe();
+        widget.appState.notifyListeners();
+        _showMessage('需要管理员权限');
+        return;
+      }
       final message = res['message']?.toString() ?? '';
       if (res['success'] == true) {
         _showMessage(message.isEmpty ? '开奖记录更新完成' : message);
@@ -4065,8 +3954,8 @@ class _RecordsScreenState extends State<RecordsScreen> {
             top: 16,
             bottom: MediaQuery.of(context).viewInsets.bottom + 16,
           ),
-          decoration: const BoxDecoration(
-            color: Colors.white,
+          decoration: BoxDecoration(
+            color: AppPalette.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: SingleChildScrollView(
@@ -4078,7 +3967,7 @@ class _RecordsScreenState extends State<RecordsScreen> {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade300,
+                    color: AppPalette.borderStrong,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -4199,10 +4088,10 @@ class _RecordsScreenState extends State<RecordsScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.schedule,
                   size: 14,
-                  color: Color(0xFF6B7280),
+                  color: AppPalette.textMuted,
                 ),
                 const SizedBox(width: 4),
                 Expanded(
@@ -4210,8 +4099,8 @@ class _RecordsScreenState extends State<RecordsScreen> {
                     _nextDrawHintText(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Color(0xFF6B7280),
+                    style: TextStyle(
+                      color: AppPalette.textMuted,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -4231,20 +4120,22 @@ class _RecordsScreenState extends State<RecordsScreen> {
                     label: const Text('筛选搜索'),
                   ),
                 ),
-                const SizedBox(width: 12),
-                OutlinedButton.icon(
-                  onPressed: (_loading || _updatingDraws)
-                      ? null
-                      : _updateDrawData,
-                  icon: _updatingDraws
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.refresh),
-                  label: Text(_updatingDraws ? '更新中' : '更新开奖'),
-                ),
+                if (_canUpdateDraws) ...[
+                  const SizedBox(width: 12),
+                  OutlinedButton.icon(
+                    onPressed: (_loading || _updatingDraws)
+                        ? null
+                        : _updateDrawData,
+                    icon: _updatingDraws
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.refresh),
+                    label: Text(_updatingDraws ? '更新中' : '更新开奖'),
+                  ),
+                ],
               ],
             ),
           ),
@@ -4411,7 +4302,7 @@ class _NumberZodiacTile extends StatelessWidget {
         SizedBox(height: gap),
         Text(
           zodiac,
-          style: TextStyle(fontSize: zodiacFontSize, color: Colors.grey.shade700),
+          style: TextStyle(fontSize: zodiacFontSize, color: AppPalette.textMuted),
         ),
       ],
     );
@@ -4476,7 +4367,7 @@ class _Ball extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: outlined ? Colors.white : color,
+        color: outlined ? AppPalette.surface : color,
         border: Border.all(color: color, width: 2),
       ),
       child: Center(
@@ -4514,7 +4405,7 @@ class _PredictScreenState extends State<PredictScreen> {
   static const String _macauFiveZodiacKey = 'macau_five_zodiac';
 
   String _region = 'macau';
-  String _strategy = 'ml';
+  String _strategy = _macauFiveZodiacKey;
   bool _loading = false;
   Map<String, dynamic>? _result;
   Map<String, dynamic>? _macauFiveZodiac;
@@ -4635,10 +4526,10 @@ class _PredictScreenState extends State<PredictScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
               gradient: selected ? gradient : null,
-              color: selected ? null : const Color(0xFFF7FAFC),
+              color: selected ? null : AppPalette.surfaceSoft,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: selected ? Colors.transparent : const Color(0xFFE2E8F0),
+                color: selected ? Colors.transparent : AppPalette.border,
               ),
               boxShadow: selected
                   ? [
@@ -4674,7 +4565,7 @@ class _PredictScreenState extends State<PredictScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: selected ? Colors.white : const Color(0xFF1F2937),
+                      color: selected ? Colors.white : AppPalette.textStrong,
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                     ),
@@ -4702,9 +4593,13 @@ class _PredictScreenState extends State<PredictScreen> {
           if (!mounted) return;
           setState(() {
             _region = value;
+            _strategy = value == 'macau' ? _macauFiveZodiacKey : 'ml';
             _resetPrediction();
           });
           _loadPredictionRecords();
+          if (value == 'macau' && widget.appState.activationValid) {
+            _handleMacauFiveZodiac();
+          }
         },
         child: Container(
           height: 48,
@@ -4744,8 +4639,15 @@ class _PredictScreenState extends State<PredictScreen> {
   Future<void> _restoreRegionAndLoad() async {
     final savedRegion = await _loadLastRegion();
     if (!mounted) return;
-    setState(() => _region = savedRegion);
+    setState(() {
+      _region = savedRegion;
+      _strategy = savedRegion == 'macau' ? _macauFiveZodiacKey : 'ml';
+      _resetPrediction();
+    });
     _loadPredictionRecords();
+    if (savedRegion == 'macau' && widget.appState.activationValid) {
+      _handleMacauFiveZodiac();
+    }
   }
 
   void _resetPrediction() {
@@ -5092,7 +4994,7 @@ class _PredictScreenState extends State<PredictScreen> {
       width: 140,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.75),
+        color: AppPalette.surface.withOpacity(0.75),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -5102,7 +5004,7 @@ class _PredictScreenState extends State<PredictScreen> {
             label,
             style: TextStyle(
               fontSize: 11,
-              color: Colors.grey.shade700,
+              color: AppPalette.textMuted,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -5128,12 +5030,14 @@ class _PredictScreenState extends State<PredictScreen> {
   ) {
     final palettes = [
       (
-        background: const LinearGradient(
-          colors: [Color(0xFFFFF8D6), Color(0xFFFFECB0)],
+        background: LinearGradient(
+          colors: AppPalette.isDark
+              ? [const Color(0x29C69200), const Color(0x1FC69200)]
+              : [const Color(0xFFFFF8D6), const Color(0xFFFFECB0)],
         ),
-        border: const Color(0x47C49200),
+        border: AppPalette.goldBorder,
         badge: const Color(0xFFC69200),
-        title: const Color(0xFF7A5600),
+        title: AppPalette.goldText,
         ribbon: const LinearGradient(
           colors: [Color(0xFFC69200), Color(0xFFFFC107)],
         ),
@@ -5141,12 +5045,14 @@ class _PredictScreenState extends State<PredictScreen> {
         ribbonNote: '当前集成优先级最高',
       ),
       (
-        background: const LinearGradient(
-          colors: [Color(0xFFF0F4F8), Color(0xFFDFE7EF)],
+        background: LinearGradient(
+          colors: AppPalette.isDark
+              ? [const Color(0x23607D8B), const Color(0x1A607D8B)]
+              : [const Color(0xFFF0F4F8), const Color(0xFFDFE7EF)],
         ),
         border: const Color(0x42607D8B),
         badge: const Color(0xFF607D8B),
-        title: const Color(0xFF38505D),
+        title: AppPalette.textStrong,
         ribbon: const LinearGradient(
           colors: [Color(0xFF607D8B), Color(0xFFB0BEC5)],
         ),
@@ -5154,12 +5060,14 @@ class _PredictScreenState extends State<PredictScreen> {
         ribbonNote: '当前集成优先级第二',
       ),
       (
-        background: const LinearGradient(
-          colors: [Color(0xFFFFF1E6), Color(0xFFFBDFC6)],
+        background: LinearGradient(
+          colors: AppPalette.isDark
+              ? [const Color(0x23BF6622), const Color(0x1ABF6622)]
+              : [const Color(0xFFFFF1E6), const Color(0xFFFBDFC6)],
         ),
         border: const Color(0x42BF6622),
         badge: const Color(0xFFBF6622),
-        title: const Color(0xFF8A4516),
+        title: AppPalette.orangeText,
         ribbon: const LinearGradient(
           colors: [Color(0xFFBF6622), Color(0xFFCD7F32)],
         ),
@@ -5203,19 +5111,19 @@ class _PredictScreenState extends State<PredictScreen> {
               children: [
                 Text(
                   palette.ribbonTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFFFFFAF0),
+                    color: Colors.white,
                   ),
                 ),
                 const Spacer(),
                 Text(
                   palette.ribbonNote,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFFFFAF0),
+                    color: Colors.white,
                   ),
                 ),
               ],
@@ -5262,12 +5170,12 @@ class _PredictScreenState extends State<PredictScreen> {
           const SizedBox(height: 4),
           Text(
             '特码命中率：$accuracyText',
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
+            style: TextStyle(fontSize: 12, color: AppPalette.textStrong),
           ),
           const SizedBox(height: 4),
           Text(
             multiplierText,
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade800),
+            style: TextStyle(fontSize: 12, color: AppPalette.textStrong),
           ),
         ],
       ),
@@ -5360,7 +5268,7 @@ class _PredictScreenState extends State<PredictScreen> {
                 : '当前主配置：$primaryRuntime · $primaryFeature',
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade800,
+              color: AppPalette.textStrong,
               height: 1.5,
             ),
           ),
@@ -5370,7 +5278,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['preferred_features'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5381,7 +5289,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['preferred_runtimes'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5392,7 +5300,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['color_preference'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5403,7 +5311,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['parity_preference'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5414,7 +5322,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['six_reference'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5425,7 +5333,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['selected_strategies'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5436,7 +5344,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['weight_summary'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5447,7 +5355,7 @@ class _PredictScreenState extends State<PredictScreen> {
               displayCopy['special_votes'].toString(),
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 height: 1.5,
               ),
             ),
@@ -5459,7 +5367,7 @@ class _PredictScreenState extends State<PredictScreen> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade900,
+                color: AppPalette.textStrong,
               ),
             ),
             if ((displayCopy['weight_reason_summary']?.toString().isNotEmpty ?? false)) ...[
@@ -5468,7 +5376,7 @@ class _PredictScreenState extends State<PredictScreen> {
                 displayCopy['weight_reason_summary'].toString(),
                 style: TextStyle(
                   fontSize: 11.5,
-                  color: Colors.grey.shade700,
+                  color: AppPalette.textMuted,
                   height: 1.45,
                 ),
               ),
@@ -5571,7 +5479,7 @@ class _PredictScreenState extends State<PredictScreen> {
       children: [
         Text(
           '开奖特码',
-          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+          style: TextStyle(fontSize: 12, color: AppPalette.textMuted),
         ),
         if (special.isNotEmpty)
           _wrapFiveZodiacHitRing(
@@ -5594,7 +5502,7 @@ class _PredictScreenState extends State<PredictScreen> {
         if (drawDate.isNotEmpty)
           Text(
             drawDate,
-            style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+            style: TextStyle(fontSize: 11, color: AppPalette.textSubtle),
           ),
       ],
     );
@@ -5621,9 +5529,9 @@ class _PredictScreenState extends State<PredictScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppPalette.surfaceSoft,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppPalette.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -5644,12 +5552,12 @@ class _PredictScreenState extends State<PredictScreen> {
           ),
           if (showNumbers && numbers.isNotEmpty) ...[
             const SizedBox(height: 10),
-            const Text(
+            Text(
               '五码',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF64748B),
+                color: AppPalette.textMuted,
               ),
             ),
             const SizedBox(height: 6),
@@ -5673,12 +5581,12 @@ class _PredictScreenState extends State<PredictScreen> {
           ],
           if (showNumbers && zodiacs.isNotEmpty) ...[
             const SizedBox(height: 10),
-            const Text(
+            Text(
               '五肖',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF64748B),
+                color: AppPalette.textMuted,
               ),
             ),
             const SizedBox(height: 6),
@@ -5759,7 +5667,7 @@ class _PredictScreenState extends State<PredictScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Colors.grey.shade600,
+                      color: AppPalette.textMuted,
                     ),
                   ),
                 ],
@@ -5831,13 +5739,13 @@ class _PredictScreenState extends State<PredictScreen> {
               const SizedBox(height: 12),
               Text(
                 '最近一期采集尚未开奖，暂无命中结果。',
-                style: TextStyle(fontSize: 11, color: Colors.orange.shade700),
+                style: TextStyle(fontSize: 11, color: AppPalette.orangeText),
               ),
             ],
             const SizedBox(height: 12),
             Text(
               '数据来自澳门采集源，仅供参考。',
-              style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+              style: TextStyle(fontSize: 11, color: AppPalette.textSubtle),
             ),
           ],
         ),
@@ -5895,16 +5803,16 @@ class _PredictScreenState extends State<PredictScreen> {
                   fontWeight: FontWeight.w700,
                 ),
                 blockquote: TextStyle(
-                  color: Colors.grey.shade700,
+                  color: AppPalette.textMuted,
                   fontStyle: FontStyle.italic,
                 ),
                 code: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: 13,
-                  backgroundColor: Colors.grey.shade200,
+                  backgroundColor: AppPalette.surfaceSoft,
                 ),
                 codeblockDecoration: BoxDecoration(
-                  color: const Color(0xFFF5F7FA),
+                  color: AppPalette.surfaceAlt,
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
@@ -5934,20 +5842,20 @@ class _PredictScreenState extends State<PredictScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: periodHit
-              ? const [
-                  Color(0xFFFFFBF2),
-                  Color(0xFFFFF1F2),
+              ? [
+                  AppPalette.surfaceWarm,
+                  AppPalette.redSoft,
                 ]
-              : const [
-                  Color(0xFFF9FCFF),
-                  Color(0xFFF5FAF8),
+              : [
+                  AppPalette.surface,
+                  AppPalette.surfaceAlt,
                 ],
         ),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
           color: periodHit
-              ? const Color(0xFFFFC2D1)
-              : const Color(0xFFE2E8F0),
+              ? AppPalette.redBorder
+              : AppPalette.border,
         ),
         boxShadow: [
           BoxShadow(
@@ -6105,7 +6013,7 @@ class _PredictScreenState extends State<PredictScreen> {
                           '第 $page / $totalPages 页 · 共 ${orderedPeriods.length} 期',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey.shade600,
+                            color: AppPalette.textMuted,
                           ),
                         ),
                         OutlinedButton(
@@ -6235,7 +6143,7 @@ class _PredictScreenState extends State<PredictScreen> {
       case 'wrong':
         return Colors.redAccent;
       default:
-        return Colors.orange;
+        return AppPalette.orangeText;
     }
   }
 
@@ -6256,7 +6164,7 @@ class _PredictScreenState extends State<PredictScreen> {
       case 'ml':
         return const Color(0xFFB45309);
       default:
-        return Colors.black87;
+        return AppPalette.textStrong;
     }
   }
 
@@ -6281,11 +6189,11 @@ class _PredictScreenState extends State<PredictScreen> {
       ),
       padding: EdgeInsets.all(inlineSpecialOnly ? 7 : 12),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.white,
+            AppPalette.surface,
             Color(0xFFF8FBFF),
           ],
         ),
@@ -6352,7 +6260,7 @@ class _PredictScreenState extends State<PredictScreen> {
                 Text(
                   '$itemRegionLabel预测记录',
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: AppPalette.textMuted,
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
                   ),
@@ -6366,7 +6274,7 @@ class _PredictScreenState extends State<PredictScreen> {
               '平码参考',
               style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: Colors.grey.shade800,
+                color: AppPalette.textStrong,
                 fontSize: 12,
               ),
             ),
@@ -6374,7 +6282,7 @@ class _PredictScreenState extends State<PredictScreen> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5F8FC),
+                color: AppPalette.surfaceAlt,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: _buildNumberGrid(
@@ -6424,7 +6332,7 @@ class _PredictScreenState extends State<PredictScreen> {
                             Text(
                               '本期主推特码',
                               style: TextStyle(
-                                color: Colors.grey.shade700,
+                                color: AppPalette.textMuted,
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -6471,7 +6379,7 @@ class _PredictScreenState extends State<PredictScreen> {
     required bool hit,
   }) {
     final hasResult = actualSpecialNumber.isNotEmpty;
-    final accentColor = hit ? const Color(0xFFE11D48) : const Color(0xFF334155);
+    final accentColor = hit ? const Color(0xFFE11D48) : AppPalette.textMuted;
 
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -6480,19 +6388,19 @@ class _PredictScreenState extends State<PredictScreen> {
       children: [
         Text(
           '期号：$period',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF1F2937),
+            color: AppPalette.textStrong,
           ),
         ),
         if (hasResult) ...[
-          const Text(
+          Text(
             '开奖结果：',
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1F2937),
+              color: AppPalette.textStrong,
             ),
           ),
           Row(
@@ -6507,12 +6415,12 @@ class _PredictScreenState extends State<PredictScreen> {
                           colors: [Color(0xFFFF3B30), Color(0xFFFFB020)],
                         )
                       : null,
-                  color: hit ? null : const Color(0xFFF1F5F9),
+                  color: hit ? null : AppPalette.surfaceAlt,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: hit
-                        ? const Color(0xFFFFC2D1)
-                        : const Color(0xFFE2E8F0),
+                        ? AppPalette.redBorder
+                        : AppPalette.border,
                     width: hit ? 1.4 : 1,
                   ),
                   boxShadow: hit
@@ -6556,7 +6464,7 @@ class _PredictScreenState extends State<PredictScreen> {
                     fontWeight: FontWeight.w900,
                     color: hit
                         ? const Color(0xFFE11D48)
-                        : const Color(0xFF1F2937),
+                        : AppPalette.textStrong,
                   ),
                 ),
               ],
@@ -6594,13 +6502,13 @@ class _PredictScreenState extends State<PredictScreen> {
               left: index > 0 ? 8 : 0,
             ),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFFFFBFB), Color(0xFFFFFFFF)],
+              gradient: LinearGradient(
+                colors: [AppPalette.surface, AppPalette.surface],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFFFE1E6)),
+              border: Border.all(color: AppPalette.redBorder),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x14000000),
@@ -6620,7 +6528,7 @@ class _PredictScreenState extends State<PredictScreen> {
                         width: 26,
                         height: 26,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFEEF2),
+                          color: AppPalette.redSoft,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Icon(
@@ -6633,10 +6541,10 @@ class _PredictScreenState extends State<PredictScreen> {
                       Expanded(
                         child: Text(
                           '$label走势',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w900,
                             fontSize: 15,
-                            color: Color(0xFF111827),
+                            color: AppPalette.textStrong,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -6696,25 +6604,25 @@ class _PredictScreenState extends State<PredictScreen> {
                             missStreak > 0
                                 ? const Color(0xFFE11D48)
                                 : const Color(0xFF2563EB),
-                            const Color(0xFFFFF1F2),
+                            AppPalette.redSoft,
                           ),
                           _buildSummaryStatItem(
                             '最高连错',
                             maxMissStreak.toString(),
                             const Color(0xFFE11D48),
-                            const Color(0xFFFFF1F2),
+                            AppPalette.redSoft,
                           ),
                           _buildSummaryStatItem(
                             '最高连中',
                             maxHitStreak.toString(),
                             const Color(0xFF2563EB),
-                            const Color(0xFFEFF6FF),
+                            AppPalette.blueSoft,
                           ),
                           _buildSummaryStatItem(
                             '累计中特',
                             hitPeriods.toString(),
                             const Color(0xFF2563EB),
-                            const Color(0xFFEFF6FF),
+                            AppPalette.blueSoft,
                           ),
                         ],
                       );
@@ -6740,16 +6648,16 @@ class _PredictScreenState extends State<PredictScreen> {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white),
+        border: Border.all(color: AppPalette.surface),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10,
-              color: Color(0xFF6B7280),
+              color: AppPalette.textMuted,
               fontWeight: FontWeight.w600,
             ),
             maxLines: 1,
@@ -6943,11 +6851,11 @@ class _PredictScreenState extends State<PredictScreen> {
                           : const SizedBox.shrink(),
                     ),
                     if (!activationValid)
-                      const Padding(
+                      Padding(
                         padding: EdgeInsets.only(top: 8),
                         child: Text(
                           '账号未激活或已过期，请先激活后使用号码预测功能。',
-                          style: TextStyle(color: Colors.orange),
+                          style: TextStyle(color: AppPalette.orangeText),
                         ),
                       ),
                     if (!activationValid)
@@ -7160,7 +7068,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.grey.shade700,
+                    color: AppPalette.textMuted,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                   ),
@@ -7186,7 +7094,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: AppPalette.textMuted,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
               ),
@@ -7388,10 +7296,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         backgroundColor:
                             activationValid
-                                ? Colors.amber.shade100
+                                ? AppPalette.goldSoft
                                 : activationExpired
-                                    ? Colors.red.shade100
-                                    : Colors.orange.shade100,
+                                    ? AppPalette.redSoft
+                                    : AppPalette.orangeSoft,
                       ),
                       if (user.activationExpiresAt != null)
                         Text('到期：${user.activationExpiresAt}'),
@@ -7446,7 +7354,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               Text(
                                 _versionStatus,
                                 style: TextStyle(
-                                  color: Colors.grey.shade600,
+                                  color: AppPalette.textMuted,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
