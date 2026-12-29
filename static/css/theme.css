@@ -1606,3 +1606,26 @@ html[data-theme="light"] .help-card ul {
     color: var(--theme-text);
 }
 
+/* ==========================================================================
+   用户中心预测记录：显示平码模式下的单条预测卡片
+   ========================================================================== */
+html[data-theme="light"] .prediction-card-compact {
+    background: var(--theme-surface-solid);
+    border-color: var(--theme-border);
+    box-shadow: var(--theme-shadow);
+}
+
+html[data-theme="light"] .prediction-card-compact:hover {
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+}
+
+html[data-theme="light"] .prediction-time-compact {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid var(--theme-border);
+}
+
+html[data-theme="light"] .empty-state h3 {
+    color: var(--theme-text-strong);
+}
+
