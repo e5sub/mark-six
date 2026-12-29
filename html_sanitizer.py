@@ -140,7 +140,14 @@ def _clean_attrs(tag: str, attrs):
             continue
 
         if attr in _URL_ATTRS:
+            # 浏览器会把反斜杠当作斜杠处理（/\evil.example 等价于 //evil.example），
+            # 直接拒绝含反斜杠的 URL，避免绕过协议相对链接检查。
+            if "\\" in raw:
+                continue
             compact = re.sub(r"[\x00-\x20]", "", raw).lower()
+            # 协议相对链接（//evil.example）虽然以 "/" 开头，但会跳到外域，必须拒绝。
+            if compact.startswith("//"):
+                continue
             if not compact.startswith(_ALLOWED_SCHEMES) and not compact.startswith(_ALLOWED_RELATIVE):
                 continue
 

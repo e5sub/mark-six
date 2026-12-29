@@ -3,6 +3,7 @@ from models import db, User, ActivationCode, ActivationCodeRequest, SystemConfig
 from werkzeug.security import generate_password_hash
 import uuid
 from datetime import datetime, timedelta, timezone
+import hmac
 import json
 import secrets
 import requests
@@ -76,7 +77,8 @@ def _verify_turnstile_response(token):
         )
         payload = response.json() if response.ok else {}
     except Exception as e:
-        return False, f'人机验证暂时不可用，请稍后再试：{e}'
+        print(f'人机验证请求失败: {e}')
+        return False, '人机验证暂时不可用，请稍后再试'
 
     if payload.get('success') is True:
         return True, ''
@@ -130,6 +132,10 @@ def _login_user_session(user):
     user.login_count = (user.login_count or 0) + 1
     db.session.commit()
 
+    # 登录成功后轮换 CSRF token，避免登录前会话里的 token 继续有效（会话固定/复用）
+    session.pop('_csrf_token', None)
+    session.pop('_mobile_csrf_token', None)
+    session['_csrf_token'] = secrets.token_urlsafe(32)
     session['user_id'] = user.id
     session['username'] = user.username
     session['is_admin'] = user.is_admin
@@ -295,7 +301,8 @@ def _handle_mobile_github_callback(config, state_payload):
             raise ValueError('GitHub 账号没有可用的已验证邮箱')
         user = _resolve_github_login_user(profile, email)
     except Exception as e:
-        return _github_mobile_html('登录失败', f'GitHub 登录失败：{e}'), 400
+        print(f'GitHub 移动端回调失败: {e}')
+        return _github_mobile_html('登录失败', 'GitHub 登录失败，请稍后重试'), 400
 
     login_token = secrets.token_urlsafe(32)
     _store_config_json(
@@ -871,7 +878,8 @@ def github_callback():
 
         profile, email = _fetch_github_verified_email(access_token)
     except Exception as e:
-        flash(f'GitHub 登录失败：{e}', 'error')
+        print(f'GitHub 回调失败: {e}')
+        flash('GitHub 登录失败，请稍后重试', 'error')
         return redirect(url_for('auth.login'))
 
     if not email:
@@ -982,6 +990,10 @@ def activate():
         return redirect(url_for('auth.login'))
     
     user = User.query.get(session['user_id'])
+    if not user:
+        session.clear()
+        flash('登录状态已失效，请重新登录', 'error')
+        return redirect(url_for('auth.login'))
 
     def _render_activate_page():
         requests = ActivationCodeRequest.query.filter_by(user_id=user.id).order_by(
@@ -1092,27 +1104,27 @@ def forgot_password():
             flash('请输入邮箱地址', 'error')
             return _render_auth_template('auth/forgot_password.html')
         
+        # 与移动端保持一致：无论邮箱是否注册都返回相同提示，避免账号邮箱被枚举
+        generic_message = '如果该邮箱已注册，重置密码链接将发送到邮箱'
         user = User.query.filter_by(email=email).first()
         if not user:
-            flash('该邮箱地址未注册', 'error')
-            return _render_auth_template('auth/forgot_password.html')
-        
+            flash(generic_message, 'success')
+            return redirect(url_for('auth.login'))
+
         # 生成重置令牌
         reset_token = secrets.token_urlsafe(32)
-        
+
         # 将令牌存储到系统配置中，设置 1 小时过期
         token_key = f"reset_token_{user.id}"
         token_data = f"{reset_token}|{(datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1)).isoformat()}"
         SystemConfig.set_config(token_key, token_data, "密码重置令牌")
-        
-        # 发送邮件
+
+        # 发送邮件；无论 SMTP 是否配置成功都返回相同提示，避免响应差异泄露邮箱是否存在
         try:
             send_reset_email(user.email, user.username, reset_token)
-            flash('重置密码链接已发送到您的邮箱，请查收', 'success')
         except Exception as e:
-            flash(f'邮件发送失败：{str(e)}', 'error')
-            return _render_auth_template('auth/forgot_password.html')
-        
+            print(f'密码重置邮件发送失败: {e}')
+        flash(generic_message, 'success')
         return redirect(url_for('auth.login'))
     
     return _render_auth_template('auth/forgot_password.html')
@@ -1126,7 +1138,7 @@ def reset_password(token):
             stored_token, expires_str = config.value.split('|')
             expires_at = datetime.fromisoformat(expires_str)
             
-            if stored_token == token and datetime.now(timezone.utc).replace(tzinfo=None) < expires_at:
+            if hmac.compare_digest(str(stored_token), str(token)) and datetime.now(timezone.utc).replace(tzinfo=None) < expires_at:
                 user_id = int(config.key.replace('reset_token_', ''))
                 user = User.query.get(user_id)
                 break

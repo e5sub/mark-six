@@ -6,7 +6,8 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from types import SimpleNamespace
 from functools import wraps
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
+from rate_limiter import client_ip, rate_limited
 import html
 import json
 import re
@@ -1158,7 +1159,13 @@ def _resolve_collection_content_url(url, raw_html):
     match = re.search(r'<iframe[^>]+src=["\']([^"\']+)["\']', raw_html or '', re.I)
     if not match:
         return url
-    return urljoin(url, match.group(1))
+    resolved = urljoin(url, match.group(1))
+    # 只允许跟随同一可信源的 iframe，避免外部页面被篡改后借机探测内网
+    source_host = urlparse(url).hostname
+    target = urlparse(resolved)
+    if target.scheme != 'https' or not target.hostname or target.hostname != source_host:
+        return url
+    return resolved
 
 
 def _parse_collection_items(plain_text, value_type):
@@ -1438,6 +1445,15 @@ def collect_macau_data():
         flash('年份不正确，请重新输入。', 'error')
         return redirect(url_for('user.macau_collection', year=current_year))
 
+    # 该操作会抓取外部站点并写入全站共享的采集表，按账号和来源 IP 限流防滥用
+    user_id = session.get('user_id')
+    if (
+        rate_limited(f'macau_collection:user:{user_id}:{year}', 6, 3600)
+        or rate_limited(f'macau_collection:ip:{client_ip()}:{year}', 12, 3600)
+    ):
+        flash('采集过于频繁，请稍后再试', 'warning')
+        return redirect(url_for('user.macau_collection', year=year))
+
     try:
         items, _ = _collect_macau_source_data(year)
         items = [item for item in items if item.get('period')]
@@ -1454,7 +1470,6 @@ def collect_macau_data():
         flash(f'采集失败：{e}', 'error')
     return redirect(url_for('user.macau_collection', year=year))
 
-@user_bp.route('/dashboard')
 @user_bp.route('/dashboard')
 @login_required
 def dashboard():

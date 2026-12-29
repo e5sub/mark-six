@@ -1378,77 +1378,6 @@ def _has_meaningful_ai_reasoning(text):
     return any(token in content for token in ("理由", "分析", "排除", "风险", "信心", "波色", "生肖", "单双"))
 
 
-def _build_ai_number_reason(number, zodiac_map):
-    value = str(number).strip()
-    try:
-        num = int(value)
-    except (TypeError, ValueError):
-        return None
-
-    color = _get_color_zh(num) or "待定"
-    zodiac = zodiac_map.get(str(num), "") or "待定"
-    parity = "双" if num % 2 == 0 else "单"
-    zone = "小号区" if num <= 16 else "中段区" if num <= 33 else "大号区"
-    tail = num % 10
-    return (
-        f"号码：`{num:02d}`\n"
-        f"理由：{color}波、生肖{zodiac}、{parity}数，落在{zone}，尾数为`{tail}`，用于补齐组合的区间与属性分布。\n"
-        f"风险：如果本期继续集中在相邻区间或同属性号码，这个点位会先被挤掉。"
-    )
-
-
-def _build_ai_reason_fallback(special_number, normal_numbers, region=None):
-    year = datetime.now().year
-    try:
-        number_to_zodiac = _get_number_to_zodiac_map(year)
-    except Exception:
-        number_to_zodiac = {}
-
-    normal_sections = []
-    for number in normal_numbers or []:
-        section = _build_ai_number_reason(number, number_to_zodiac)
-        if section:
-            normal_sections.append(section)
-
-    try:
-        special_num = int(str(special_number).strip())
-    except (TypeError, ValueError):
-        special_num = None
-
-    special_color = _get_color_zh(special_num) if special_num is not None else ""
-    special_zodiac = number_to_zodiac.get(str(special_num), "") if special_num is not None else ""
-    special_parity = ""
-    if special_num is not None:
-        special_parity = "双" if special_num % 2 == 0 else "单"
-
-    normal_text = "\n\n".join(normal_sections) if normal_sections else "暂无可用的平码说明。"
-    region_label = "香港" if str(region or "").lower() == "hk" else "澳门" if str(region or "").lower() == "macau" else "当前"
-
-    return (
-        f"**平码预测**\n\n{normal_text}\n\n"
-        f"**特别号**\n\n"
-        f"号码：`{special_number}`\n"
-        f"理由：作为本期主推特码，优先参考{region_label}最近样本里的结构平衡；当前属性为{special_color or '待定'}波、生肖{special_zodiac or '待定'}、{special_parity or '待定'}数，用来和平码候选拉开主次。\n"
-        f"风险：特码本身波动更大，即使属性匹配，也可能被临场冷号打断。\n\n"
-        f"**排除逻辑**\n\n"
-        f"1. 不优先追与主推号完全同属性、且最近已经连续出现的过热号码。\n"
-        f"2. 不把六码全部压在同一区间，尽量避免小号、中段、大号失衡。\n"
-        f"3. 如果 AI 原始回复只给了号码，这一段是系统自动补的结构化理由。"
-    )
-
-
-def _compose_ai_recommendation_text(ai_response, special_number, normal_numbers, region=None):
-    raw_text = str(ai_response or "").strip()
-    fallback_text = _build_ai_reason_fallback(special_number, normal_numbers, region=region)
-    if not _has_meaningful_ai_reasoning(raw_text):
-        return fallback_text
-
-    has_structured_sections = all(token in raw_text for token in ("号码", "理由")) and "排除" in raw_text
-    if has_structured_sections:
-        return raw_text
-    return f"{raw_text}\n\n{fallback_text}"
-
-
 def _decorate_recommendation_text(requested_strategy, resolved_strategy, recommendation_text):
     return recommendation_text or ''
 
@@ -15040,12 +14969,13 @@ def _trigger_macau_source_collection(year=None, min_interval=10.0):
             def _bg_refresh():
                 try:
                     with app.app_context():
-                        z_year = ZodiacSetting.get_zodiac_year_for_date(datetime.now())
-                        ZodiacSetting.refresh_macau_zodiac_mapping(z_year)
+                        try:
+                            z_year = ZodiacSetting.get_zodiac_year_for_date(datetime.now())
+                            ZodiacSetting.refresh_macau_zodiac_mapping(z_year)
+                        finally:
+                            db.session.remove()
                 except Exception as ex:
                     print(f"[MacauCollectionAuto] 生肖刷新失败: {ex}")
-                finally:
-                    db.session.remove()
 
             threading.Thread(target=_bg_refresh, daemon=True).start()
             return True, f"created={created},updated={updated}"

@@ -212,7 +212,7 @@ def _smtp_connection_mode():
     - `smtp_use_ssl` 为空表示自动：跟随 TLS 取反——启用 TLS 时默认关闭 SSL，
       未启用 TLS 时默认启用 SSL；显式配置 true/false 时以配置为准。
     """
-    use_tls = str(SystemConfig.get_config('smtp_use_tls', 'true') or 'true').strip().lower() == 'true'
+    use_tls = _is_enabled('smtp_use_tls', 'true')
     raw_ssl = str(SystemConfig.get_config('smtp_use_ssl', '') or '').strip().lower()
     if raw_ssl in ('true', 'false'):
         use_ssl = raw_ssl == 'true'

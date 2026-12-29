@@ -1377,22 +1377,46 @@ def edit_user(user_id):
             # 保存原始用户名，用于判断是否是admin账号
             original_username = user.username
 
-            print(f"DEBUG: original_username={original_username}, is_active={is_active}, user.is_active={user.is_active}")
-
             # 对于admin账号，强制保持激活状态
             if original_username == 'admin':
                 is_active = True
-                print(f"DEBUG: 设置admin用户is_active=True")
 
             # 防止停用admin账号
             if original_username == 'admin' and not is_active:
                 flash('不能停用admin账号', 'error')
                 return render_template('admin/edit_user.html', user=user)
 
+            if not new_username or not new_email:
+                flash('用户名和邮箱不能为空', 'error')
+                return render_template('admin/edit_user.html', user=user)
+
+            # 修改用户名/邮箱时检查唯一性，避免事务提交时触发数据库异常
+            conflict = User.query.filter(
+                (User.username == new_username) | (User.email == new_email),
+                User.id != user.id,
+            ).first()
+            if conflict:
+                flash('用户名或邮箱已被其他用户使用', 'error')
+                return render_template('admin/edit_user.html', user=user)
+
+            # 新密码必须与注册、重置密码、后台改密保持同一套 8-128 位策略
+            if new_password:
+                password_error = password_policy_error(new_password)
+                if password_error:
+                    flash(password_error, 'error')
+                    return render_template('admin/edit_user.html', user=user)
+
+            # 防止移除最后一个管理员权限导致系统无人可管理
+            if user.is_admin and not is_admin:
+                admin_count = User.query.filter(User.is_admin.is_(True)).count()
+                if admin_count <= 1:
+                    flash('至少保留一个管理员账号，不能移除最后一个管理员权限', 'error')
+                    return render_template('admin/edit_user.html', user=user)
+
             # 更新用户信息
             user.username = new_username
             user.email = new_email
-            
+
             # 如果由未激活状态变为激活状态，默认开启预测
             if is_active and not user.is_active:
                 user.auto_prediction_enabled = True
@@ -1403,7 +1427,7 @@ def edit_user(user_id):
                 user.is_admin = True
             else:
                 user.is_admin = is_admin
-            
+
             # 如果提供了新密码，则更新密码
             if new_password:
                 user.set_password(new_password)

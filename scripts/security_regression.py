@@ -156,12 +156,15 @@ def main():
             token = sess.get("_csrf_token", "")
 
         def post_login(username, password, remote="10.1.1.1", xff=None):
-            headers = {"X-CSRFToken": token}
+            # 登录成功会轮换 CSRF token，每次从当前会话读取最新值
+            with client2.session_transaction() as sess:
+                current_token = sess.get("_csrf_token") or token
+            headers = {"X-CSRFToken": current_token}
             if xff:
                 headers["X-Forwarded-For"] = xff
             return client2.post("/auth/login",
                                 data={"username": username, "password": password,
-                                      "csrf_token": token},
+                                      "csrf_token": current_token},
                                 headers=headers, environ_base={"REMOTE_ADDR": remote})
 
         lock_hit, hits = False, 0
