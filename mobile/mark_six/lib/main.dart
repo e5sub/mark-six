@@ -60,27 +60,27 @@ class _MarkSixAppState extends State<MarkSixApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.system,
-      home: Builder(
-        builder: (context) {
-          AppTheme.systemBrightness = MediaQuery.platformBrightnessOf(context);
-          return AnimatedBuilder(
-            animation: _appState,
-            builder: (context, _) {
-              if (!_appState.initialized) {
-                return const SplashScreen();
-              }
-              if (!_updateChecked) {
-                _updateChecked = true;
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  UpdateService.checkForUpdate(context);
-                });
-              }
-              if (_appState.user == null) {
-                return LoginScreen(appState: _appState);
-              }
-              return HomeScreen(appState: _appState);
-            },
-          );
+      // 色板与 ThemeData 统一从生效主题读取亮度，避免热重载/系统切换时错配。
+      builder: (context, child) {
+        AppTheme.systemBrightness = Theme.of(context).brightness;
+        return child ?? const SizedBox.shrink();
+      },
+      home: AnimatedBuilder(
+        animation: _appState,
+        builder: (context, _) {
+          if (!_appState.initialized) {
+            return const SplashScreen();
+          }
+          if (!_updateChecked) {
+            _updateChecked = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              UpdateService.checkForUpdate(context);
+            });
+          }
+          if (_appState.user == null) {
+            return LoginScreen(appState: _appState);
+          }
+          return HomeScreen(appState: _appState);
         },
       ),
     );
@@ -5054,7 +5054,7 @@ class _PredictScreenState extends State<PredictScreen> {
         badge: const Color(0xFF607D8B),
         title: AppPalette.textStrong,
         ribbon: const LinearGradient(
-          colors: [Color(0xFF607D8B), Color(0xFFB0BEC5)],
+          colors: [Color(0xFF546E7A), Color(0xFF78909C)],
         ),
         ribbonTitle: '亚军策略',
         ribbonNote: '当前集成优先级第二',
@@ -5235,16 +5235,20 @@ class _PredictScreenState extends State<PredictScreen> {
       margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0x14B91C1C),
+        color: AppPalette.accentSoft,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0x33B91C1C)),
+        border: Border.all(color: AppPalette.accentBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             '机器学习诊断',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+            style: TextStyle(
+              color: AppPalette.textStrong,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -5421,17 +5425,17 @@ class _PredictScreenState extends State<PredictScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
-        color: hit ? const Color(0x33FACC15) : const Color(0x1A2563EB),
+        color: hit ? const Color(0x33FACC15) : AppPalette.blueSoft,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(
-          color: hit ? const Color(0xB3FACC15) : const Color(0x592563EB),
+          color: hit ? const Color(0xB3FACC15) : AppPalette.blueBorder,
         ),
       ),
       child: Text(
         zodiac,
         style: TextStyle(
           fontWeight: FontWeight.w800,
-          color: hit ? const Color(0xFFB45309) : const Color(0xFF1E3A8A),
+          color: hit ? AppPalette.goldText : AppPalette.blueText,
         ),
       ),
     );
@@ -6648,7 +6652,7 @@ class _PredictScreenState extends State<PredictScreen> {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppPalette.surface),
+        border: Border.all(color: AppPalette.border),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
