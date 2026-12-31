@@ -2087,7 +2087,16 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       });
       return;
     }
-    final nextPeriod = _computeNextPeriod(draw.id);
+    var nextPeriod = _computeNextPeriod(draw.id);
+    // 下期期号以服务端为准（香港跨年/加场由官方接口确认），失败时回退本地推算。
+    try {
+      final res = await ApiClient.instance.nextDrawTime(region: _region);
+      final serverPeriod = res['next_period']?.toString().trim() ?? '';
+      if (serverPeriod.isNotEmpty) {
+        nextPeriod = serverPeriod;
+      }
+    } catch (_) {}
+    if (!mounted) return;
     setState(() {
       if (showLoading) {
         _loading = false;
@@ -2150,6 +2159,12 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
 
   String _computeNextPeriod(String latestId) {
     final year = DateTime.now().year;
+    if (latestId.length >= 7 && RegExp(r'^\d{7,}').hasMatch(latestId)) {
+      final latestYear = int.tryParse(latestId.substring(0, 4)) ?? year;
+      if (latestYear < year) {
+        return '${year}001';
+      }
+    }
     if (latestId.contains('/')) {
       final parts = latestId.split('/');
       if (parts.length == 2) {

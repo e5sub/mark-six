@@ -2913,6 +2913,7 @@ def update_hk_next_draw_time_cache(force=False):
                 pass
 
     value = None
+    official_period = ""
     source = "本地推算"
     # 1. 优先用香港赛马会官方接口（权威，能反映停办/加场等官方调整）
     try:
@@ -2928,6 +2929,11 @@ def update_hk_next_draw_time_cache(force=False):
                     )
                     value = official
                     source = "香港赛马会官方"
+                    official_period = _convert_hkjc_period(
+                        next_record.get('year'), next_record.get('no')
+                    )
+                    if not official_period or not official_period.isdigit():
+                        official_period = _parse_hkjc_next_id_period(next_record.get('id'))
                 else:
                     _hk_log(f"官方下期时间不合理丢弃: {official}")
             else:
@@ -2969,11 +2975,25 @@ def update_hk_next_draw_time_cache(force=False):
         _hk_log(f"最终下期显示: {value}（来源: {source}）")
 
     SystemConfig.set_config('hk_next_draw_time', value, '香港下期时间')
+    SystemConfig.set_config('hk_next_period', official_period, '香港官方下期期号')
     SystemConfig.set_config(
         'hk_next_draw_time_cached_at',
         now.isoformat(timespec='seconds'),
         '香港下期时间缓存更新时间'
     )
+
+def _resolve_next_period_for_api(region):
+    """给客户端返回下一期期号：香港优先官方下期期号，避免跨年推算错位。"""
+    try:
+        latest = LotteryDraw.query.filter_by(region=region).order_by(
+            LotteryDraw.draw_date.desc(), LotteryDraw.id.desc()
+        ).first()
+        if latest:
+            return _get_next_period(region, latest.draw_id, latest.draw_date)
+    except Exception:
+        pass
+    return _default_period(region) if region == 'hk' else datetime.now().strftime('%Y%m%d')
+
 
 @app.route('/api/next_draw_time')
 def next_draw_time_api():
@@ -2993,14 +3013,16 @@ def next_draw_time_api():
         return jsonify({
             "success": True,
             "region": "hk",
-            "next_time": value
+            "next_time": value,
+            "next_period": _resolve_next_period_for_api('hk'),
         })
     if region == 'macau':
         value = _format_datetime_ymdhm(_compute_next_macau_draw_time(now))
         return jsonify({
             "success": True,
             "region": "macau",
-            "next_time": value
+            "next_time": value,
+            "next_period": _resolve_next_period_for_api('macau'),
         })
     return jsonify({
         "success": False,
@@ -6500,8 +6522,46 @@ def _next_period_first_of_next_year(year_part, separator=""):
     return f"{str(next_year).zfill(year_width)}{separator}001"
 
 
+def _parse_hkjc_next_id_period(next_id):
+    """官方下期ID形如 '20271N' / '2026104N' -> '2027001' / '2026104'"""
+    match = re.match(r"^(\d{4})(\d{1,3})[A-Z]?$", str(next_id or "").strip())
+    if match:
+        return f"{match.group(1)}{int(match.group(2)):03d}"
+    return ""
+
+
+def _get_official_hk_next_period(latest_period):
+    """优先采用香港赛马会官方公布的下期期号，避免跨年/加场时本地推算错位。
+
+    仅当官方下期时间尚未过期、且期号严格大于最新已开奖期号时采用。
+    """
+    try:
+        update_hk_next_draw_time_cache(force=False)
+        raw = SystemConfig.get_config('hk_next_period', '').strip()
+        draw_dt = _parse_datetime_ymdhm(
+            SystemConfig.get_config('hk_next_draw_time', '')
+        )
+        if not raw or not raw.isdigit() or len(raw) != 7:
+            return None
+        if not draw_dt or draw_dt <= datetime.now():
+            return None
+        latest = _normalize_period_value(latest_period)
+        if latest.isdigit() and len(latest) == 7 and int(raw) <= int(latest):
+            return None
+        year = int(raw[:4])
+        now_year = datetime.now().year
+        if year < now_year or year > now_year + 1:
+            return None
+        return raw
+    except Exception:
+        return None
+
+
 def _get_next_period(region, latest_period, latest_draw_date=None):
     if region == 'hk':
+        official = _get_official_hk_next_period(latest_period)
+        if official:
+            return official
         if latest_period and '/' in latest_period:
             parts = latest_period.split('/')
             if len(parts) == 2:
