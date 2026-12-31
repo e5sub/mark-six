@@ -3366,6 +3366,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                       setState(() => _periodManuallyEdited = false);
                       _loadLatestDraw(showLoading: false, replacePeriod: true);
                     },
+                    icon: const Icon(Icons.refresh),
                   ),
                 ),
               ),
