@@ -2094,6 +2094,15 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
     try {
       final res = await ApiClient.instance.nextDrawTime(region: _region);
       serverPeriod = res['next_period']?.toString().trim() ?? '';
+      final serverTime = res['next_time']?.toString().trim() ?? '';
+      // 服务端下期时间已进入新年度但期号仍是旧年时，按新年度首期纠正。
+      if (serverPeriod.length >= 4 && serverTime.startsWith(RegExp(r'^\d{4}-'))) {
+        final periodYear = int.tryParse(serverPeriod.substring(0, 4));
+        final timeYear = int.tryParse(serverTime.substring(0, 4));
+        if (periodYear != null && timeYear != null && timeYear > periodYear) {
+          serverPeriod = '${timeYear}001';
+        }
+      }
       if (serverPeriod.isNotEmpty) {
         nextPeriod = serverPeriod;
       }

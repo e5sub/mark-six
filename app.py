@@ -6541,11 +6541,44 @@ def _get_official_hk_next_period(latest_period):
         draw_dt = _parse_datetime_ymdhm(
             SystemConfig.get_config('hk_next_draw_time', '')
         )
+        latest = _normalize_period_value(latest_period)
+        # 缓存期号缺失或与官方下期开奖年份矛盾时，强制向官方重新取一次下期期号。
+        # 否则下期时间缓存未过期会一直跳过官方接口，导致部署后 hk_next_period 长期为空。
+        need_refresh = not raw or not raw.isdigit() or len(raw) != 7
+        if not need_refresh and draw_dt and draw_dt.year > int(raw[:4]):
+            need_refresh = True
+        if need_refresh:
+            last_refresh = SystemConfig.get_config(
+                'hk_next_period_refreshed_at', ''
+            ).strip()
+            should_force = True
+            if last_refresh:
+                try:
+                    should_force = datetime.now() - datetime.fromisoformat(
+                        last_refresh
+                    ) >= timedelta(minutes=1)
+                except ValueError:
+                    pass
+            if should_force:
+                SystemConfig.set_config(
+                    'hk_next_period_refreshed_at',
+                    datetime.now().isoformat(timespec='seconds'),
+                    '香港官方下期期号最近刷新时间',
+                )
+                update_hk_next_draw_time_cache(force=True)
+                raw = SystemConfig.get_config('hk_next_period', '').strip()
+                draw_dt = _parse_datetime_ymdhm(
+                    SystemConfig.get_config('hk_next_draw_time', '')
+                )
         if not raw or not raw.isdigit() or len(raw) != 7:
+            # 官方期号暂时取不到时，若官方下期开奖已跨年，兜底取新年度首期。
+            if (draw_dt and draw_dt > datetime.now()
+                    and latest.isdigit() and len(latest) == 7
+                    and draw_dt.year > int(latest[:4])):
+                return f"{draw_dt.year}001"
             return None
         if not draw_dt or draw_dt <= datetime.now():
             return None
-        latest = _normalize_period_value(latest_period)
         if latest.isdigit() and len(latest) == 7 and int(raw) <= int(latest):
             return None
         year = int(raw[:4])
