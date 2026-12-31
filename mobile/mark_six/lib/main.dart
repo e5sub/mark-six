@@ -1423,6 +1423,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
   final Set<String> _selectedParity = {};
 
   final TextEditingController _periodController = TextEditingController();
+  bool _periodManuallyEdited = false;
   final TextEditingController _bettorController = TextEditingController();
   final TextEditingController _stakeCommonController =
       TextEditingController(text: '10');
@@ -2088,22 +2089,29 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       return;
     }
     var nextPeriod = _computeNextPeriod(draw.id);
+    var serverPeriod = '';
     // 下期期号以服务端为准（香港跨年/加场由官方接口确认），失败时回退本地推算。
     try {
       final res = await ApiClient.instance.nextDrawTime(region: _region);
-      final serverPeriod = res['next_period']?.toString().trim() ?? '';
+      serverPeriod = res['next_period']?.toString().trim() ?? '';
       if (serverPeriod.isNotEmpty) {
         nextPeriod = serverPeriod;
       }
     } catch (_) {}
     if (!mounted) return;
+    final previousAutoPeriod = _nextPeriod;
     setState(() {
       if (showLoading) {
         _loading = false;
       }
       _latestDraw = draw;
       _nextPeriod = nextPeriod;
-      if (replacePeriod || _periodController.text.trim().isEmpty) {
+      // 自动填入的期号始终与服务端下期同步；只有用户手动输入才保留。
+      final current = _periodController.text.trim();
+      if (replacePeriod ||
+          !_periodManuallyEdited ||
+          current.isEmpty ||
+          current == previousAutoPeriod) {
         _periodController.text = nextPeriod;
       }
     });
@@ -2145,11 +2153,18 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
 
   Future<DrawRecord?> _fetchLatestDraw() async {
     try {
-      final year = DateTime.now().year.toString();
-      final data =
-          await ApiClient.instance.draws(region: _region, year: year);
+      final year = DateTime.now().year;
+      final data = await ApiClient.instance.draws(
+        region: _region,
+        year: year.toString(),
+      );
       if (data.isEmpty) {
-        return null;
+        final previous = await ApiClient.instance.draws(
+          region: _region,
+          year: (year - 1).toString(),
+        );
+        if (previous.isEmpty) return null;
+        return DrawRecord.fromJson(previous.first as Map<String, dynamic>);
       }
       return DrawRecord.fromJson(data.first as Map<String, dynamic>);
     } catch (_) {
@@ -2441,6 +2456,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
             _region = value;
             _latestDraw = null;
             _nextPeriod = '';
+            _periodManuallyEdited = false;
             _periodController.clear();
             _zodiacByNumber.clear();
             _clearPending();
@@ -3337,14 +3353,19 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
               flex: 3,
               child: TextField(
                 controller: _periodController,
-                onChanged: (_) => setState(_clearPending),
+                onChanged: (value) => setState(() {
+                  _periodManuallyEdited = value.trim().isNotEmpty;
+                  _clearPending();
+                }),
                 decoration: InputDecoration(
                   labelText: '期号（默认下一期）',
                   hintText: _nextPeriod,
                   border: const OutlineInputBorder(),
                   suffixIcon: IconButton(
-                    onPressed: () => _loadLatestDraw(),
-                    icon: const Icon(Icons.refresh),
+                    onPressed: () {
+                      setState(() => _periodManuallyEdited = false);
+                      _loadLatestDraw(showLoading: false, replacePeriod: true);
+                    },
                   ),
                 ),
               ),

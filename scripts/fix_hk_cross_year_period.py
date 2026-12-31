@@ -10,7 +10,7 @@
   以后每年跨年会自动跟随官方，无需再手工修正。
 - 本脚本仅用于修正修复前已写入数据库的错误期号。
 - 预测记录会迁移到正确期号；若正确期号下已存在同用户/同策略记录，则删除重复的错误记录。
-- 手动投注记录只列出不自动改动，避免误改用户已提交/已结算的投注。
+- 模拟下注（手动投注）记录也会一并迁移到正确期号，与移动端模拟选号页的默认下期一致。
 """
 
 import argparse
@@ -58,12 +58,13 @@ def main():
             else:
                 pred.period = correct
                 moved += 1
+        for bet in bets:
+            bet.period = correct
         db.session.commit()
-        print(f"修正完成：迁移 {moved} 条预测记录，删除重复 {removed} 条。")
-        if bets:
-            print(f"另有 {len(bets)} 条手动投注记录仍为 {wrong}，请人工核实：")
-            for bet in bets[:20]:
-                print(f"  id={bet.id} user_id={bet.user_id} created_at={bet.created_at}")
+        print(
+            f"修正完成：迁移 {moved} 条预测记录，删除重复 {removed} 条，"
+            f"迁移 {len(bets)} 条模拟下注记录。"
+        )
 
 
 if __name__ == "__main__":
