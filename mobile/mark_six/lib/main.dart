@@ -6141,32 +6141,34 @@ class _PredictScreenState extends State<PredictScreen> {
   }
 
   Color _resultColor(String value) {
+    final dark = AppPalette.isDark;
     switch (value) {
       case 'special_hit':
-        return const Color(0xFF2563EB);
+        return dark ? const Color(0xFF60A5FA) : const Color(0xFF2563EB);
       case 'wrong':
-        return Colors.redAccent;
+        return dark ? const Color(0xFFFCA5A5) : Colors.redAccent;
       default:
         return AppPalette.orangeText;
     }
   }
 
   Color _strategyColor(String value) {
+    final dark = AppPalette.isDark;
     switch (value) {
       case 'hot':
-        return const Color(0xFFE53935);
+        return dark ? const Color(0xFFF87171) : const Color(0xFFE53935);
       case 'cold':
-        return const Color(0xFF1E88E5);
+        return dark ? const Color(0xFF60A5FA) : const Color(0xFF1E88E5);
       case 'trend':
-        return const Color(0xFFB91C1C);
+        return dark ? const Color(0xFFFCA5A5) : const Color(0xFFB91C1C);
       case 'hybrid':
-        return const Color(0xFF6A1B9A);
+        return dark ? const Color(0xFFC084FC) : const Color(0xFF6A1B9A);
       case 'balanced':
-        return const Color(0xFFFB8C00);
+        return dark ? const Color(0xFFFBBF24) : const Color(0xFFFB8C00);
       case 'markov':
-        return const Color(0xFF2563EB);
+        return dark ? const Color(0xFF60A5FA) : const Color(0xFF2563EB);
       case 'ml':
-        return const Color(0xFFB45309);
+        return dark ? const Color(0xFFFDBA74) : const Color(0xFFB45309);
       default:
         return AppPalette.textStrong;
     }
@@ -6198,19 +6200,23 @@ class _PredictScreenState extends State<PredictScreen> {
           end: Alignment.bottomRight,
           colors: [
             AppPalette.surface,
-            Color(0xFFF8FBFF),
+            AppPalette.isDark
+                ? const Color(0xFF1B2434)
+                : const Color(0xFFF8FBFF),
           ],
         ),
         borderRadius: BorderRadius.circular(inlineSpecialOnly ? 16 : 20),
-        border: Border.all(color: accentColor.withOpacity(0.14)),
+        border: Border.all(
+          color: accentColor.withOpacity(AppPalette.isDark ? 0.28 : 0.14),
+        ),
         boxShadow: [
           BoxShadow(
-            color: Color(0x14000000),
+            color: AppPalette.shadow,
             blurRadius: inlineSpecialOnly ? 10 : 14,
             offset: Offset(0, inlineSpecialOnly ? 4 : 6),
           ),
           BoxShadow(
-            color: accentColor.withOpacity(0.06),
+            color: accentColor.withOpacity(AppPalette.isDark ? 0.16 : 0.06),
             blurRadius: inlineSpecialOnly ? 12 : 18,
             offset: Offset(0, inlineSpecialOnly ? 5 : 8),
           ),
@@ -6228,7 +6234,7 @@ class _PredictScreenState extends State<PredictScreen> {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: accentColor.withOpacity(0.10),
+                  color: accentColor.withOpacity(AppPalette.isDark ? 0.22 : 0.10),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -6247,7 +6253,7 @@ class _PredictScreenState extends State<PredictScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(0.10),
+                  color: statusColor.withOpacity(AppPalette.isDark ? 0.22 : 0.10),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -6308,7 +6314,7 @@ class _PredictScreenState extends State<PredictScreen> {
               vertical: inlineSpecialOnly ? 7 : 12,
             ),
             decoration: BoxDecoration(
-              color: accentColor.withOpacity(0.06),
+              color: accentColor.withOpacity(AppPalette.isDark ? 0.16 : 0.06),
               borderRadius: BorderRadius.circular(inlineSpecialOnly ? 14 : 18),
             ),
             child: inlineSpecialOnly
@@ -6383,7 +6389,7 @@ class _PredictScreenState extends State<PredictScreen> {
     required bool hit,
   }) {
     final hasResult = actualSpecialNumber.isNotEmpty;
-    final accentColor = hit ? const Color(0xFFE11D48) : AppPalette.textMuted;
+    final accentColor = hit ? AppPalette.redText : AppPalette.textMuted;
 
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -6467,7 +6473,7 @@ class _PredictScreenState extends State<PredictScreen> {
                     fontSize: 14,
                     fontWeight: FontWeight.w900,
                     color: hit
-                        ? const Color(0xFFE11D48)
+                        ? AppPalette.redText
                         : AppPalette.textStrong,
                   ),
                 ),
@@ -6535,9 +6541,9 @@ class _PredictScreenState extends State<PredictScreen> {
                           color: AppPalette.redSoft,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.trending_up,
-                          color: Color(0xFFB91C1C),
+                          color: AppPalette.redText,
                           size: 17,
                         ),
                       ),
@@ -6560,7 +6566,7 @@ class _PredictScreenState extends State<PredictScreen> {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFB91C1C),
+                          color: AppPalette.accent,
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Row(
@@ -6606,26 +6612,26 @@ class _PredictScreenState extends State<PredictScreen> {
                             '当前连错',
                             missStreak.toString(),
                             missStreak > 0
-                                ? const Color(0xFFE11D48)
-                                : const Color(0xFF2563EB),
+                                ? AppPalette.redText
+                                : AppPalette.blueText,
                             AppPalette.redSoft,
                           ),
                           _buildSummaryStatItem(
                             '最高连错',
                             maxMissStreak.toString(),
-                            const Color(0xFFE11D48),
+                            AppPalette.redText,
                             AppPalette.redSoft,
                           ),
                           _buildSummaryStatItem(
                             '最高连中',
                             maxHitStreak.toString(),
-                            const Color(0xFF2563EB),
+                            AppPalette.blueText,
                             AppPalette.blueSoft,
                           ),
                           _buildSummaryStatItem(
                             '累计中特',
                             hitPeriods.toString(),
-                            const Color(0xFF2563EB),
+                            AppPalette.blueText,
                             AppPalette.blueSoft,
                           ),
                         ],
