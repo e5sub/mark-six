@@ -148,7 +148,7 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: accent.withOpacity(0.14),
+        indicatorColor: accent.withValues(alpha: 0.14),
         elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
@@ -183,7 +183,7 @@ class AppTheme {
             states.contains(WidgetState.selected) ? accent : null),
         trackColor: WidgetStateProperty.resolveWith((states) =>
             states.contains(WidgetState.selected)
-                ? accent.withOpacity(0.45)
+                ? accent.withValues(alpha: 0.45)
                 : null),
       ),
     );

@@ -1328,7 +1328,7 @@ class _ZodiacNumbersScreenState extends State<ZodiacNumbersScreen> {
                               borderRadius: BorderRadius.circular(12),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.06),
+                                  color: Colors.black.withValues(alpha: 0.06),
                                   blurRadius: 8,
                                   offset: const Offset(0, 3),
                                 ),
@@ -1673,7 +1673,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: foreground.withOpacity(0.18)),
+        border: Border.all(color: foreground.withValues(alpha: 0.18)),
       ),
       child: Text(
         text,
@@ -1716,7 +1716,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: foreground.withOpacity(0.18)),
+        border: Border.all(color: foreground.withValues(alpha: 0.18)),
       ),
       child: Text(
         text,
@@ -2418,7 +2418,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           },
           child: Container(
             decoration: BoxDecoration(
-              color: selected ? color.withOpacity(0.12) : AppPalette.surface,
+              color: selected ? color.withValues(alpha: 0.12) : AppPalette.surface,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: selected ? color : AppPalette.borderStrong,
@@ -2469,10 +2469,10 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           height: 48,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? color : color.withOpacity(0.10),
+            color: selected ? color : color.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selected ? color : color.withOpacity(0.35),
+              color: selected ? color : color.withValues(alpha: 0.35),
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -2525,10 +2525,10 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
           height: 46,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? color : color.withOpacity(0.10),
+            color: selected ? color : color.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? color : color.withOpacity(0.35),
+              color: selected ? color : color.withValues(alpha: 0.35),
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -3262,7 +3262,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
         border: Border.all(color: AppPalette.blueBorder),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -3886,10 +3886,10 @@ class _RecordsScreenState extends State<RecordsScreen> {
           height: 48,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? color : color.withOpacity(0.10),
+            color: selected ? color : color.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selected ? color : color.withOpacity(0.35),
+              color: selected ? color : color.withValues(alpha: 0.35),
               width: selected ? 1.5 : 1,
             ),
             boxShadow: const [
@@ -4299,7 +4299,7 @@ class _NumberZodiacTile extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: color.withOpacity(0.35),
+                      color: color.withValues(alpha: 0.35),
                       blurRadius: 12,
                       spreadRadius: 2,
                     ),
@@ -4570,7 +4570,7 @@ class _PredictScreenState extends State<PredictScreen> {
               boxShadow: selected
                   ? [
                       BoxShadow(
-                        color: accentColor.withOpacity(0.22),
+                        color: accentColor.withValues(alpha: 0.22),
                         blurRadius: 12,
                         offset: const Offset(0, 6),
                       ),
@@ -4584,8 +4584,8 @@ class _PredictScreenState extends State<PredictScreen> {
                   height: 24,
                   decoration: BoxDecoration(
                     color: selected
-                        ? Colors.white.withOpacity(0.18)
-                        : accentColor.withOpacity(0.10),
+                        ? Colors.white.withValues(alpha: 0.18)
+                        : accentColor.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(
@@ -4641,10 +4641,10 @@ class _PredictScreenState extends State<PredictScreen> {
           height: 48,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? color : color.withOpacity(0.10),
+            color: selected ? color : color.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: selected ? color : color.withOpacity(0.35),
+              color: selected ? color : color.withValues(alpha: 0.35),
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -5030,7 +5030,7 @@ class _PredictScreenState extends State<PredictScreen> {
       width: 140,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppPalette.surface.withOpacity(0.75),
+        color: AppPalette.surface.withValues(alpha: 0.75),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -6243,7 +6243,7 @@ class _PredictScreenState extends State<PredictScreen> {
         ),
         borderRadius: BorderRadius.circular(inlineSpecialOnly ? 16 : 20),
         border: Border.all(
-          color: accentColor.withOpacity(AppPalette.isDark ? 0.28 : 0.14),
+          color: accentColor.withValues(alpha: AppPalette.isDark ? 0.28 : 0.14),
         ),
         boxShadow: [
           BoxShadow(
@@ -6252,7 +6252,7 @@ class _PredictScreenState extends State<PredictScreen> {
             offset: Offset(0, inlineSpecialOnly ? 4 : 6),
           ),
           BoxShadow(
-            color: accentColor.withOpacity(AppPalette.isDark ? 0.16 : 0.06),
+            color: accentColor.withValues(alpha: AppPalette.isDark ? 0.16 : 0.06),
             blurRadius: inlineSpecialOnly ? 12 : 18,
             offset: Offset(0, inlineSpecialOnly ? 5 : 8),
           ),
@@ -6270,7 +6270,7 @@ class _PredictScreenState extends State<PredictScreen> {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: accentColor.withOpacity(AppPalette.isDark ? 0.22 : 0.10),
+                  color: accentColor.withValues(alpha: AppPalette.isDark ? 0.22 : 0.10),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -6289,7 +6289,7 @@ class _PredictScreenState extends State<PredictScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: statusColor.withOpacity(AppPalette.isDark ? 0.22 : 0.10),
+                  color: statusColor.withValues(alpha: AppPalette.isDark ? 0.22 : 0.10),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -6350,7 +6350,7 @@ class _PredictScreenState extends State<PredictScreen> {
               vertical: inlineSpecialOnly ? 7 : 12,
             ),
             decoration: BoxDecoration(
-              color: accentColor.withOpacity(AppPalette.isDark ? 0.16 : 0.06),
+              color: accentColor.withValues(alpha: AppPalette.isDark ? 0.16 : 0.06),
               borderRadius: BorderRadius.circular(inlineSpecialOnly ? 14 : 18),
             ),
             child: inlineSpecialOnly
@@ -7065,7 +7065,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           width: 34,
           height: 34,
           decoration: BoxDecoration(
-            color: color.withOpacity(0.12),
+            color: color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(icon, color: color, size: 20),
@@ -7095,9 +7095,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.withOpacity(0.16)),
+        border: Border.all(color: color.withValues(alpha: 0.16)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
