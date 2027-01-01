@@ -160,6 +160,24 @@ class AppTheme {
           );
         }),
       ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: surface,
+        indicatorColor: accent.withValues(alpha: 0.14),
+        selectedIconTheme: IconThemeData(color: accent),
+        unselectedIconTheme: IconThemeData(color: muted),
+        selectedLabelTextStyle: TextStyle(
+          fontFamily: 'NotoSansSC',
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: accent,
+        ),
+        unselectedLabelTextStyle: TextStyle(
+          fontFamily: 'NotoSansSC',
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+          color: muted,
+        ),
+      ),
       dialogTheme: DialogThemeData(
         backgroundColor: surface,
         shape: RoundedRectangleBorder(

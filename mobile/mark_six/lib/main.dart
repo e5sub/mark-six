@@ -14,6 +14,7 @@ import 'api_client.dart';
 import 'app_theme.dart';
 import 'config.dart';
 import 'models.dart';
+import 'responsive.dart';
 
 const String _lastRegionPrefKey = 'last_selected_region';
 
@@ -303,9 +304,10 @@ Future<void> showActivationDialog(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (dialogContext, setState) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           title: const Text('激活账号'),
-          content: SizedBox(
-            width: 420,
+            content: SizedBox(
+            width: responsiveDialogWidth(dialogContext),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -752,10 +754,12 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Card(
-              elevation: 6,
+          padding: const EdgeInsets.all(24),
+          child: Card(
+            elevation: 6,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),
               ),
@@ -881,6 +885,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
+          ),
         ),
       ),
     );
@@ -924,6 +929,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         await showDialog<void>(
           context: context,
           builder: (context) => AlertDialog(
+          insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
             title: const Text('邮件已发送'),
             content: Text(
               res['message']?.toString() ?? '请到邮箱查看重置密码链接',
@@ -970,10 +976,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('找回密码')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+return Scaffold(
+appBar: AppBar(title: const Text('找回密码')),
+body: responsiveContent(
+context: context,
+child: SingleChildScrollView(
+padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1003,6 +1011,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -1066,6 +1075,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         title: const Text('注册成功'),
         content: const Text('注册完成，请登录并激活账号。'),
         actions: [
@@ -1094,10 +1104,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('注册账号')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+return Scaffold(
+appBar: AppBar(title: const Text('注册账号')),
+body: responsiveContent(
+context: context,
+child: SingleChildScrollView(
+padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             TextField(
@@ -1153,6 +1165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ],
         ),
       ),
+      ),
     );
   }
 }
@@ -1168,6 +1181,14 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _index = 0;
 
+  static const List<NavigationDestination> _destinations = [
+    NavigationDestination(icon: Icon(Icons.list_alt), label: '开奖记录'),
+    NavigationDestination(icon: Icon(Icons.grid_view), label: '生肖号码'),
+    NavigationDestination(icon: Icon(Icons.touch_app), label: '模拟选号'),
+    NavigationDestination(icon: Icon(Icons.auto_graph), label: '号码预测'),
+    NavigationDestination(icon: Icon(Icons.person), label: '个人中心'),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final screens = [
@@ -1178,18 +1199,33 @@ class _HomeScreenState extends State<HomeScreen> {
       ProfileScreen(appState: widget.appState),
     ];
 
+    if (isTabletWidth(context)) {
+      final wide = MediaQuery.of(context).size.width >= 1100;
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _index,
+              onDestinationSelected: (value) => setState(() => _index = value),
+              extended: wide,
+              labelType:
+                  wide ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+              minWidth: 84,
+              destinations: _destinations,
+            ),
+            const VerticalDivider(thickness: 1, width: 1),
+            Expanded(child: screens[_index]),
+          ],
+        ),
+      );
+    }
+
     return Scaffold(
       body: screens[_index],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (value) => setState(() => _index = value),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.list_alt), label: '开奖记录'),
-          NavigationDestination(icon: Icon(Icons.grid_view), label: '生肖号码'),
-          NavigationDestination(icon: Icon(Icons.touch_app), label: '模拟选号'),
-          NavigationDestination(icon: Icon(Icons.auto_graph), label: '号码预测'),
-          NavigationDestination(icon: Icon(Icons.person), label: '个人中心'),
-        ],
+        destinations: _destinations,
       ),
     );
   }
@@ -1281,7 +1317,9 @@ class _ZodiacNumbersScreenState extends State<ZodiacNumbersScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
   appBar: AppBar(title: const Text('生肖号码表')),
-      body: RefreshIndicator(
+      body: responsiveContent(
+      context: context,
+      child: RefreshIndicator(
         onRefresh: _fetch,
         child: _loading
             ? const Center(child: CircularProgressIndicator())
@@ -1307,8 +1345,13 @@ class _ZodiacNumbersScreenState extends State<ZodiacNumbersScreen> {
                   )
                 : LayoutBuilder(
                     builder: (context, constraints) {
-                      final columns = constraints.maxWidth >= 600 ? 7 : 5;
-                      final compact = columns == 7;
+                      final columns = responsiveColumns(
+                        constraints.maxWidth,
+                        minTileWidth: 90,
+                        min: 5,
+                        max: 9,
+                      );
+                      final compact = columns >= 7;
                       return GridView.builder(
                         padding: const EdgeInsets.all(8),
                         physics: const AlwaysScrollableScrollPhysics(),
@@ -1359,6 +1402,7 @@ class _ZodiacNumbersScreenState extends State<ZodiacNumbersScreen> {
                       );
                     },
                   ),
+      ),
       ),
     );
   }
@@ -1996,6 +2040,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
     final shouldDelete = await showDialog<bool>(
           context: context,
           builder: (dialogContext) => AlertDialog(
+          insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
             title: const Text('删除下注记录'),
             content: const Text('确定要删除这条下注记录吗？'),
             actions: [
@@ -2396,17 +2441,25 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
 
   Widget _buildNumberGrid() {
     final numbers = List.generate(49, (index) => index + 1);
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: numbers.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 7,
-        mainAxisSpacing: 6,
-        crossAxisSpacing: 6,
-        childAspectRatio: 1,
-      ),
-      itemBuilder: (context, index) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = responsiveColumns(
+          constraints.maxWidth,
+          minTileWidth: 44,
+          min: 5,
+          max: 10,
+        );
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: numbers.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
+            childAspectRatio: 1,
+          ),
+          itemBuilder: (context, index) {
         final number = numbers[index];
         final selected = _selectedNumbers.contains(number);
         final color = ballColor(number.toString());
@@ -2442,6 +2495,8 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
               fontSize: 12,
             ),
           ),
+        );
+          },
         );
       },
     );
@@ -2834,7 +2889,12 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
   Widget _buildConditionDialog() {
     final groups = _conditionGroups();
     return _buildOverlay(
-      Dialog(
+      ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: responsiveDialogWidth(context, preferred: 520),
+        ),
+        child: Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -2901,13 +2961,19 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
             ],
           ),
         ),
+        ),
       ),
     );
   }
 
   Widget _buildOddsDialog() {
     return _buildOverlay(
-      Dialog(
+      ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: responsiveDialogWidth(context, preferred: 440),
+        ),
+        child: Dialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -2983,6 +3049,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
               ),
             ],
           ),
+        ),
         ),
       ),
     );
@@ -3081,13 +3148,15 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
       (sum, item) => sum + ((item['total_profit'] as num?)?.toDouble() ?? 0),
     );
     final height = MediaQuery.of(context).size.height * 0.8;
+    final maxHeight = isTabletWidth(context) ? 720.0 : 620.0;
 
     return _buildOverlay(
       Dialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: SizedBox(
-          width: double.maxFinite,
-          height: height > 620 ? 620.0 : height,
+          width: responsiveDialogWidth(context, preferred: 720, max: 760),
+          height: height > maxHeight ? maxHeight : height,
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(
@@ -3449,7 +3518,9 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
     final activationValid = _activationValid;
     return Scaffold(
       appBar: AppBar(title: const Text('模拟选号')),
-      body: _loading
+      body: responsiveContent(
+        context: context,
+        child: _loading
           ? const Center(child: CircularProgressIndicator())
           : SafeArea(
               child: Stack(
@@ -3566,6 +3637,7 @@ class _ManualPickScreenState extends State<ManualPickScreen> {
                 ],
               ),
             ),
+        ),
     );
   }
 }
@@ -4127,7 +4199,9 @@ class _RecordsScreenState extends State<RecordsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('开奖记录')),
-      body: Column(
+      body: responsiveContent(
+        context: context,
+        child: Column(
         children: [
           _buildRegionSelector(),
           Padding(
@@ -4263,6 +4337,7 @@ class _RecordsScreenState extends State<RecordsScreen> {
           ),
         ],
       ),
+      ),
     );
   }
 }
@@ -4364,27 +4439,37 @@ Widget _buildNumberGrid({
   double gap = 4,
   double childAspectRatio = 0.75,
 }) {
-  return GridView.builder(
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount: 6,
-      crossAxisSpacing: 8,
-      mainAxisSpacing: 8,
-      childAspectRatio: childAspectRatio,
-    ),
-    itemCount: numbers.length,
-    itemBuilder: (context, index) {
-      final zodiac = index < zodiacs.length ? zodiacs[index] : '';
-      final number = numbers[index];
-      return _NumberZodiacTile(
-        number: number,
-        zodiac: zodiac,
-        color: ballColor(number),
-        ballSize: ballSize,
-        numberFontSize: numberFontSize,
-        zodiacFontSize: zodiacFontSize,
-        gap: gap,
+  return LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = responsiveColumns(
+        constraints.maxWidth,
+        minTileWidth: 64,
+        min: 6,
+        max: 10,
+      );
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          crossAxisSpacing: 8,
+          mainAxisSpacing: 8,
+          childAspectRatio: childAspectRatio,
+        ),
+        itemCount: numbers.length,
+        itemBuilder: (context, index) {
+          final zodiac = index < zodiacs.length ? zodiacs[index] : '';
+          final number = numbers[index];
+          return _NumberZodiacTile(
+            number: number,
+            zodiac: zodiac,
+            color: ballColor(number),
+            ballSize: ballSize,
+            numberFontSize: numberFontSize,
+            zodiacFontSize: zodiacFontSize,
+            gap: gap,
+          );
+        },
       );
     },
   );
@@ -5935,8 +6020,9 @@ class _PredictScreenState extends State<PredictScreen> {
             LayoutBuilder(
               builder: (context, constraints) {
                 const spacing = 8.0;
+                final columns = constraints.maxWidth >= 680 ? 4 : 3;
                 final cardWidth =
-                    (constraints.maxWidth - spacing * 2) / 3;
+                    (constraints.maxWidth - spacing * (columns - 1)) / columns;
                 return Align(
                   alignment: Alignment.centerLeft,
                   child: Wrap(
@@ -5999,12 +6085,13 @@ class _PredictScreenState extends State<PredictScreen> {
                 orderedPeriods.sublist(start, end);
 
             return Dialog(
+            insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Container(
-                width: 360,
-                padding: const EdgeInsets.all(16),
+        child: Container(
+        width: responsiveDialogWidth(context, preferred: 420),
+        padding: const EdgeInsets.all(16),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -6826,7 +6913,9 @@ class _PredictScreenState extends State<PredictScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('号码预测')),
-      body: Padding(
+      body: responsiveContent(
+        context: context,
+        child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
@@ -6870,8 +6959,10 @@ class _PredictScreenState extends State<PredictScreen> {
                     LayoutBuilder(
                       builder: (context, constraints) {
                         const spacing = 8.0;
+                        final columns = constraints.maxWidth >= 680 ? 4 : 3;
                         final itemWidth =
-                            (constraints.maxWidth - spacing * 2) / 3;
+                            (constraints.maxWidth - spacing * (columns - 1)) /
+                            columns;
                         return Wrap(
                           spacing: spacing,
                           runSpacing: spacing,
@@ -6945,6 +7036,7 @@ class _PredictScreenState extends State<PredictScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -7165,7 +7257,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         const spacing = 10.0;
-        final itemWidth = (constraints.maxWidth - spacing) / 2;
+        final columns = constraints.maxWidth >= 700 ? 4 : 2;
+        final itemWidth =
+            (constraints.maxWidth - spacing * (columns - 1)) / columns;
         return Wrap(
           spacing: spacing,
           runSpacing: spacing,
@@ -7190,6 +7284,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           return StatefulBuilder(
             builder: (context, setDialogState) {
               return AlertDialog(
+              insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
                 title: const Text('修改密码'),
                 content: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -7302,7 +7397,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('个人中心')),
-      body: ListView(
+      body: responsiveContent(
+        context: context,
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(
@@ -7533,6 +7630,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ],
       ),
+      ),
     );
   }
 }
@@ -7569,6 +7667,7 @@ class UpdateService {
       final shouldUpdate = await showDialog<bool>(
             context: context,
             builder: (dialogContext) => AlertDialog(
+            insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
               title: const Text('检测到新版本'),
               content: Text(
                 '当前版本 ${formatVersion(currentVersion)}，'
@@ -7646,6 +7745,7 @@ class UpdateService {
         builder: (context, setState) {
           dialogSetState = setState;
           return AlertDialog(
+          insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
             title: const Text('正在下载更新'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
