@@ -1189,6 +1189,14 @@ class _HomeScreenState extends State<HomeScreen> {
     NavigationDestination(icon: Icon(Icons.person), label: '个人中心'),
   ];
 
+  static const List<NavigationRailDestination> _railDestinations = [
+    NavigationRailDestination(icon: Icon(Icons.list_alt), label: Text('开奖记录')),
+    NavigationRailDestination(icon: Icon(Icons.grid_view), label: Text('生肖号码')),
+    NavigationRailDestination(icon: Icon(Icons.touch_app), label: Text('模拟选号')),
+    NavigationRailDestination(icon: Icon(Icons.auto_graph), label: Text('号码预测')),
+    NavigationRailDestination(icon: Icon(Icons.person), label: Text('个人中心')),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final screens = [
@@ -1211,7 +1219,7 @@ class _HomeScreenState extends State<HomeScreen> {
               labelType:
                   wide ? NavigationRailLabelType.none : NavigationRailLabelType.all,
               minWidth: 84,
-              destinations: _destinations,
+              destinations: _railDestinations,
             ),
             const VerticalDivider(thickness: 1, width: 1),
             Expanded(child: screens[_index]),
